@@ -104,15 +104,6 @@ body { background: var(--o-bg); color: var(--o-ink); }
 /* top: date pill, title, lede, number cards (after Epoch AI "Trends in AI") */
 .obs-pill { display: inline-flex; align-items: center; gap: 6px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .obs-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-fg-muted); }
-.obs-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--cds-gap-md); }
-.obs-kpi { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: 6px; align-content: start; }
-.obs-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
-.obs-kpi-num { font-size: 30px; line-height: 1.15; font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
-.obs-kpi-num small { font-size: 14px; font-weight: 400; color: var(--color-fg-muted); margin-left: 4px; }
-.obs-kpi-text { font-size: var(--cds-font-size-caption); line-height: 1.5; }
-.obs-kpi-foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--color-border-line); padding-top: 6px; margin-top: 2px; font-size: 11px; color: var(--color-fg-muted); }
-.obs-kpi-tag::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--obs-red); margin-right: 5px; vertical-align: 0; }
-.obs-kpi-tag.blue::before { background: var(--obs-blue); }
 /* chart header and footer (after Our World in Data / IEA): finding as title, subtitle, note, source, download */
 .obs-ctitle { font-size: 17px; font-weight: var(--cds-font-weight-medium); margin: 0; line-height: 1.35; }
 .obs-csub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; }
@@ -1024,7 +1015,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
     { mode: 'compute', show: ['plan', 'band'] }, { mode: 'compute', show: ['plan', 'band', 'power'] }, { mode: 'compute', show: ['plan', 'band', 'power', 'room'] },
     { mode: 'capacity' }, { mode: 'others' }, { mode: 'flip' }, { mode: 'watch' }];
   const CAP = { compute: ['海外 AI 芯片：计划的、需要的和能用上的', '年底在用的存量，亿 H100e（折合多少块 NVIDIA H100），中情景。', '报告“算力”“数据中心”“电力”三章；需要的浅色带包含两种估法的上下端。'],
-    capacity: ['各环最多能撑多少 H100e', '年底在用的存量，亿 H100e，海外，先扣其他用户；虚线为计划的芯片，灰带为内存，红圈为 2027 年买芯片的钱（0.95）。', '报告概论瓶颈表底部“最多能撑多少 H100e”几行。'],
+    capacity: ['各环最多能撑多少 H100e', '年底在用的存量，亿 H100e，海外，先扣其他用户；虚线为计划的芯片，灰带为内存，红圈为 2027 年买芯片的钱，0.95 亿。', '报告概论瓶颈表底部“最多能撑多少 H100e”几行。'],
     others: ['其余环节 2030 年的“需要 ÷ 能提供”', '当年的量，全球；竖线为 1，大于 1 表示需要多于能提供。', '报告概论瓶颈表。'],
     flip: ['只改一项假设，2030 年按电的比例', '海外，按两种估法中较低的一种；红竖线为中情景，灰虚线为 1。', '报告算力一章的模型，单项敏感性。'],
     watch: ['2027 年美国新通电的 IT 功率', '全年新通电、已通电机房的 IT 功率，GW；看它落在哪一段。', '报告摘要和先行指标表。'] };
