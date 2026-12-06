@@ -18,7 +18,24 @@ body{background:#faf9f7;margin:0}
     let t; window.addEventListener('resize',()=>{ clearTimeout(t); t=setTimeout(runAll,150); }); };
 })();
 </script></head><body><div id="root">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
 <style>
+/* Layout: a report-style data page. Header with one plain sentence, then a large hero chart, a grid of small multiples (one per resource), then the full table; deeper views sit behind tabs.
+   Colour: cool grid-grey ground; red = need, blue = supply, amber = what electricity allows (the binding constraint), grey = planned chips. */
+:root {
+  --o-bg: #F3F5F7; --o-panel: #FFFFFF; --o-ink: #15202B; --o-muted: #5B6875; --o-line: #DCE2E8; --o-soft: #EAEEF2;
+  --o-need: #C2412D; --o-supply: #2F6DAE; --o-power: #C98712; --o-plan: #7F8A96;
+  --o-display: "Noto Serif SC", "Songti SC", Georgia, serif;
+  --o-text: Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --o-bg: #0F151B; --o-panel: #161F28; --o-ink: #E5EAF0; --o-muted: #97A4B1; --o-line: #2B3743; --o-soft: #1D2833;
+  --o-need: #E8674F; --o-supply: #6FA4DD; --o-power: #E3A63C; --o-plan: #8794A1; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --o-bg: #0F151B; --o-panel: #161F28; --o-ink: #E5EAF0; --o-muted: #97A4B1; --o-line: #2B3743; --o-soft: #1D2833;
+  --o-need: #E8674F; --o-supply: #6FA4DD; --o-power: #E3A63C; --o-plan: #8794A1; color-scheme: dark }
+body { background: var(--o-bg); color: var(--o-ink); }
+/* Base rules below: */
 /* Layout: a header with one takeaway, a tab bar, and one section per view. Grids of label + bar keep long Chinese labels readable at phone width. */
 .obs { --obs-red: #c2473d; --obs-blue: #3d6fb4; --obs-amber: #b7832f; display: grid; gap: var(--cds-gap-lg); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
 .obs h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
@@ -98,46 +115,52 @@ body{background:#faf9f7;margin:0}
 .obs-seg button { font: inherit; font-size: 12px; border: 0; background: none; padding: 3px 12px; cursor: pointer; color: var(--color-fg-muted); }
 .obs-seg button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg, #fff); }
 .obs-lede { font-size: var(--cds-font-size-body, 15px); }
+/* re-skin and new components, after the base rules so they win */
+.obs {
+  --color-fg: var(--o-ink); --color-fg-muted: var(--o-muted); --color-panel: var(--o-panel); --color-border-line: var(--o-line);
+  --cds-text-secondary: var(--o-muted); --cds-chart-grid: var(--o-soft); --cds-chart-reference: var(--o-plan); --cds-chart-muted: var(--o-plan);
+  --cds-surface-popover: var(--o-panel); --cds-border: var(--o-line); --cds-radius: 10px;
+  --font-anthropic-sans: var(--o-text); --font-anthropic-serif: var(--o-display);
+  --obs-red: var(--o-need); --obs-blue: var(--o-supply);
+  max-width: 1120px; margin-inline: auto; font-family: var(--o-text); color: var(--o-ink); gap: 28px;
+}
+.obs h1 { font-family: var(--o-display); font-weight: 700; font-size: clamp(28px, 4.2vw, 40px); letter-spacing: 0.01em; }
+.obs h2 { font-family: var(--o-display); font-weight: 600; font-size: clamp(19px, 2.4vw, 23px); line-height: 1.35; }
+.obs-head { padding-block: 8px 4px; gap: 10px; }
+.obs-lede { font-size: 16px; line-height: 1.75; max-width: 62ch; color: var(--o-ink); }
+.obs-tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--o-bg); padding-block: 8px; border-bottom: 1px solid var(--o-line); }
+.obs-tab { font-size: 14px; border-radius: 999px; padding: 5px 14px; }
+.obs-tab[aria-selected="true"] { background: var(--o-ink); color: var(--o-bg); border-color: var(--o-ink); }
+.obs-sec { gap: 18px; }
+.obs-sechead { display: grid; gap: 4px; margin-top: 18px; }
+.obs-fig { margin: 0; background: var(--o-panel); border: 1px solid var(--o-line); border-radius: 12px; padding: clamp(14px, 2.4vw, 24px); display: grid; gap: 12px; min-width: 0; }
+.obs-fig figcaption { display: grid; gap: 4px; }
+.obs-chart-hero { min-height: 360px; }
+.obs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 560px) { .obs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .obs-grid > .obs-mini:first-child { grid-column: span 2; } }
+@media (min-width: 1000px) { .obs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.obs-mini { text-align: left; font: inherit; color: inherit; background: var(--o-panel); border: 1px solid var(--o-line); border-radius: 12px; padding: 14px 14px 10px; display: grid; gap: 6px; cursor: pointer; transition: border-color .15s, transform .15s; min-width: 0; }
+.obs-mini:hover { border-color: var(--o-muted); transform: translateY(-1px); }
+.obs-mini:focus-visible { outline: 2px solid var(--o-supply); outline-offset: 2px; }
+.obs-mini-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.obs-mini-name { font-weight: 600; font-size: 15px; }
+.obs-mini-scope { font-size: 12px; color: var(--o-muted); }
+.obs-mini-ratio { font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 2px 9px; white-space: nowrap; color: #1f1e1d; }
+.obs-mini-note { font-size: 12px; color: var(--o-muted); line-height: 1.5; }
+.obs-mini svg { width: 100%; height: auto; display: block; overflow: visible; }
+.obs-mini-top { flex-wrap: wrap; }
+.obs-mini text { fill: var(--o-muted); font-size: 10px; }
+.obs-chart-hero text { fill: var(--o-muted); font-size: 12px; }
+.obs-chart-hero .lab { font-size: 12.5px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .obs-mini { transition: none; } .obs-mini:hover { transform: none; } }
 </style>
 
 <div class="obs">
   <header class="obs-head" id="head">
     <span class="obs-pill">更新于 2026 年 12 月 6 日 · 数据截至 2026 年 11 月 26 日</span>
     <h1>AI 资源供需观测站</h1>
-    <p class="obs-lede">AI 芯片要造得出来，还要有电、有机房、有内存和网络配套。这里把六类资源 2027—2030 年的需要和能提供放在一起，用“需要 ÷ 能提供”衡量，大于 1 表示需要多于能提供。</p>
+    <p class="obs-lede">AI 芯片要造得出来，还要有电接、有机房装、有内存和光模块配套。这里把六类资源 2027—2030 年的需要和能提供放在一起看：到 2030 年，最先卡住芯片数的是电。</p>
   </header>
-
-  <div class="obs-kpis" data-draw="kpis" data-source="bottleneck" aria-label="关键数字"></div>
-
-  <details class="obs-card obs-terms" id="terms">
-    <summary class="obs-h3">页面上的统称指谁（点开看）</summary>
-    <dl>
-      <dt>六家厂商</dt><dd>报告逐型号统计的六家主要 AI 芯片厂商：NVIDIA、Google、AMD、Amazon、华为、寒武纪</dd>
-      <dt>海外四家厂商</dt><dd>其中的 NVIDIA、Google、AMD、Amazon</dd>
-      <dt>六家厂商以外的芯片</dt><dd>OpenAI、Meta 等公司的自研芯片</dd>
-      <dt>五家云厂商</dt><dd>Amazon、Alphabet、Microsoft、Meta、Oracle</dd>
-      <dt>五家头部实验室</dt><dd>OpenAI、Anthropic、Google DeepMind、Meta、xAI</dd>
-      <dt>三家 HBM 厂商</dt><dd>SK hynix、Samsung、Micron</dd>
-      <dt>估法甲、估法乙</dt><dd>算力需要的两种估法：估法甲按用户实际租用算力的支出往下推；估法乙在 2027 年把 NVIDIA 的计划芯片算作需要</dd>
-      <dt>偏高情景</dt><dd>2027 年同估法乙，再把 2027 年的差距按比例一直带到 2030 年，只作偏高的对照</dd>
-      <dt>需要的五块</dt><dd>按 token 计量的推理；推荐广告和图片视频；五家头部实验室的研发；其余持有方的训练；名单以外的推理</dd>
-    </dl>
-    <details>
-      <summary>单位和术语</summary>
-      <dl>
-        <dt>H100e</dt><dd>算力单位：按 8 位算力，折合成多少块 NVIDIA H100</dd>
-        <dt>HBM</dt><dd>高带宽内存，和计算芯片封装在一起的显存</dd>
-        <dt>CoWoS</dt><dd>台积电的先进封装工艺，把计算芯片和 HBM 装到同一块底板上</dd>
-        <dt>KV 缓存</dt><dd>模型推理时保存的上下文中间结果，放不下显存的部分越来越多放到闪存</dd>
-        <dt>EB</dt><dd>容量单位：1 EB = 100 万 TB</dd>
-        <dt>800G 当量</dt><dd>光模块按速率折算：800G 记 1，400G 记 0.5，1.6T 记 2，3.2T 记 4</dd>
-        <dt>DSP</dt><dd>光模块里的数字信号处理芯片</dd>
-        <dt>IT 功率</dt><dd>机房里服务器、网络、存储设备的额定功率，不含空调和供电损耗</dd>
-        <dt>PUE</dt><dd>整个数据中心的用电 ÷ IT 设备的用电</dd>
-        <dt>机房总功率</dt><dd>IT 功率 × PUE，即机房在电网那边要占的电</dd>
-      </dl>
-    </details>
-  </details>
 
   <nav class="obs-tabs" role="tablist" aria-label="视图">
     <button class="obs-tab" role="tab" data-tab="overview" aria-selected="true">总览</button>
@@ -149,8 +172,25 @@ body{background:#faf9f7;margin:0}
   </nav>
 
   <section class="obs-sec" id="overview">
-    <h2>按电算，需要多于能用上的算力；按机房算大致持平；芯片本身不是瓶颈</h2>
-    <p class="obs-csub">各类资源每年的“需要 ÷ 能提供”，2027—2030 年，中情景。</p>
+    <figure class="obs-fig obs-fig-hero">
+      <figcaption>
+        <h2 class="obs-ctitle">到 2030 年，计划的芯片多于需要，能接上电的少于需要</h2>
+        <p class="obs-csub">海外 AI 芯片，年底在用的存量，亿 H100e（折合多少块 NVIDIA H100），2025—2030 年，中情景。</p>
+      </figcaption>
+      <div class="obs-chart obs-chart-hero" data-draw="hero" data-source="series"></div>
+      <div class="obs-foot"><span><b>来源：</b>报告“算力”“数据中心”“电力”三章。需要的浅色带包含两种估法的上下端；能接上电、能装进机房为中情景。</span><button class="obs-btn" type="button" data-dl="series">下载数据（CSV）</button></div>
+    </figure>
+
+    <div class="obs-sechead">
+      <h2>七类资源一览</h2>
+      <p class="obs-csub">红线为需要，蓝线为能提供（算力一张为黄线，即能接上电的），浅色带为供给的低、高情景；右上角为 2030 年的“需要 ÷ 能提供”。点一张卡片，看逐年的明细和表格。</p>
+    </div>
+    <div class="obs-grid" data-draw="minis" data-source="series"></div>
+
+    <div class="obs-sechead">
+      <h2>各环节每年的“需要 ÷ 能提供”</h2>
+      <p class="obs-csub">大于 1 表示需要多于能提供，2027—2030 年，中情景。</p>
+    </div>
     <div class="obs-controls">
       <label for="heat-view">看法</label>
       <select class="dash-select" id="heat-view" aria-label="看法">
@@ -164,7 +204,7 @@ body{background:#faf9f7;margin:0}
       <div class="obs-legend">
         <span><span class="obs-swatch" style="background: #D4DEF6"></span>小于 1</span>
         <span><span class="obs-swatch" style="background: #F8C7C9"></span>大于 1，颜色越深离 1 越远；区间按中点取色</span>
-        <span>“a、b”两个数：前者按估法甲，后者按估法乙；“a—b”：区间</span>
+        <span>“a—b”为区间；算力几行的区间来自报告的两种估法</span>
       </div>
       <div class="obs-foot"><span><b>来源：</b>报告总论的瓶颈表和附录；下载的数据里 source_ref 一列记了每个数在报告中的位置</span><button class="obs-btn" type="button" data-dl="bottleneck">下载数据（CSV）</button></div>
     </div>
@@ -268,6 +308,37 @@ body{background:#faf9f7;margin:0}
 
   <section class="obs-sec" id="about" hidden>
     <h2>这个观测站怎么来的</h2>
+  <details class="obs-card obs-terms" id="terms" open>
+    <summary class="obs-h3">页面上的统称和术语</summary>
+    <dl>
+      <dt>六家厂商</dt><dd>报告逐型号统计的六家主要 AI 芯片厂商：NVIDIA、Google、AMD、Amazon、华为、寒武纪</dd>
+      <dt>海外四家厂商</dt><dd>其中的 NVIDIA、Google、AMD、Amazon</dd>
+      <dt>六家厂商以外的芯片</dt><dd>OpenAI、Meta 等公司的自研芯片</dd>
+      <dt>五家云厂商</dt><dd>Amazon、Alphabet、Microsoft、Meta、Oracle</dd>
+      <dt>五家头部实验室</dt><dd>OpenAI、Anthropic、Google DeepMind、Meta、xAI</dd>
+      <dt>三家 HBM 厂商</dt><dd>SK hynix、Samsung、Micron</dd>
+      <dt>估法甲、估法乙</dt><dd>算力需要的两种估法：估法甲按用户实际租用算力的支出往下推；估法乙在 2027 年把 NVIDIA 的计划芯片算作需要</dd>
+      <dt>偏高情景</dt><dd>2027 年同估法乙，再把 2027 年的差距按比例一直带到 2030 年，只作偏高的对照</dd>
+      <dt>需要的五块</dt><dd>按 token 计量的推理；推荐广告和图片视频；五家头部实验室的研发；其余持有方的训练；名单以外的推理</dd>
+    </dl>
+    <details>
+      <summary>单位和术语</summary>
+      <dl>
+        <dt>H100e</dt><dd>算力单位：按 8 位算力，折合成多少块 NVIDIA H100</dd>
+        <dt>HBM</dt><dd>高带宽内存，和计算芯片封装在一起的显存</dd>
+        <dt>CoWoS</dt><dd>台积电的先进封装工艺，把计算芯片和 HBM 装到同一块底板上</dd>
+        <dt>KV 缓存</dt><dd>模型推理时保存的上下文中间结果，放不下显存的部分越来越多放到闪存</dd>
+        <dt>EB</dt><dd>容量单位：1 EB = 100 万 TB</dd>
+        <dt>800G 当量</dt><dd>光模块按速率折算：800G 记 1，400G 记 0.5，1.6T 记 2，3.2T 记 4</dd>
+        <dt>DSP</dt><dd>光模块里的数字信号处理芯片</dd>
+        <dt>IT 功率</dt><dd>机房里服务器、网络、存储设备的额定功率，不含空调和供电损耗</dd>
+        <dt>PUE</dt><dd>整个数据中心的用电 ÷ IT 设备的用电</dd>
+        <dt>机房总功率</dt><dd>IT 功率 × PUE，即机房在电网那边要占的电</dd>
+      </dl>
+    </details>
+  </details>
+
+
     <ul class="obs-list">
       <li>范围：算力、内存（HBM）、存储（闪存、硬盘）、网络（光模块）、数据中心、电力六类资源，2027—2030 年。</li>
       <li>方法：各类资源都从同一份芯片预测出发。供给按厂商、按产品逐项加总，再和机构预测对照；算力的需要有两种估法，估法甲按用户实际租用算力的支出往下推，估法乙把 NVIDIA 的计划芯片算作需要。各环都用“需要 ÷ 能提供”衡量，排先后看各环最多能撑多少 H100e。</li>
@@ -489,7 +560,7 @@ body{background:#faf9f7;margin:0}
         const td = tr.insertCell(); const r = rows.find((x) => x.row_label === label && x.year === y);
         const span = document.createElement('span'); span.className = 'obs-cell';
         if (r && r.value_text) {
-          const m = S.mid(r); span.textContent = r.value_text; span.style.color = '#1f1e1d';
+          const m = S.mid(r); span.textContent = r.value_text.replace('、', '—'); span.style.color = '#1f1e1d';
           const rc = view === 'bottleneck' ? (S.RCOL[label] || {})[y] : null;
           span.style.background = label.startsWith('买芯片的钱') ? 'transparent' : (rc || (view === 'bottleneck' ? 'transparent' : S.cellColor(m ? m.mid : NaN)));
           if (label.startsWith('买芯片的钱')) span.style.color = '';
@@ -567,6 +638,97 @@ body{background:#faf9f7;margin:0}
 })();
 </script>
 
+
+<script>
+(function () {
+  const S = window.obs;
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || null;
+  function seriesPts(data, r, s, c) { const m = new Map(); data.forEach((row) => { if (row.resource === r && row.series === s && row.scenario === c) { const y = +row.year, v = S.num(row.value); if (Number.isFinite(y) && Number.isFinite(v) && !m.has(y)) m.set(y, v); } }); return [...m.entries()].sort((a, b) => a[0] - b[0]).map(([year, v]) => ({ year, v })); }
+  S.seriesPts = seriesPts;
+
+  // Hero: planned chips vs need band vs what power / data centres allow (compute, overseas, 100M H100e)
+  dash.draw('hero', (el) => {
+    const g = dash.data('series');
+    if (g.status !== 'ok') { S.placeholder(el, S.statusMsg(g)); return; }
+    const R = '算力（海外）', k = 1 / 100;
+    const P = (s, c) => seriesPts(g.data, R, s, c).map((d) => ({ year: d.year, v: d.v * k }));
+    const lo1 = P('需要（合计）', '估法甲（下端）'), hi2 = P('需要（合计）', '估法乙（上端）'), lo2 = P('需要（合计）', '估法乙（下端）'), hi1 = P('需要（合计）', '估法甲（上端）');
+    const band = lo1.map((d) => { const a = [d.v, (lo2.find((x) => x.year === d.year) || d).v]; const b = [(hi1.find((x) => x.year === d.year) || {}).v, (hi2.find((x) => x.year === d.year) || {}).v].filter(Number.isFinite); return b.length ? { year: d.year, lo: Math.min(...a), hi: Math.max(...b) } : null; }).filter(Boolean);
+    const plan = P('计划的芯片', '中情景'), power = P('能接上电', '电力一章中情景'), room = P('能装进机房', '数据中心一章中情景');
+    const W = Math.max(300, el.clientWidth || 800), narrow = W < 560, H = narrow ? 300 : 380;
+    const m = { t: 18, r: narrow ? 92 : 150, b: 30, l: 40 };
+    const x = d3.scaleLinear().domain([2025, 2030]).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max([...band.map((d) => d.hi), ...plan.map((d) => d.v)]) * 1.06]).nice().range([H - m.b, m.t]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', '海外 AI 芯片：计划的、需要的、能接上电的和能装进机房的，2025—2030 年，亿 H100e');
+    svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (d) => y(d)).attr('y2', (d) => y(d)).style('stroke', 'var(--o-soft)');
+    svg.append('g').selectAll('text').data(y.ticks(5)).join('text').attr('x', m.l - 8).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text((d) => d);
+    svg.append('g').selectAll('text').data(d3.range(2025, 2031)).join('text').attr('x', (d) => x(d)).attr('y', H - 8).attr('text-anchor', 'middle').text((d) => d);
+    svg.append('text').attr('x', m.l).attr('y', m.t - 6).text('亿 H100e');
+    const xs = x(2026.5); svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', xs - m.l).attr('height', H - m.b - m.t).style('fill', 'var(--o-soft)').style('opacity', 0.55);
+    svg.append('text').attr('x', m.l + 6).attr('y', m.t + 14).text(narrow ? '历史' : '已发生、估计');
+    svg.append('text').attr('x', xs + 6).attr('y', m.t + 14).text('预测');
+    svg.append('path').datum(band).attr('d', d3.area().x((d) => x(d.year)).y0((d) => y(d.lo)).y1((d) => y(d.hi)).curve(d3.curveMonotoneX)).style('fill', 'var(--o-need)').style('opacity', 0.16);
+    svg.append('path').datum(band).attr('d', d3.line().x((d) => x(d.year)).y((d) => y((d.lo + d.hi) / 2)).curve(d3.curveMonotoneX)).style('fill', 'none').style('stroke', 'var(--o-need)').style('stroke-width', 1.2).style('stroke-dasharray', '2 3');
+    const line = (data, col, w, dash) => svg.append('path').datum(data).attr('d', d3.line().x((d) => x(d.year)).y((d) => y(d.v)).curve(d3.curveMonotoneX)).style('fill', 'none').style('stroke', col).style('stroke-width', w).style('stroke-dasharray', dash || null);
+    line(plan, 'var(--o-plan)', 2, '6 4'); line(room, 'var(--o-supply)', 2.4); line(power, 'var(--o-power)', 3.2);
+    [[plan, 'var(--o-plan)'], [room, 'var(--o-supply)'], [power, 'var(--o-power)']].forEach(([d, c]) => svg.append('g').selectAll('circle').data(d.filter((p) => p.year >= 2027)).join('circle').attr('cx', (p) => x(p.year)).attr('cy', (p) => y(p.v)).attr('r', 3).style('fill', c));
+    const last = (d) => d[d.length - 1], b30 = last(band);
+    const labs = [
+      { y: y(last(plan).v), c: 'var(--o-plan)', t: `计划的芯片 ${S.fmt(last(plan).v)}` },
+      { y: y((b30.lo + b30.hi) / 2), c: 'var(--o-need)', t: `需要 ${S.fmt(b30.lo)}—${S.fmt(b30.hi)}` },
+      { y: y(last(room).v), c: 'var(--o-supply)', t: `能装进机房 ${S.fmt(last(room).v)}` },
+      { y: y(last(power).v), c: 'var(--o-power)', t: `能接上电 ${S.fmt(last(power).v)}` }
+    ].sort((a, b) => a.y - b.y);
+    let prev = -Infinity; labs.forEach((l) => { l.py = Math.max(l.y + 4, prev + (narrow ? 26 : 16)); prev = l.py; });
+    labs.forEach((l) => { const tx = svg.append('text').attr('class', 'lab').attr('x', W - m.r + 8).attr('y', l.py).style('fill', l.c);
+      if (narrow) { const [a, b] = [l.t.replace(/ [\d.—]+$/, ''), l.t.match(/[\d.—]+$/)[0]]; tx.append('tspan').text(a); tx.append('tspan').attr('x', W - m.r + 8).attr('dy', 13).text(b); } else tx.text(l.t); });
+    el.replaceChildren(svg.node());
+  });
+
+  // Small multiples: one card per resource, need vs supply, 2030 ratio as a chip
+  const MINI = [
+    ['compute', '算力', '海外，年底存量', '算力（海外），按电力一侧', '按能接上的电算'],
+    ['power', '电力', '海外，机房总功率', '电力（海外，电力一侧）', '每年最先限制芯片数的一环'],
+    ['dc', '数据中心', '海外，已通电的机房', '数据中心（海外，已通电的机房）', '和电力是同一环节的两种看法'],
+    ['hbm', '内存（HBM）', '全球，当年', '内存（HBM，整个市场）', '去掉 2026 年的起点约为 1'],
+    ['flash', '闪存', '全球，当年', '存储：闪存（全球，整个市场）', '大于 1 表示涨价、减配，不限制芯片产量'],
+    ['hdd', '硬盘', '全球，当年', '存储：硬盘（HDD，全球）', '主要来自机构转述的 2026 年起点'],
+    ['optical', '光模块', '全球，当年', '网络（光模块，全球）', '范围跨过 1']
+  ];
+  dash.draw('minis', (el) => {
+    const g = dash.data('series'), b = dash.data('bottleneck');
+    if (g.status !== 'ok') { S.placeholder(el, S.statusMsg(g)); return; }
+    const brows = b.status === 'ok' ? b.data.filter((r) => (r.table || 'bottleneck') === 'bottleneck' && r.year === '2030') : [];
+    const wide = window.innerWidth >= 560;
+    el.replaceChildren(...MINI.map(([key, name, scope, blab, note], idx) => {
+      const spec = S.RES[key]; const need = spec.lines.find((l) => l.role === 'need'), sup = spec.lines.find((l) => l.role === 'supply');
+      const nd = seriesPts(g.data, need.r, need.s, need.c), sd = seriesPts(g.data, sup.r, sup.s, sup.c);
+      let band = []; const lo = spec.lines.find((l) => l.lo) || null, bl = spec.lines.find((l) => l.role === 'band-lo'), bh = spec.lines.find((l) => l.role === 'band-hi');
+      if (lo) { const a = seriesPts(g.data, lo.r, lo.s, lo.lo), z = seriesPts(g.data, lo.r, lo.s, lo.hi); band = a.map((p) => { const q = z.find((v) => v.year === p.year); return q ? { year: p.year, lo: p.v, hi: q.v } : null; }).filter(Boolean); }
+      if (bl && bh) { const a = seriesPts(g.data, bl.r, bl.s, bl.c), z = seriesPts(g.data, bh.r, bh.s, bh.c); band = a.map((p) => { const q = z.find((v) => v.year === p.year); return q ? { year: p.year, lo: p.v, hi: q.v } : null; }).filter(Boolean); }
+      const card = document.createElement('button'); card.type = 'button'; card.className = 'obs-mini'; card.setAttribute('aria-label', `${name}：看逐年明细`);
+      const top = document.createElement('div'); top.className = 'obs-mini-top';
+      const nm = document.createElement('div'); const n1 = document.createElement('div'); n1.className = 'obs-mini-name'; n1.textContent = name; const n2 = document.createElement('div'); n2.className = 'obs-mini-scope'; n2.textContent = scope; nm.append(n1, n2);
+      const r = brows.find((x) => x.row_label === blab); const chip = document.createElement('span'); chip.className = 'obs-mini-ratio';
+      if (r) { chip.textContent = '2030 年 ' + r.value_text.replace('、', '—'); chip.style.background = (S.RCOL[blab] || {})['2030'] || 'var(--o-soft)'; chip.title = '需要 ÷ 能提供'; }
+      top.append(nm, chip);
+      const W = idx === 0 && wide ? 540 : 260, H = 118, m = { t: 8, r: 6, b: 16, l: 6 };
+      const yrs = [...nd, ...sd, ...band].map((d) => d.year); const vals = [...nd.map((d) => d.v), ...sd.map((d) => d.v), ...band.map((d) => d.hi)];
+      const x = d3.scaleLinear().domain(d3.extent(yrs)).range([m.l, W - m.r]); const y = d3.scaleLinear().domain([0, d3.max(vals) * 1.08]).range([H - m.b, m.t]);
+      const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', `${name}：需要和能提供，逐年`);
+      if (band.length) svg.append('path').datum(band).attr('d', d3.area().x((d) => x(d.year)).y0((d) => y(d.lo)).y1((d) => y(d.hi))).style('fill', 'var(--o-supply)').style('opacity', 0.14);
+      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b).style('stroke', 'var(--o-line)');
+      const ln = (d, c, w) => svg.append('path').datum(d).attr('d', d3.line().x((p) => x(p.year)).y((p) => y(p.v))).style('fill', 'none').style('stroke', c).style('stroke-width', w).attr('vector-effect', 'non-scaling-stroke');
+      ln(sd, key === 'compute' ? 'var(--o-power)' : 'var(--o-supply)', 2); ln(nd, 'var(--o-need)', 2);
+      const ex = d3.extent(yrs); svg.append('text').attr('x', m.l).attr('y', H - 3).text(ex[0]); svg.append('text').attr('x', W - m.r).attr('y', H - 3).attr('text-anchor', 'end').text(ex[1]);
+      const nt = document.createElement('div'); nt.className = 'obs-mini-note'; nt.textContent = note;
+      card.append(top, svg.node(), nt);
+      card.addEventListener('click', () => { S.state.res = key; const sel = document.getElementById('res-pick'); if (sel) sel.value = key; dash.draw('series'); dash.draw('res-src'); const tb = document.querySelector('.obs-tab[data-tab="resources"]'); if (tb) tb.click(); window.scrollTo({ top: 0 }); });
+      return card;
+    }));
+  });
+})();
+</script>
 <script>
 (function () {
   const S = window.obs;
