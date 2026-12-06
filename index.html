@@ -4,6 +4,11 @@
 <meta property="og:title" content="AI 资源供需观测站">
 <meta property="og:description" content="2027—2030 年，最先限制 AI 芯片数的是电。六类资源的需要与供给、组合情景和先行指标。">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://jiaijia.github.io/ai-resource-observatory/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jiaijia.github.io/ai-resource-observatory/cover.png">
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <style>
 :root{--color-fg:#1f1e1d;--color-fg-muted:#6b6862;--color-panel:#fff;--color-border-line:#e5e2dc;--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-lg:16px;--cds-radius:8px;--cds-font-size-title:28px;--cds-font-size-heading:18px;--cds-font-size-caption:13px;--cds-font-weight-medium:500;--cds-text-secondary:#6b6862;--cds-chart-grid:#eeeae4;--cds-chart-reference:#9a958d;--cds-chart-muted:#a8a39b;--cds-surface-popover:#fff;--cds-border:#ddd8d0;--cds-shadow-popover:0 2px 8px rgba(0,0,0,.12);--font-anthropic-sans:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--font-anthropic-serif:"Songti SC",Georgia,serif}
@@ -287,6 +292,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
   .obs-grid > .obs-mini { animation: obsUp .5s ease-out both; }
   .obs-grid > .obs-mini:nth-child(2) { animation-delay: .04s; } .obs-grid > .obs-mini:nth-child(3) { animation-delay: .08s; } .obs-grid > .obs-mini:nth-child(4) { animation-delay: .12s; } .obs-grid > .obs-mini:nth-child(5) { animation-delay: .16s; } .obs-grid > .obs-mini:nth-child(6) { animation-delay: .2s; } .obs-grid > .obs-mini:nth-child(7) { animation-delay: .24s; }
 }
+.obs-gauge { width: 100%; max-width: 280px; height: auto; display: block; }
 </style>
 
 <div class="obs">
@@ -886,6 +892,17 @@ body { background: var(--o-bg); color: var(--o-ink); }
       const r = brows.find((x) => x.row_label === blab); const chip = document.createElement('span'); chip.className = 'obs-mini-ratio';
       if (r) { chip.textContent = '2030 年 ' + r.value_text.replace('、', '—'); chip.style.background = (S.RCOL[blab] || {})['2030'] || 'var(--o-soft)'; chip.title = '需要 ÷ 能提供'; }
       const idb = document.createElement('div'); idb.className = 'obs-mini-id'; idb.append(ico, nm); top.append(idb, chip);
+      // a small 0.5—1.5 scale: where the 2030 ratio sits relative to 1
+      const gm = r && S.mid(r); let gauge = null;
+      if (gm) { const GW = 240, gx = d3.scaleLinear().domain([0.5, 1.5]).range([8, GW - 8]).clamp(true), col = gm.mid > 1.005 ? 'var(--o-need)' : gm.mid < 0.995 ? 'var(--o-supply)' : 'var(--o-plan)';
+        const gs = d3.create('svg').attr('class', 'obs-gauge').attr('viewBox', `0 0 ${GW} 26`).attr('role', 'img').attr('aria-label', `2030 年需要 ÷ 能提供 ${r.value_text.replace('、', '—')}，竖线为 1`);
+        gs.append('rect').attr('x', 8).attr('y', 9).attr('width', GW - 16).attr('height', 6).attr('rx', 3).style('fill', 'var(--o-soft)');
+        gs.append('rect').attr('x', gx(1)).attr('y', 9).attr('width', gx(1.5) - gx(1)).attr('height', 6).attr('rx', 3).style('fill', 'var(--o-need)').style('opacity', 0.12);
+        gs.append('line').attr('x1', gx(1)).attr('x2', gx(1)).attr('y1', 4).attr('y2', 20).style('stroke', 'var(--o-ink)').style('stroke-width', 1.2);
+        if (gm.hi > gm.lo) gs.append('rect').attr('x', gx(gm.lo)).attr('y', 8).attr('width', Math.max(3, gx(gm.hi) - gx(gm.lo))).attr('height', 8).attr('rx', 4).style('fill', col).style('opacity', 0.45);
+        gs.append('circle').attr('cx', gx(gm.mid)).attr('cy', 12).attr('r', 5).style('fill', col).style('stroke', 'var(--o-panel)').style('stroke-width', 1.5);
+        [[0.5, '0.5'], [1, '1'], [1.5, '1.5']].forEach(([v, s]) => gs.append('text').attr('x', gx(v)).attr('y', 26).attr('text-anchor', 'middle').style('font-size', '8px').text(s));
+        gauge = gs.node(); }
       const W = idx === 0 && wide ? 540 : 260, H = 118, m = { t: 8, r: 6, b: 16, l: 6 };
       const yrs = [...nd, ...sd, ...band].map((d) => d.year); const vals = [...nd.map((d) => d.v), ...sd.map((d) => d.v), ...band.map((d) => d.hi)];
       const x = d3.scaleLinear().domain(d3.extent(yrs)).range([m.l, W - m.r]); const y = d3.scaleLinear().domain([0, d3.max(vals) * 1.08]).range([H - m.b, m.t]);
@@ -896,7 +913,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
       ln(sd, key === 'compute' ? 'var(--o-power)' : 'var(--o-supply)', 2); ln(nd, 'var(--o-need)', 2);
       const ex = d3.extent(yrs); svg.append('text').attr('x', m.l).attr('y', H - 3).text(ex[0]); svg.append('text').attr('x', W - m.r).attr('y', H - 3).attr('text-anchor', 'end').text(ex[1]);
       const nt = document.createElement('div'); nt.className = 'obs-mini-note'; nt.textContent = note;
-      card.append(top, svg.node(), nt);
+      card.append(top, ...(gauge ? [gauge] : []), svg.node(), nt);
       card.addEventListener('click', () => { S.state.res = key; const sel = document.getElementById('res-pick'); if (sel) sel.value = key; dash.draw('series'); dash.draw('res-src'); S.open('resources'); try { history.replaceState(null, '', '#r-' + key); } catch (e) { /* optional */ } window.scrollTo({ top: 0 }); });
       return card;
     }));
