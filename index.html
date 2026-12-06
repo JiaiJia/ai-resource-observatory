@@ -249,7 +249,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
         <div class="obs-step" data-step="2"><div class="obs-step-card"><span class="obs-step-k">3 / 7</span><h3>机房大致够</h3><p>按数据中心一章的建设路径，能装进已通电机房的约 4.72 亿，需要约为它的 1.00—1.04 倍。电力和机房是对同一批机房的两种估计，不能叠加。</p></div></div>
         <div class="obs-step" data-step="3"><div class="obs-step-card"><span class="obs-step-k">4 / 7</span><h3>每年最先限制的都是电</h3><p>把各环最多能撑多少芯片放在一起：2027—2030 年最少的每年都是电，其次是机房。内存 2027 年约 0.99—1.03 亿，和要装的 1.04 亿相近。</p></div></div>
         <div class="obs-step" data-step="4"><div class="obs-step-card"><span class="obs-step-k">5 / 7</span><h3>其余环节</h3><p>2030 年，HBM 为 1.05—1.20，去掉 2026 年的起点约为 1；光模块为 0.65—1.01，范围跨过 1。闪存 1.02、硬盘 1.17，大于 1 表示涨价、减配，不限制芯片的产量。</p></div></div>
-        <div class="obs-step" data-step="5"><div class="obs-step-card"><span class="obs-step-k">6 / 7</span><h3>什么会让结论反过来</h3><p>电力供给取高时，2030 年按电降到 0.79；每个 token 所需的算力每年降为 1/3 时为 0.97。token 增速和每个 H100e 的功率改变幅度，不改方向。到“调情景”可以把几项一起改。</p></div></div>
+        <div class="obs-step" data-step="5"><div class="obs-step-card"><span class="obs-step-k">6 / 7</span><h3>什么会让结论反过来</h3><p>电力供给取高时，2030 年按电降到 0.79—0.81；每个 token 所需的算力每年降为 1/3 时为 0.97—1.03，但这一档在报告的模型里没有对应的证据，只作参照。token 增速和每个 H100e 的功率改变幅度，不改方向。到“调情景”可以把几项一起改。</p></div></div>
         <div class="obs-step" data-step="6"><div class="obs-step-card"><span class="obs-step-k">7 / 7</span><h3>2027 年就能检验</h3><p>美国 2027 年全年新通电的 IT 功率超过约 20 GW，支持数据中心一章的看法；低于约 15 GW，支持电力一侧。“跟踪”页列了 13 项可以按季度核对的指标。</p></div></div>
       </div>
     </div>
@@ -949,19 +949,25 @@ body { background: var(--o-bg); color: var(--o-ink); }
   S.state.scen = { pw: 'mid', tok: 'mid', alg: '0', kw: '0' };
   const CTL = [['pw', '电力供给', [['lo', '低'], ['mid', '中'], ['hi', '高']], '电力一章的低、中、高情景。只影响按电的比例。'],
     ['tok', 'token 增速', [['low', '低'], ['mid', '中'], ['high', '高']], '按 token 计量的推理每年增长多少。'],
-    ['alg', '每个 token 所需的算力', [['0', '不降'], ['0.5', '每年降为 1/1.5'], ['2.0', '每年降为 1/3']], '报告主值不扣算法进步，为报告的判断。'],
+    ['alg', '每个 token 所需的算力', [['0', '不降'], ['0.5', '每年降为 1/1.5'], ['2.0', '每年降为 1/3']], '报告主值不扣算法进步，为报告的判断；每年降为 1/3 一档在模型里没有对应的证据，只作参照。'],
     ['kw', '每个 H100e 的功率', [['-1', '低'], ['0', '中'], ['1', '高']], '2027—2030 年卖出的芯片低或高 15%—30%。模型只在电力供给取中时有结果。']];
   const scenKey = () => { const s = S.state.scen; return `${s.tok}|${s.alg}|${s.pw}|${s.kw}`; };
+  function syncScen() {
+    document.querySelectorAll('.obs-ctl [data-k]').forEach((b) => { const k = b.dataset.k, v = b.dataset.v;
+      b.setAttribute('aria-pressed', String(S.state.scen[k] === v)); b.disabled = k === 'kw' && S.state.scen.pw !== 'mid' && v !== '0'; });
+    ['scen-read', 'scen-chart'].forEach((x) => dash.draw(x));
+  }
   dash.draw('scen-controls', (el) => {
+    if (el.childElementCount) { syncScen(); return; }
     el.replaceChildren(...CTL.map(([k, name, opts, hint]) => {
       const box = document.createElement('div'); box.className = 'obs-ctl';
       const n = document.createElement('div'); n.className = 'obs-ctl-name'; n.textContent = name;
       const seg = document.createElement('span'); seg.className = 'obs-seg'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', name);
-      opts.forEach(([v, lab]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = lab; b.setAttribute('aria-pressed', String(S.state.scen[k] === v));
-        if (k === 'kw' && S.state.scen.pw !== 'mid' && v !== '0') b.disabled = true;
-        b.addEventListener('click', () => { S.state.scen[k] = v; if (k === 'pw' && v !== 'mid') S.state.scen.kw = '0'; ['scen-controls', 'scen-read', 'scen-chart'].forEach((x) => dash.draw(x)); }); seg.append(b); });
+      opts.forEach(([v, lab]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = lab; b.dataset.k = k; b.dataset.v = v;
+        b.addEventListener('click', () => { if (k === 'kw' && S.state.scen.pw !== 'mid' && v !== '0') return; S.state.scen[k] = v; if (k === 'pw' && v !== 'mid') S.state.scen.kw = '0'; syncScen(); }); seg.append(b); });
       const h = document.createElement('div'); h.className = 'obs-ctl-hint'; h.textContent = hint;
       box.append(n, seg, h); return box; }));
+    syncScen();
   });
   dash.draw('scen-read', (el) => {
     const c = S.SCEN[scenKey()], b = S.SCEN['mid|0|mid|0']; if (!c) { S.placeholder(el, '这一组合模型没有结果。'); return; }
