@@ -631,7 +631,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
       <div class="obs-scen-controls" data-draw="scen-controls"></div>
       <div class="obs-scen-out">
         <div class="obs-scen-read" data-draw="scen-read"></div>
-        <figure class="obs-fig"><figcaption><h3 class="obs-ctitle">这一组合下的海外 AI 芯片</h3><p class="obs-csub">年底在用的存量，亿 H100e，2027—2030 年。</p></figcaption>
+        <figure class="obs-fig"><figcaption><h3 class="obs-ctitle">这一组合下的海外 AI 芯片</h3><p class="obs-csub">年底在用的存量，亿 H100e，2027—2030 年。需要的浅色带为估法甲、估法乙上下端之间的范围；左侧的比例按两种估法的中间值计算，前者为估法甲，后者为估法乙。</p></figcaption>
           <div class="obs-chart" data-draw="scen-chart"></div>
           <div class="obs-foot"><span><b>来源：</b>报告算力一章的需求模型，含 2026 年的起点，按四项假设逐个组合运行；每个 H100e 的功率只在电力供给取中时有模型结果。</span></div>
         </figure>
@@ -648,7 +648,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
       <div class="obs-rows" data-draw="sens" data-source="sensitivity"></div>
       <div class="obs-foot"><span><b>来源：</b>报告各章和附录的单项敏感性表</span><button class="obs-btn" type="button" data-dl="sensitivity">下载数据（CSV）</button></div>
     </div>
-    <p class="obs-note">每行只改一项，其余取中情景。横条从该项各取值中的最低到最高，红竖线为中情景，虚线为 1。成对的估法只画估法甲；鼠标停在一行上，可看每个取值和对应的结果。同时改几项假设，见上方的组合情景。</p>
+    <p class="obs-note">每行只改一项，其余取中情景。横条从中情景画到该项的各个取值，按各取值离中情景的最大距离由大到小排列，与报告龙卷风图的读法一致；红竖线为中情景，虚线为 1。成对的估法只画估法甲；鼠标停在一行上，可看每个取值和对应的结果。同时改几项假设，见上方的组合情景。</p>
   </section>
 
   <section class="obs-sec" id="forecasts" hidden>
@@ -752,7 +752,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
       <li>方法：各类资源均以同一份芯片预测为起点。供给按厂商、按产品逐项加总，再和机构预测对照；算力的需要有两种估法，估法甲按用户实际租用算力的支出往下推，估法乙把 NVIDIA 的计划芯片算作需要。各环都用“需要 ÷ 能提供”衡量，排先后看各环最多能撑多少 H100e。</li>
       <li>页面上的数都取自 2026 年 12 月 6 日的报告；“瓶颈”栏目的排序和总览的底色（主结果以外）按区间中点。机构预测库收了报告引用的各家预测，按发布时间分行保存。</li>
       <li>计划每三个月更新一次：追加新的财报和机构预测，旧预测保留不覆盖，重算后在这里换上新数据，旧数据留档。</li>
-      <li>引用：《AI 基础设施供需研究》，2026 年 12 月 6 日。页面上的四组数据都可以在各图下方下载，每个数都记了它在报告中的位置。</li>
+      <li>引用：《AI 基础设施供需研究》，2026 年 12 月 6 日。页面上的五组数据都可以在各图下方和“数据下载”一节下载，每个数都记了它在报告中的位置。</li>
       <li>计划增加：2031 年；按地区细分；机构预测按其过去的偏差加权。</li>
     </ul>
   
@@ -775,7 +775,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
     <div class="obs-sechead obs-anchor" id="ab-log"><h2>更新记录</h2>
       <p class="obs-csub">每次更新的日期、改动和数据截止日期；既有数据和机构预测保留，不覆盖。</p></div>
     <div class="obs-card obs-scroll"><table class="obs-table obs-log"><thead><tr><th>日期</th><th>改动</th><th>数据截至</th></tr></thead><tbody>
-      <tr><td>2026 年 12 月 6 日</td><td>首次发布：六类资源 2027—2030 年的需要与能提供、瓶颈排序与瓶颈表、组合情景与单项敏感性、机构预测库、13 项先行指标、2025 年回测，均取自《AI 基础设施供需研究》同日稿。</td><td>2026 年 11 月 26 日</td></tr>
+      <tr><td>2026 年 12 月 6 日</td><td>首次发布：六类资源 2027—2030 年的需要与能提供、瓶颈排序与瓶颈表、组合情景与单项敏感性、机构预测库、13 项先行指标、2025 年回测，均取自 2026 年 12 月 6 日的《AI 基础设施供需研究》。</td><td>2026 年 11 月 26 日</td></tr>
     </tbody></table></div>
     <div class="obs-sechead obs-anchor" id="ab-cite"><h2>引用</h2></div>
     <div class="obs-cite-grid">
@@ -930,7 +930,8 @@ body { background: var(--o-bg); color: var(--o-ink); }
     ['取 tab:shared 的低值，3%、6%', '取低值：占六家厂商新增的 3%（2027 年）、6%（2028—2030 年）'],
     ['取 tab:shared 的高值，9%、14%', '取高值：占六家厂商新增的 9%（2027 年）、14%（2028—2030 年）'],
     ['各行取 tab:pow-exus 的上沿，即美国受限时新机房移到美国以外的上限', '美国以外各地区都取报告推算的上沿，即美国受限时新机房移到美国以外的上限'],
-    ['2026 年真实需要 ÷ 出货（T）', '2026 年真实需要 ÷ 出货']
+    ['2026 年真实需要 ÷ 出货（T）', '2026 年真实需要 ÷ 出货'],
+    ['旧版，后改为 950', '早先发布为 945，后改为 950']
   ];
   S.metricName = (m) => {
     let s = m.metric.replace('（逗号后为 T 取 1.0—1.315 的范围）', '：各项假设（区间为 2026 年真实需要取出货的 1.0—1.315 倍）');
@@ -1533,8 +1534,10 @@ body { background: var(--o-bg); color: var(--o-ink); }
     const bR = baseTxt ? baseTxt.split('—').map(Number) : null;
     const val = (r) => { const a = S.num(r.value_a); if (Number.isFinite(a)) return a; const lo = S.num(r.range_low), hi = S.num(r.range_high); return Number.isFinite(lo) && Number.isFinite(hi) ? (lo + hi) / 2 : NaN; };
     const ends = (r) => { if (Number.isFinite(S.num(r.value_a))) return [S.num(r.value_a), S.num(r.value_a)]; const lo = S.num(r.range_low), hi = S.num(r.range_high); return Number.isFinite(lo) && Number.isFinite(hi) ? [lo, hi] : [val(r), val(r)]; };
-    const groups = d3.groups(rows.filter((r) => Number.isFinite(val(r))), (r) => S.plain(r.assumption)).map(([a, rs]) => { const es = rs.flatMap(ends); return { a, rs, lo: d3.min(es), hi: d3.max(es), multi: rs.some((r) => /同时/.test(r.assumption + r.setting)) }; });
-    groups.sort((p, q) => (p.multi - q.multi) || (q.hi - q.lo) - (p.hi - p.lo) || Math.abs(q.hi - base) - Math.abs(p.hi - base));
+    const b0 = Number.isFinite(base) ? base : (bR ? (bR[0] + bR[1]) / 2 : NaN);
+    const groups = d3.groups(rows.filter((r) => Number.isFinite(val(r))), (r) => S.plain(r.assumption)).map(([a, rs]) => { const es = rs.flatMap(ends); const span = Number.isFinite(b0) ? es.concat([b0]) : es;
+      return { a, rs, vlo: d3.min(es), vhi: d3.max(es), lo: d3.min(span), hi: d3.max(span), dist: Number.isFinite(b0) ? d3.max(es, (v) => Math.abs(v - b0)) : d3.max(es) - d3.min(es), multi: rs.some((r) => /同时/.test(r.assumption + r.setting)) }; });
+    groups.sort((p, q) => (p.multi - q.multi) || (q.dist - p.dist));
     const shown = limit ? groups.filter((d) => !d.multi).slice(0, limit) : groups;
     el.replaceChildren();
     if (!shown.length) { S.placeholder(el, '这项指标没有可画的数。'); return; }
@@ -1550,9 +1553,9 @@ body { background: var(--o-bg); color: var(--o-ink); }
       if (d.multi && !sepDone) { sepDone = true; const sp = document.createElement('p'); sp.className = 'obs-note'; sp.textContent = '下面几行同时改了多项，是压力情景，不属于单项：'; el.append(sp); }
       const row = document.createElement('div'); row.className = 'obs-row';
       const lab = document.createElement('div'); lab.className = 'obs-row-label'; lab.textContent = d.a + (d.multi ? '：' + S.plain(d.rs[0].setting) : '');
-      const svg = d3.create('svg').attr('role', 'img').attr('aria-label', `${d.a}：${S.fmt(d.lo)} 到 ${S.fmt(d.hi)}`);
+      const svg = d3.create('svg').attr('role', 'img').attr('aria-label', `${d.a}：${S.fmt(d.vlo)} 到 ${S.fmt(d.vhi)}`);
       const v = document.createElement('div'); v.className = 'obs-row-val';
-      v.textContent = d.hi > d.lo ? `${S.fmt(d.lo)}—${S.fmt(d.hi)}` : S.fmt(d.lo);
+      v.textContent = d.vhi > d.vlo ? `${S.fmt(d.vlo)}—${S.fmt(d.vhi)}` : S.fmt(d.vlo);
       v.title = d.rs.map((r) => `${S.plain(r.setting)}：${r.value_text || S.fmt(val(r))}`).join('\n');
       lab.title = v.title;
       row.append(lab, svg.node(), v); el.append(row); return { d, svg };
