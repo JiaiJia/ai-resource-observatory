@@ -113,7 +113,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
 .obs-btn:hover { border-color: var(--color-fg-muted); }
 .obs-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: 999px; overflow: hidden; }
 .obs-seg button { font: inherit; font-size: 12px; border: 0; background: none; padding: 3px 12px; cursor: pointer; color: var(--color-fg-muted); }
-.obs-seg button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg, #fff); }
+.obs-seg button[aria-pressed="true"] { background: var(--o-ink); color: var(--o-bg); }
 .obs-lede { font-size: var(--cds-font-size-body, 15px); }
 /* re-skin and new components, after the base rules so they win */
 .obs {
@@ -306,6 +306,133 @@ body { background: var(--o-bg); color: var(--o-ink); }
 .obs-mini-more .obs-mini-note { color: color-mix(in srgb, var(--o-bg) 75%, transparent); }
 .obs-more-arrow { font-size: 22px; }
 @media (max-width: 899px) { .obs-topbar { flex-wrap: nowrap; flex-direction: column; align-items: stretch; gap: 6px; } .obs-topbar .obs-tabs { overflow-x: auto; } }
+/* ---- batch 1: bottleneck chain, resource pages, timeline, data dictionary ---- */
+.obs-chain { display: grid; grid-template-columns: minmax(0, 1.25fr) 28px minmax(0, 1fr) 28px minmax(0, 1.25fr); align-items: center; gap: 8px; }
+.obs-chain-col { display: grid; gap: 8px; min-width: 0; }
+.obs-chain-k { font-size: 11px; letter-spacing: 0.06em; color: var(--o-muted); }
+.obs-chain-node { display: grid; gap: 2px; text-decoration: none; color: var(--o-ink); background: var(--o-panel); border: 1px solid var(--o-line); border-left: 3px solid var(--o-plan); border-radius: 8px; padding: 8px 10px; transition: border-color .15s, transform .15s; min-width: 0; }
+.obs-chain-node:hover, .obs-chain-node:focus-visible { border-color: var(--o-ink); transform: translateY(-1px); outline: none; }
+.obs-chain-node b { font-weight: 600; font-size: 14px; }
+.obs-chain-node small { font-size: 12px; color: var(--o-muted); line-height: 1.45; }
+.obs-chain-chip { border-left-color: var(--o-ink); padding-block: 14px; }
+.obs-chain-bind { border-left-color: var(--o-power); background: color-mix(in srgb, var(--o-power) 9%, var(--o-panel)); }
+.obs-chain-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.obs-chain-arrow { height: 2px; background: var(--o-line); position: relative; }
+.obs-chain-arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border-left: 7px solid var(--o-line); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+@media (max-width: 760px) { .obs-chain { grid-template-columns: minmax(0, 1fr); } .obs-chain-arrow { width: 2px; height: 18px; justify-self: center; } .obs-chain-arrow::after { right: -4px; top: auto; bottom: -1px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid var(--o-line); border-bottom: 0; } }
+.obs-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--o-muted); }
+.obs-seg button { font-variant-numeric: tabular-nums; }
+.obs-swatch-line { width: 3px; background: var(--o-ink); border-radius: 0; }
+.obs-swatch-dia { width: 10px; height: 10px; background: var(--o-ink); transform: rotate(45deg); border-radius: 1px; margin-right: 7px; }
+.obs-tag { display: inline-block; font-size: 11px; line-height: 1.5; padding: 0 7px; border-radius: 999px; background: color-mix(in srgb, var(--o-power) 18%, var(--o-panel)); color: var(--o-ink); white-space: nowrap; }
+.obs-cap { row-gap: 2px; }
+.obs-heat-wrap .obs-cell[tabindex] { cursor: help; }
+.obs-heat-wrap .obs-cell[tabindex]:focus-visible { outline: 2px solid var(--o-ink); outline-offset: 1px; }
+.obs-tipbox .n { color: var(--o-muted); font-size: 11.5px; line-height: 1.5; margin-top: 4px; }
+.obs-tipbox .r { display: flex; justify-content: space-between; gap: 12px; }
+.obs-tipbox .r span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.obs-tipbox .r.tot { border-top: 1px solid var(--o-line); margin-top: 4px; padding-top: 4px; font-weight: 600; }
+.obs-tipbox .obs-swatch { width: 9px; height: 9px; }
+.obs-res-switch { display: flex; flex-wrap: wrap; gap: 6px; }
+.obs-res-switch button { font: inherit; font-size: 14px; border: 1px solid var(--o-line); background: var(--o-panel); color: var(--o-muted); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.obs-res-switch button:hover { color: var(--o-ink); border-color: var(--o-muted); }
+.obs-res-switch button[aria-selected="true"] { background: var(--o-ink); color: var(--o-bg); border-color: var(--o-ink); }
+.obs-res-switch button:focus-visible { outline: 2px solid var(--o-supply); outline-offset: 2px; }
+.obs-res { display: grid; gap: 16px; min-width: 0; }
+.obs-res-head { display: grid; gap: 8px; padding-block: 4px 2px; }
+.obs-res-kicker { font-size: 12px; letter-spacing: 0.06em; color: var(--o-muted); }
+.obs-res-title { font-family: var(--o-display); font-weight: 700; font-size: clamp(24px, 3.2vw, 32px); margin: 0; line-height: 1.2; }
+.obs-res-concl { font-size: 15px; line-height: 1.75; max-width: 78ch; }
+.obs-res-stats, .obs-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 6px; }
+.obs-stat { background: var(--o-panel); border: 1px solid var(--o-line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.obs-stat b { font-family: var(--o-display); font-weight: 700; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.obs-stat span { font-size: 12.5px; color: var(--o-muted); line-height: 1.45; }
+.obs-figcap-row { display: flex !important; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.obs-res-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 900px) { .obs-res-grid { grid-template-columns: minmax(0, 1fr); } }
+.obs-comp-legend { gap: 6px 14px; }
+.obs .obs-ax { fill: var(--o-muted); font-size: 11px; }
+.obs .obs-val { fill: var(--o-ink); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.obs-res-method { gap: 10px; }
+.obs-method-dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 14px; line-height: 1.7; }
+.obs-method-dl dt { font-weight: 600; color: var(--o-ink); }
+.obs-method-dl dd { margin: 0; color: var(--o-ink); max-width: 80ch; }
+@media (max-width: 560px) { .obs-method-dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .obs-method-dl dd { margin-bottom: 8px; } }
+.obs-timeline { display: grid; gap: 6px; font-size: 13px; }
+.obs-tl-row { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 4px 6px; align-items: center; }
+.obs-tl-head { color: var(--o-muted); font-size: 12px; border-bottom: 1px solid var(--o-line); padding-bottom: 4px; }
+.obs-tl-name { grid-column: 1; line-height: 1.4; min-width: 0; }
+.obs-tl-bar { grid-row: 1; background: color-mix(in srgb, var(--o-supply) 16%, var(--o-panel)); border: 1px solid color-mix(in srgb, var(--o-supply) 45%, var(--o-panel)); border-radius: 6px; padding: 3px 8px; font-size: 12px; line-height: 1.4; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obs-tl-bar.cont { background: var(--o-soft); border-color: var(--o-line); color: var(--o-muted); }
+.obs-tl-sep { font-size: 11px; letter-spacing: 0.06em; color: var(--o-muted); margin-top: 8px; border-top: 1px dashed var(--o-line); padding-top: 6px; }
+@media (max-width: 640px) { .obs-tl-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } .obs-tl-name { grid-column: 1 / -1; } .obs-tl-bar { grid-row: 2; } .obs-tl-head .obs-tl-name { display: none; } .obs-tl-head .obs-tl-q { grid-row: 1; } }
+.obs-ind-status.st-wait { color: var(--o-muted); }
+.obs-ind-status.st-lo { color: var(--o-ink); background: color-mix(in srgb, var(--o-supply) 16%, var(--o-panel)); border-color: color-mix(in srgb, var(--o-supply) 45%, var(--o-panel)); }
+.obs-ind-status.st-mid { color: var(--o-ink); background: var(--o-soft); border-color: var(--o-plan); }
+.obs-ind-status.st-hi { color: var(--o-ink); background: color-mix(in srgb, var(--o-need) 14%, var(--o-panel)); border-color: color-mix(in srgb, var(--o-need) 45%, var(--o-panel)); }
+.obs-status-legend { gap: 8px 10px; }
+.obs-dict { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.obs-dict-card { background: var(--o-panel); border: 1px solid var(--o-line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; justify-items: start; min-width: 0; }
+.obs-dict-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; flex-wrap: wrap; }
+.obs-dict-meta { font-size: 12px; color: var(--o-muted); font-variant-numeric: tabular-nums; }
+.obs-dict-card details { width: 100%; font-size: 13px; }
+.obs-dict-card summary { cursor: pointer; color: var(--o-muted); }
+.obs-dict-card dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 10px; margin: 8px 0 0; line-height: 1.5; }
+.obs-dict-card dd { margin: 0; color: var(--o-ink); }
+.obs-dict-card code, .obs-pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+@media (max-width: 420px) { .obs-dict-card dl { grid-template-columns: minmax(0, 1fr); } .obs-dict-card dd { margin-bottom: 6px; } }
+.obs-cite-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.obs-cite-grid .obs-fig { align-content: start; }
+@media (max-width: 820px) { .obs-cite-grid { grid-template-columns: minmax(0, 1fr); } }
+.obs-pre { margin: 0; background: var(--o-soft); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; word-break: break-word; line-height: 1.6; color: var(--o-ink); }
+/* ---- secondary navigation, section titles, forecasts, tracking dashboard ---- */
+.obs-sec-title h2 { font-family: var(--o-display); font-weight: 700; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.3; }
+.obs-subnav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--obs-top, 56px)); z-index: 7; display: flex; gap: 0 22px; overflow-x: auto; scrollbar-width: none; background: color-mix(in srgb, var(--o-bg) 94%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--o-line); padding-top: 4px; min-width: 0; }
+.obs-subnav::-webkit-scrollbar { display: none; }
+.obs-subnav button { font: inherit; font-size: 14px; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 1px 9px; color: var(--o-muted); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; }
+.obs-subnav button:hover { color: var(--o-ink); }
+.obs-subnav button[aria-selected="true"], .obs-subnav button[aria-current="true"] { color: var(--o-ink); border-bottom-color: var(--o-ink); font-weight: 600; }
+.obs-subnav button:focus-visible { outline: 2px solid var(--o-supply); outline-offset: -2px; }
+.obs-subnav-n { font-size: 11px; color: var(--o-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.obs-anchor { scroll-margin-top: calc(var(--obs-top, 56px) + 64px); }
+.obs-chipset { display: flex; flex-wrap: wrap; gap: 6px; }
+.obs-chipset button { font: inherit; font-size: 13px; border: 1px solid var(--o-line); background: var(--o-panel); color: var(--o-muted); border-radius: 999px; padding: 5px 13px; cursor: pointer; }
+.obs-chipset button:hover { color: var(--o-ink); border-color: var(--o-muted); }
+.obs-chipset button[aria-pressed="true"] { background: var(--o-ink); color: var(--o-bg); border-color: var(--o-ink); }
+.obs-method-det summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; list-style-position: outside; }
+.obs-method-det[open] summary { margin-bottom: 12px; }
+.obs-method-hint { font-size: 12.5px; color: var(--o-muted); }
+.obs-method-det[open] .obs-method-hint { display: none; }
+.obs-fc-details summary { cursor: pointer; }
+.obs-fc-details[open] summary { margin-bottom: 8px; }
+.obs-track-groups { display: grid; gap: 22px; }
+.obs-track-group { display: grid; gap: 10px; }
+.obs-track-h { margin: 0; font-size: 15px; font-weight: 600; border-left: 4px solid var(--o-plan); padding-left: 10px; line-height: 1.3; }
+.obs-scale { display: grid; gap: 3px; margin-top: 4px; }
+.obs-scale-bar { display: flex; border-radius: 6px; overflow: hidden; border: 1px solid var(--o-line); }
+.obs-scale-z { font-size: 11.5px; line-height: 1.35; padding: 5px 6px; text-align: center; color: var(--o-ink); min-width: 0; overflow-wrap: anywhere; }
+.obs-scale-z.z0 { background: color-mix(in srgb, var(--o-supply) 15%, var(--o-panel)); }
+.obs-scale-z.z1 { background: var(--o-soft); border-inline: 1px solid var(--o-line); }
+.obs-scale-z.z2 { background: color-mix(in srgb, var(--o-need) 13%, var(--o-panel)); }
+.obs-scale-ticks { position: relative; height: 15px; font-size: 11px; color: var(--o-muted); font-variant-numeric: tabular-nums; }
+.obs-scale-ticks span { position: absolute; transform: translateX(-50%); }
+.obs-scale-unit { font-size: 11px; color: var(--o-muted); }
+.obs-figcap-row > * { min-width: 0; max-width: 100%; }
+.obs-figcap-row > div:first-child { flex: 1 1 300px; }
+.obs-fig > * { min-width: 0; }
+.obs-figcap-row .obs-controls { flex: 1 1 240px; justify-content: flex-end; flex-wrap: wrap; }
+.obs-figcap-row .obs-controls select { flex: 1 1 160px; width: auto; min-width: 0; max-width: 340px; }
+.obs-figcap-row .obs-controls > span { display: contents; }
+#fc-q { flex: 1 1 260px; }
+#fc-year { flex: 0 0 auto; width: auto; }
+.obs-scen-presets { display: grid; gap: 6px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--o-line); }
+.obs-bt .obs-bt-h { grid-column: 1 / -1; max-width: none; margin: 10px 0 0; font-size: 13px; font-weight: 600; color: var(--o-ink); border-top: 1px solid var(--o-line); padding-top: 8px; }
+.obs-bt-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.obs-bt-note { background: var(--o-panel); border: 1px solid var(--o-line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.obs-bt-note .obs-faq-src { font-size: 12px; color: var(--o-muted); }
+.obs-bt-note p { font-size: 13.5px; line-height: 1.65; margin: 0; }
+.obs-log td:first-child, .obs-log td:last-child { white-space: nowrap; }
+@media (max-width: 560px) { .obs-bt { grid-template-columns: minmax(0, 1fr) max-content; row-gap: 2px; } .obs-bt .obs-row-label { grid-column: 1 / -1; margin-top: 6px; } .obs-bt .obs-axis > span:first-child { display: none; } }
 .obs [hidden] { display: none !important; }
 </style>
 
@@ -314,12 +441,12 @@ body { background: var(--o-bg); color: var(--o-ink); }
     <a class="obs-brand" href="#overview" aria-label="AI 资源供需观测站，回到总览"><svg class="obs-logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="6" height="12" rx="1.5" fill="var(--o-supply)"></rect><rect x="13" y="9" width="6" height="20" rx="1.5" fill="var(--o-need)"></rect><rect x="23" y="13" width="6" height="16" rx="1.5" fill="var(--o-power)"></rect><path d="M2 12 L30 5" stroke="var(--o-ink)" stroke-width="2" stroke-linecap="round"></path></svg><span>AI 资源供需观测站</span></a>
   <nav class="obs-tabs" role="tablist" aria-label="视图">
     <button class="obs-tab" role="tab" data-tab="overview" aria-selected="true">总览</button>
-    <button class="obs-tab" role="tab" data-tab="hardware" aria-selected="false">瓶颈先后</button>
-    <button class="obs-tab" role="tab" data-tab="resources" aria-selected="false">各类资源</button>
-    <button class="obs-tab" role="tab" data-tab="sensitivity" aria-selected="false">调情景</button>
-    <button class="obs-tab" role="tab" data-tab="forecasts" aria-selected="false">机构预测</button>
+    <button class="obs-tab" role="tab" data-tab="hardware" aria-selected="false">瓶颈</button>
+    <button class="obs-tab" role="tab" data-tab="resources" aria-selected="false">资源</button>
+    <button class="obs-tab" role="tab" data-tab="sensitivity" aria-selected="false">情景</button>
+    <button class="obs-tab" role="tab" data-tab="forecasts" aria-selected="false">预测</button>
     <button class="obs-tab" role="tab" data-tab="tracking" aria-selected="false">跟踪</button>
-    <button class="obs-tab" role="tab" data-tab="about" aria-selected="false">方法</button>
+    <button class="obs-tab" role="tab" data-tab="about" aria-selected="false">方法与数据</button>
   </nav>
   </div>
   <header class="obs-head obs-hero" id="head">
@@ -351,13 +478,13 @@ body { background: var(--o-bg); color: var(--o-ink); }
       <div class="obs-tour-body">
         <div class="obs-tour-left">
           <div class="obs-tour-k" id="tour-k" aria-live="polite">第 1 步，共 7 步</div>
-          <div class="obs-tour-text" data-step="0"><h3>计划芯片多于需要</h3><p>到 2030 年，海外计划装上的 AI 芯片约 7.19 亿 H100e，需要约 3.83 亿到 5.82 亿。仅就芯片而言，需要约为计划的 0.66—0.68，芯片本身不构成约束。</p><div class="obs-tour-stat"><b>0.66—0.68</b><span>2030 年，需要 ÷ 计划的芯片</span></div></div>
+          <div class="obs-tour-text" data-step="0"><h3>计划芯片多于需要</h3><p>到 2030 年，海外计划装上的 AI 芯片约 7.19 亿 H100e，需要约 3.83 亿到 5.82 亿。仅就芯片而言，需要约为计划的 0.66—0.68，芯片本身不是瓶颈。</p><div class="obs-tour-stat"><b>0.66—0.68</b><span>2030 年，需要 ÷ 计划的芯片</span></div></div>
           <div class="obs-tour-text" data-step="1" hidden><h3>能接上电的芯片少于需要</h3><p>按电力一章的供电路径，2030 年海外能接上电的芯片约 3.36 亿 H100e，需要约为它的 1.41—1.46 倍。</p><div class="obs-tour-stat"><b>1.41—1.46</b><span>2030 年，需要 ÷ 能接上电的</span></div></div>
           <div class="obs-tour-text" data-step="2" hidden><h3>按机房算，需要与供给大致相当</h3><p>按数据中心一章的建设路径，能装进已通电机房的约 4.72 亿，需要约为它的 1.00—1.04 倍。电力和机房是对同一批机房的两种估计，不能叠加。</p><div class="obs-tour-stat"><b>1.00—1.04</b><span>2030 年，需要 ÷ 能装进机房的</span></div></div>
-          <div class="obs-tour-text" data-step="3" hidden><h3>每年最先限制的都是电</h3><p>比较各环节按年底存量最多能支撑的芯片数：2027—2030 年按电力一侧，最少的每年都是电；按机房一侧则为数据中心，两者为同一环节的两种估计，取其一。内存 2027 年约 0.99—1.03 亿，和要装的 1.04 亿相近。</p><div class="obs-tour-stat"><b>3.36 亿</b><span>2030 年按电最多能撑的 H100e，要装的是 7.19 亿</span></div></div>
+          <div class="obs-tour-text" data-step="3" hidden><h3>每年最先限制的都是电</h3><p>比较各环节按年底存量最多能撑多少 H100e：2027—2030 年按电力一侧，最少的每年都是电；按机房一侧则为数据中心，两者为同一环节的两种估计，取其一。内存 2027 年约 0.99—1.03 亿，和要装的 1.04 亿相近。</p><div class="obs-tour-stat"><b>3.36 亿</b><span>2030 年按电最多能撑的 H100e，要装的是 7.19 亿</span></div></div>
           <div class="obs-tour-text" data-step="4" hidden><h3>其余环节</h3><p>2030 年，HBM 为 1.05—1.20，去掉 2026 年的起点约为 1；光模块为 0.65—1.01，范围跨过 1。闪存 1.02、硬盘 1.17，大于 1 表示涨价、减配，不限制芯片的产量。</p><div class="obs-tour-stat"><b>1.05—1.20</b><span>2030 年，HBM 的需要 ÷ 供给</span></div></div>
-          <div class="obs-tour-text" data-step="5" hidden><h3>哪些假设会改变结论</h3><p>电力供给取高时，2030 年按电降到 0.79—0.81；每个 token 所需的算力每年降为 1/3 时为 0.97—1.03，但这一档在报告的模型里没有对应的证据，只作参照。token 增速和每个 H100e 的功率只影响幅度，不改变方向。多项假设的组合见“调情景”。</p><div class="obs-tour-stat"><b>0.79—0.81</b><span>电力供给取高时，2030 年按电</span></div></div>
-          <div class="obs-tour-text" data-step="6" hidden><h3>2027 年的检验指标</h3><p>美国 2027 年全年新通电的 IT 功率超过约 20 GW，支持数据中心一章的看法；低于约 15 GW，支持电力一侧。“跟踪”页列出 13 项可按季度核对的先行指标。</p><div class="obs-tour-stat"><b>15 / 20 GW</b><span>美国 2027 年新通电 IT 功率的两条检验线</span></div></div>
+          <div class="obs-tour-text" data-step="5" hidden><h3>哪些假设会改变结论</h3><p>电力供给取高时，2030 年按电降到 0.79—0.81；每个 token 所需的算力每年降为 1/3 时为 0.97—1.03，但这一档在报告的模型里没有对应的证据，只作参照。token 增速和每个 H100e 的功率只影响幅度，不改变方向。多项假设的组合见“情景”栏目。</p><div class="obs-tour-stat"><b>0.79—0.81</b><span>电力供给取高时，2030 年按电</span></div></div>
+          <div class="obs-tour-text" data-step="6" hidden><h3>2027 年的检验指标</h3><p>美国 2027 年全年新通电的 IT 功率超过约 20 GW，支持数据中心一章的看法；低于约 15 GW，支持电力一侧。“跟踪”栏目列出 13 项可按季度核对的先行指标。</p><div class="obs-tour-stat"><b>15 / 20 GW</b><span>美国 2027 年新通电 IT 功率的两条检验线</span></div></div>
           <div class="obs-tour-nav">
             <button type="button" class="obs-nav-btn" id="tour-prev" aria-label="上一步">← 上一步</button>
             <div class="obs-tour-bar" aria-hidden="true"><span id="tour-bar"></span></div>
@@ -386,96 +513,133 @@ body { background: var(--o-bg); color: var(--o-ink); }
   </section>
 
   <section class="obs-sec" id="hardware" hidden>
-    <div class="obs-sechead" style="margin-top:0">
-      <h2>各环节每年的“需要 ÷ 能提供”</h2>
-      <p class="obs-csub">大于 1 表示需要多于能提供，2027—2030 年，中情景。</p>
+    <div class="obs-sechead obs-sec-title" style="margin-top:0">
+      <h2>2027—2030 年，按电力一侧，每年最先限制芯片数的是电</h2>
+      <p class="obs-csub">各环节的“需要 ÷ 能提供”口径不同，不能直接比较大小。报告按各环节最多能撑多少 H100e 排先后：按年底存量计，能撑的最少的一项即为当年的瓶颈。</p>
     </div>
-    <div class="obs-controls">
-      <label for="heat-view">看法</label>
-      <select class="dash-select" id="heat-view" aria-label="看法">
-        <option value="bottleneck">按计划的芯片全部造出（主结果）</option>
-        <option value="bottleneck-growth">去掉 2026 年本来就缺的部分</option>
-        <option value="bottleneck-need">只买真正需要的芯片</option>
-      </select>
-    </div>
-    <div class="obs-card">
-      <div class="obs-scroll" data-draw="heat" data-source="bottleneck"></div>
+    <nav class="obs-subnav" data-anchors aria-label="瓶颈栏目内导航"><button type="button" data-target="hw-chain">环节与口径</button><button type="button" data-target="hw-rank">瓶颈排序</button><button type="button" data-target="hw-table">瓶颈表</button><button type="button" data-target="hw-other">其余环节</button></nav>
+    <figure class="obs-fig obs-anchor" id="hw-chain">
+      <figcaption><h3 class="obs-ctitle">环节与口径</h3><p class="obs-csub">左侧各项每年随芯片一次用掉，按当年的量比较；右侧机房与电力按年底存量比较。点击各项查看该资源的详细数据。</p></figcaption>
+      <div class="obs-chain" aria-label="产业链示意">
+        <div class="obs-chain-col">
+          <div class="obs-chain-k">按当年的量比较</div>
+          <a class="obs-chain-node" href="#r-hbm"><b>内存（HBM）</b><small>约为 1，约束体现为每块芯片的显存配置</small></a>
+          <a class="obs-chain-node" href="#r-optical"><b>网络（光模块）</b><small>中情景不限制芯片，范围跨过 1</small></a>
+          <a class="obs-chain-node" href="#r-flash"><b>存储：闪存</b><small>大于 1 体现为涨价、减配</small></a>
+          <a class="obs-chain-node" href="#r-hdd"><b>存储：硬盘</b><small>大于 1 体现为涨价、减配</small></a>
+        </div>
+        <div class="obs-chain-arrow" aria-hidden="true"></div>
+        <div class="obs-chain-col obs-chain-mid">
+          <div class="obs-chain-k">年底存量</div>
+          <a class="obs-chain-node obs-chain-chip" href="#r-compute"><b>AI 芯片</b><small>2028 年起，芯片本身不是瓶颈</small></a>
+        </div>
+        <div class="obs-chain-arrow" aria-hidden="true"></div>
+        <div class="obs-chain-col">
+          <div class="obs-chain-k">年底存量，同一环节的两种估计，取其一</div>
+          <div class="obs-chain-pair">
+            <a class="obs-chain-node obs-chain-bind" href="#r-power"><b>电力</b><small>按电力一侧，2027—2030 年每年的瓶颈</small></a>
+            <a class="obs-chain-node" href="#r-dc"><b>数据中心</b><small>按机房一侧估计同一批机房</small></a>
+          </div>
+        </div>
+      </div>
+    </figure>
+    <figure class="obs-fig obs-anchor" id="hw-rank">
+      <figcaption><h3 class="obs-ctitle">瓶颈排序：各环节最多能撑多少 H100e，年底存量</h3><p class="obs-csub">亿 H100e，海外；各项先扣除其他用户。</p></figcaption>
+      <div class="obs-controls">
+        <span class="obs-seg" role="group" aria-label="年份" id="hw-year-seg"><button type="button" data-year="2027" aria-pressed="false">2027</button><button type="button" data-year="2028" aria-pressed="false">2028</button><button type="button" data-year="2029" aria-pressed="false">2029</button><button type="button" data-year="2030" aria-pressed="true">2030</button></span>
+        <label class="obs-check"><input type="checkbox" id="hw-nopower"> 不含电力和数据中心</label>
+      </div>
+      <div class="obs-rows obs-cap" data-draw="cap-stock" data-source="bottleneck"></div>
+      <div class="obs-legend"><span><span class="obs-swatch" style="background: var(--o-power)"></span>能撑的最少的一项，即当年的瓶颈</span><span><span class="obs-swatch obs-swatch-line"></span>年底需要装的</span><span><span class="obs-swatch" style="background: var(--o-plan); opacity: .45"></span>区间</span></div>
+      <div class="obs-foot"><span><b>来源：</b>报告概论瓶颈表底部“最多能撑多少 H100e”各行。内存的年底存量按每块 192—384 GB，封顶为需要装的数量。</span><button class="obs-btn" type="button" data-dl="bottleneck">下载数据（CSV）</button></div>
+    </figure>
+    <figure class="obs-fig">
+      <figcaption><h3 class="obs-ctitle">内存和网络最多能撑多少 H100e，当年新增</h3><p class="obs-csub">亿 H100e；竖线为当年计划新增。</p></figcaption>
+      <div class="obs-rows obs-cap" data-draw="cap-flow" data-source="bottleneck"></div>
+    </figure>
+    <figure class="obs-fig obs-anchor" id="hw-table">
+      <figcaption><h3 class="obs-ctitle">瓶颈表：各环节每年的“需要 ÷ 能提供”</h3><p class="obs-csub">2027—2030 年，中情景；大于 1 表示需要多于能提供。鼠标停在格子上可查看两种估法和出处。</p></figcaption>
+      <div class="obs-controls">
+        <label for="heat-view">口径</label>
+        <select class="dash-select" id="heat-view" aria-label="口径">
+          <option value="bottleneck">按计划的芯片全部造出（主结果）</option>
+          <option value="bottleneck-growth">扣除 2026 年已有的缺口</option>
+          <option value="bottleneck-need">按需要的芯片</option>
+        </select>
+      </div>
+      <div class="obs-scroll obs-heat-wrap" data-draw="heat" data-source="bottleneck"></div>
       <div class="obs-legend">
         <span><span class="obs-swatch" style="background: #D4DEF6"></span>小于 1</span>
         <span><span class="obs-swatch" style="background: #F8C7C9"></span>大于 1，颜色越深离 1 越远；区间按中点取色</span>
-        <span>“a—b”为区间；算力几行的区间来自报告的两种估法</span>
+        <span>“a—b”为区间；算力各行的区间来自报告的两种估法</span>
       </div>
-      <div class="obs-foot"><span><b>来源：</b>报告概论的瓶颈表和附录；下载的数据里 source_ref 一列记了每个数在报告中的位置</span><button class="obs-btn" type="button" data-dl="bottleneck">下载数据（CSV）</button></div>
-    </div>
-    <p class="obs-note">主结果的底色与报告的瓶颈表相同。算力、数据中心、电力为年底存量，内存、存储、网络为当年的量，两种比例不能直接比大小，排先后见“瓶颈先后”。数据中心和电力两行是同一环节的两种看法，取其一。存储大于 1 表示涨价、减配，不限制芯片的产量。买芯片的钱只比五家云厂商的资本开支预测，不上色，不作瓶颈判断。</p>
-    <div class="obs-sechead"><h2>按电力一侧，每年最先限制芯片数的是电</h2></div>
-    <p class="obs-note">各环的比例口径不同，不能直接比大小。报告的读法是看各环最多能撑多少 H100e：按年底存量算，各关能撑的最少的一项就是当年的瓶颈。</p>
-    <div class="obs-controls">
-      <label for="hw-year">年份</label>
-      <select class="dash-select" id="hw-year" aria-label="年份">
-        <option value="2027">2027 年</option>
-        <option value="2028">2028 年</option>
-        <option value="2029">2029 年</option>
-        <option value="2030" selected>2030 年</option>
-      </select>
-      <label><input type="checkbox" id="hw-nopower"> 不看电和机房</label>
-    </div>
-    <div class="obs-card">
-      <h3 class="obs-h3">年底存量：最多能撑多少 H100e（亿）</h3>
-      <div class="obs-rows" data-draw="cap-stock" data-source="bottleneck"></div>
-      <div class="obs-legend"><span><span class="obs-swatch" style="background: var(--obs-red)"></span>最少的一项，即当年的瓶颈</span><span>竖线：年底需要装的</span><span>浅色段：区间</span></div>
-    </div>
-    <div class="obs-card">
-      <h3 class="obs-h3">当年新增：最多能撑多少 H100e（亿）</h3>
-      <div class="obs-rows" data-draw="cap-flow" data-source="bottleneck"></div>
-      <div class="obs-legend"><span>竖线：当年计划新增</span></div>
-    </div>
-    <div class="obs-card">
-      <h3 class="obs-h3">电力和机房以外各环节的“需要 ÷ 能提供”</h3>
+      <div class="obs-foot"><span><b>来源：</b>报告概论的瓶颈表和附录；下载数据的 source_ref 一列为每个数在报告中的位置。</span><button class="obs-btn" type="button" data-dl="bottleneck">下载数据（CSV）</button></div>
+    </figure>
+    <p class="obs-note">主结果的底色与报告的瓶颈表相同。算力、数据中心、电力为年底存量之比，内存、存储、网络为当年的量之比，两类比例不能直接比较大小。数据中心和电力为同一环节的两种估计，取其一。存储大于 1 表示涨价、减配，不限制芯片的产量。买芯片的钱只与五家云厂商的资本开支预测比较，不上色，不作瓶颈判断。</p>
+    <figure class="obs-fig obs-anchor" id="hw-other">
+      <figcaption><h3 class="obs-ctitle">电力和机房以外各环节的“需要 ÷ 能提供”</h3><p class="obs-csub" id="hw-other-sub">2030 年，中情景；年份随上方选择。</p></figcaption>
       <div class="obs-rows" data-draw="hw" data-source="bottleneck"></div>
-    </div>
-    <p class="obs-note">各数先扣其他用户，为报告的假设。内存的年底存量按每块 192—384 GB，当年新增按 192 GB，都封顶，最多等于需要装的或计划新增。</p>
-    <div class="obs-foot"><span><b>来源：</b>报告概论瓶颈表底部的“最多能撑多少 H100e”几行</span><button class="obs-btn" type="button" data-dl="bottleneck">下载数据（CSV）</button></div>
+    </figure>
   </section>
 
   <section class="obs-sec" id="resources" hidden>
-    <h2>逐年的需要和能提供</h2>
-    <p class="obs-csub">各类资源 2022—2030 年的需要和能提供；2026 年及以前为历史或估计，之后为预测。</p>
-    <div class="obs-controls">
-      <label for="res-pick">资源</label>
-      <select class="dash-select" id="res-pick" aria-label="资源">
-        <option value="compute">算力（海外）</option>
-        <option value="hbm">内存（HBM）</option>
-        <option value="flash">存储：闪存（全球）</option>
-        <option value="hdd">存储：硬盘（全球）</option>
-        <option value="optical">网络：光模块（全球）</option>
-        <option value="dc">数据中心（海外）</option>
-        <option value="power">电力（海外）</option>
-      </select>
-      <span class="obs-seg" role="group" aria-label="显示方式"><button type="button" data-resview="chart" aria-pressed="true">图</button><button type="button" data-resview="table" aria-pressed="false">表</button></span>
+    <div class="obs-sechead obs-sec-title" style="margin-top:0">
+      <h2>各类资源</h2>
+      <p class="obs-csub">每类资源给出主要结论、逐年的需要和能提供、构成、单项敏感性和方法概要。2026 年及以前为历史或估计，之后为预测。</p>
     </div>
-    <div class="obs-card">
-      <div class="obs-chart" data-draw="series" data-source="series"></div>
-      <div class="obs-foot"><span><b>来源：</b><span data-draw="res-src">报告各章</span></span><button class="obs-btn" type="button" data-dl="series">下载数据（CSV）</button></div>
-    </div>
-    <p class="obs-note">实线为中情景，浅色带为供给的低、高情景（有的资源才有）。2026 年及以前为历史或估计。</p>
+    <nav class="obs-subnav" role="tablist" aria-label="资源" id="res-switch">
+      <button type="button" role="tab" data-res="compute" aria-selected="true">算力</button>
+      <button type="button" role="tab" data-res="power" aria-selected="false">电力</button>
+      <button type="button" role="tab" data-res="dc" aria-selected="false">数据中心</button>
+      <button type="button" role="tab" data-res="hbm" aria-selected="false">内存（HBM）</button>
+      <button type="button" role="tab" data-res="optical" aria-selected="false">光模块</button>
+      <button type="button" role="tab" data-res="flash" aria-selected="false">闪存</button>
+      <button type="button" role="tab" data-res="hdd" aria-selected="false">硬盘</button>
+    </nav>
+    <article class="obs-res" aria-live="polite">
+      <header class="obs-res-head" data-draw="res-head"></header>
+      <figure class="obs-fig">
+        <figcaption class="obs-figcap-row"><div><h3 class="obs-ctitle">逐年的需要和能提供</h3><p class="obs-csub" data-draw="res-unit"></p></div>
+          <span class="obs-seg" role="group" aria-label="显示方式"><button type="button" data-resview="chart" aria-pressed="true">图</button><button type="button" data-resview="table" aria-pressed="false">表</button></span></figcaption>
+        <div class="obs-chart" data-draw="series" data-source="series"></div>
+        <div class="obs-foot"><span><b>来源：</b><span data-draw="res-src">报告各章</span></span><button class="obs-btn" type="button" data-dl="series">下载数据（CSV）</button></div>
+      </figure>
+      <div class="obs-res-grid">
+        <figure class="obs-fig" id="res-comp-fig">
+          <figcaption><h3 class="obs-ctitle" data-draw="res-comp-title">构成</h3><p class="obs-csub" data-draw="res-comp-sub"></p></figcaption>
+          <div class="obs-chart" data-draw="res-comp" data-source="series"></div>
+          <div class="obs-legend obs-comp-legend" data-draw="res-comp-legend"></div>
+        </figure>
+        <figure class="obs-fig">
+          <figcaption><h3 class="obs-ctitle">单项敏感性</h3><p class="obs-csub" data-draw="res-sens-sub"></p></figcaption>
+          <div class="obs-rows" data-draw="res-sens" data-source="sensitivity"></div>
+          <div class="obs-foot"><span><b>来源：</b>报告各章和附录的单项敏感性表</span><button class="obs-btn" type="button" id="res-sens-all">全部假设与组合情景 →</button></div>
+        </figure>
+      </div>
+      <section class="obs-card obs-res-method" data-draw="res-method"></section>
+    </article>
   </section>
 
   <section class="obs-sec" id="sensitivity" hidden>
-    <div class="obs-sechead"><h2>组合情景</h2>
+    <div class="obs-sechead obs-sec-title" style="margin-top:0"><h2>情景分析</h2>
+      <p class="obs-csub">组合情景同时改动多项假设，由报告算力一章的模型计算；单项敏感性每次只改一项，取自报告各章和附录。</p></div>
+    <nav class="obs-subnav" data-anchors aria-label="情景栏目内导航"><button type="button" data-target="sc-combo">组合情景</button><button type="button" data-target="sc-sens">单项敏感性</button></nav>
+    <div class="obs-sechead obs-anchor" id="sc-combo"><h2>组合情景</h2>
       <p class="obs-csub">各组合均由报告算力一章的模型直接计算；单项改动的结果与报告的敏感性表一致。</p></div>
     <div class="obs-scen">
+      <div class="obs-scen-presets"><div class="obs-ctl-name">报告中的情景</div><div class="obs-chipset" role="group" aria-label="报告中的情景" data-draw="scen-presets"></div><div class="obs-ctl-hint">每个按钮只改一项假设，其余取中情景，结果与报告的单项敏感性表一致。</div></div>
       <div class="obs-scen-controls" data-draw="scen-controls"></div>
       <div class="obs-scen-out">
         <div class="obs-scen-read" data-draw="scen-read"></div>
         <figure class="obs-fig"><figcaption><h3 class="obs-ctitle">这一组合下的海外 AI 芯片</h3><p class="obs-csub">年底在用的存量，亿 H100e，2027—2030 年。</p></figcaption>
           <div class="obs-chart" data-draw="scen-chart"></div>
-          <div class="obs-foot"><span><b>来源：</b>报告算力一章的模型（need19 加 M3 与 2026 年起点），按四项假设逐个组合运行；每个 H100e 的功率只在电力供给取中时有模型结果。</span></div>
+          <div class="obs-foot"><span><b>来源：</b>报告算力一章的需求模型，含 2026 年的起点，按四项假设逐个组合运行；每个 H100e 的功率只在电力供给取中时有模型结果。</span></div>
         </figure>
       </div>
     </div>
-    <div class="obs-sechead"><h2>单项敏感性</h2></div>
-    <p class="obs-csub">每行仅改动一项，其余取中情景；横条越长，该项对结果的影响越大。</p>
+    <div class="obs-sechead obs-anchor" id="sc-sens"><h2>单项敏感性</h2>
+    <p class="obs-csub">每行仅改动一项，其余取中情景；横条越长，该项对结果的影响越大。先选资源，再选指标。</p></div>
+    <div class="obs-chipset" role="group" aria-label="资源" data-draw="sens-groups" data-source="sensitivity"></div>
     <div class="obs-controls">
       <label for="sens-pick">指标</label>
       <select class="dash-select" data-draw="sens-pick" id="sens-pick" aria-label="指标" data-source="sensitivity"></select>
@@ -488,53 +652,70 @@ body { background: var(--o-bg); color: var(--o-ink); }
   </section>
 
   <section class="obs-sec" id="forecasts" hidden>
-    <h2>机构预测</h2>
-    <p class="obs-csub">报告引用过的机构预测，按发布时间分行保存；空心点表示报告把它用作输入，与它比较不算独立印证。</p>
-    <div class="obs-controls">
-      <label for="fc-q">量</label>
-      <select class="dash-select" data-draw="fc-q" id="fc-q" aria-label="量" data-source="forecasts"></select>
-      <label for="fc-year">预测年份</label>
-      <select class="dash-select" data-draw="fc-year" id="fc-year" aria-label="预测年份" data-source="forecasts"></select>
-    </div>
-    <div class="obs-card">
+    <div class="obs-sechead obs-sec-title" style="margin-top:0"><h2>机构预测</h2>
+      <p class="obs-csub">报告引用的各家机构预测，按发布时间分行保存，新预测追加、不覆盖旧预测。空心点表示报告将该预测用作输入，与之比较不构成独立印证。</p></div>
+    <nav class="obs-subnav" role="tablist" aria-label="按资源选择预测量" data-draw="fc-groups" data-source="forecasts"></nav>
+    <div class="obs-kpis" data-draw="fc-stats" data-source="forecasts"></div>
+    <figure class="obs-fig">
+      <figcaption><h3 class="obs-ctitle" data-draw="fc-time-title">本报告与机构预测</h3><p class="obs-csub" data-draw="fc-time-sub"></p></figcaption>
+      <div class="obs-chart" data-draw="fc-time" data-source="forecasts"></div>
+      <div class="obs-legend" data-draw="fc-time-legend" data-source="forecasts"></div>
+    </figure>
+    <figure class="obs-fig">
+      <figcaption class="obs-figcap-row"><div><h3 class="obs-ctitle">机构预测库</h3><p class="obs-csub">报告引用的全部机构预测，按预测量和预测年份查看。横条为各家给出的区间，圆点为中值，按数值由小到大排列。</p></div>
+        <div class="obs-controls"><label for="fc-q">预测量</label><select class="dash-select" data-draw="fc-q" id="fc-q" aria-label="预测量" data-source="forecasts"></select><label for="fc-year">预测年份</label><select class="dash-select" data-draw="fc-year" id="fc-year" aria-label="预测年份" data-source="forecasts"></select></div></figcaption>
       <div class="obs-rows" data-draw="fc-plot" data-source="forecasts"></div>
       <div class="obs-legend">
         <span><span class="obs-swatch" style="background: var(--obs-blue)"></span>原文</span>
         <span><span class="obs-swatch" style="background: var(--obs-amber)"></span>转述</span>
         <span><span class="obs-swatch" style="background: var(--cds-chart-muted)"></span>本文换算</span>
-        <span>空心：报告把这家用作输入，与它比较不构成独立印证</span>
+        <span>空心：报告将该预测用作输入</span>
       </div>
-    </div>
-    <div class="obs-card obs-scroll">
+    </figure>
+    <details class="obs-card obs-fc-details">
+      <summary class="obs-h3">明细表</summary>
+      <div class="obs-scroll">
       <table class="obs-table" data-source="forecasts">
         <thead><tr><th data-field="org">机构</th><th data-field="vintage">发布</th><th data-field="forecast_year">预测年</th><th data-field="value_mid">数值</th><th data-field="region">地区</th><th data-field="evidence">证据</th><th data-field="note">说明</th></tr></thead>
         <tbody data-draw="fc-table"></tbody>
       </table>
-    </div>
-    <div class="obs-foot"><span><b>来源：</b>报告正文和附录引用的各家机构预测，出处见“说明”一列和报告参考文献</span><button class="obs-btn" type="button" data-dl="forecasts">下载数据（CSV）</button></div>
+      </div>
+    </details>
+    <div class="obs-foot"><span><b>来源：</b>报告正文和附录引用的各家机构预测，出处见明细表“说明”一列和报告参考文献</span><button class="obs-btn" type="button" data-dl="forecasts">下载数据（CSV）</button></div>
   </section>
 
   <section class="obs-sec" id="tracking" hidden>
-    <div class="obs-sechead"><h2>先行指标</h2>
-      <p class="obs-csub">报告列出的先行指标。每季度按实际值更新一次，标出支持哪条情景；第一批在 2027 年 1—2 月的财报之后。</p></div>
-    <div class="obs-track" data-draw="track"></div>
+    <div class="obs-sechead obs-sec-title" style="margin-top:0"><h2>先行指标跟踪</h2>
+      <p class="obs-csub">报告列出的 13 项先行指标。每季度按实际值更新一次，并标注其支持的情景。</p></div>
+    <nav class="obs-subnav" data-anchors aria-label="跟踪栏目内导航"><button type="button" data-target="tr-time">观测时点</button><button type="button" data-target="tr-list">先行指标</button></nav>
+    <div class="obs-kpis" data-draw="track-kpis"></div>
+    <figure class="obs-fig obs-anchor" id="tr-time">
+      <figcaption><h3 class="obs-ctitle">2027 年的观测时点</h3><p class="obs-csub">条形为报告给出的观测时段，按季度标注；每季或每日发布的指标列于下方。</p></figcaption>
+      <div class="obs-timeline" data-draw="track-time"></div>
+    </figure>
+    <div class="obs-sechead obs-anchor" id="tr-list"><h2>先行指标</h2>
+      <p class="obs-csub">按资源分组。报告写明了阈值两侧含义的指标，附阈值刻度。</p></div>
+    <div class="obs-legend obs-status-legend"><span class="obs-ind-status st-wait">待观测</span><span class="obs-ind-status st-lo">支持低情景</span><span class="obs-ind-status st-mid">支持中情景</span><span class="obs-ind-status st-hi">支持高情景</span><span>目前各项均为待观测。</span></div>
+    <div class="obs-track-groups" data-draw="track"></div>
     <div class="obs-foot"><span><b>来源：</b>报告“结论与建议”一章的先行指标表。</span></div>
   </section>
 
   <section class="obs-sec" id="about" hidden>
-    <div class="obs-sechead"><h2>方法与常见问题</h2>
-      <p class="obs-csub">以下回答均依据报告原文，每条注明出处。</p></div>
+    <div class="obs-sechead obs-sec-title" style="margin-top:0"><h2>方法与数据</h2>
+      <p class="obs-csub">常见问题、方法概要、数据下载与引用格式；以下内容均依据报告原文，每条注明出处。</p></div>
+    <nav class="obs-subnav" data-anchors aria-label="方法与数据栏目内导航"><button type="button" data-target="ab-faq">常见问题</button><button type="button" data-target="ab-method">方法概要</button><button type="button" data-target="ab-bt">2025 年回测</button><button type="button" data-target="ab-data">数据下载</button><button type="button" data-target="ab-log">更新记录</button><button type="button" data-target="ab-cite">引用</button></nav>
+    <div class="obs-sechead obs-anchor" id="ab-faq"><h2>常见问题</h2></div>
     <div class="obs-faqs">
       <details class="obs-faq"><summary>H100e 的口径与适用范围</summary><p>H100e 以稠密 8 位（FP8／INT8）算力为基准，将各厂商、各代 AI 芯片折算为等效的 NVIDIA H100 数量，使不同芯片的存量与新增可以相加和比较。该口径只反映算力，不反映显存容量与带宽，因此 HBM 单独核算。B200、B300 按每块 2.53 个 H100e 计，对应机柜版 GB200、GB300 的算力；服务器版的实际算力约低一成，2025—2027 年的新增因此约偏高 1%—3%。</p><p class="obs-faq-src">出处：报告“口径约定”</p></details>
       <details class="obs-faq"><summary>“需要”与“计划的芯片”的区别</summary><p>计划的芯片指按厂商指引和支出增速推出的海外年底存量：2027 年按各厂商的收入指引和机构对出货的估计逐家推算，2028—2030 年按机构对全行业支出增速的判断推算，并扣除部署滞后、销往中国的型号和 5 年退役，另加六家厂商以外的芯片。需要指正常价格下各种用途想用的算力，分五部分估计：按 token 计量的推理、推荐广告和图片视频、五家头部实验室的研发、其余持有方的训练、名单以外的推理，另含 2026 年的起点。2030 年，需要约为计划芯片的 0.66、0.68 倍。</p><p class="obs-faq-src">出处：算力一章“统计范围”“需求测算”</p></details>
       <details class="obs-faq"><summary>电力一侧与机房一侧的关系</summary><p>两者是对同一批机房的两种估计，二者不能叠加：电力一侧按美国电网、美国现场发电和美国以外的新增接电量逐项加总，中情景再与 Goldman Sachs 的逐年预测取平均；机房一侧按机房建设进度估计。2030 年按电，需要约为可用算力的 1.41、1.46 倍；按机房为 1.00、1.04 倍。美国 2027 年全年新通电的 IT 功率可用于检验：高于约 20 GW 支持机房一侧，低于约 15 GW 支持电力一侧。</p><p class="obs-faq-src">出处：电力一章、数据中心一章，报告摘要</p></details>
-      <details class="obs-faq"><summary>瓶颈排序的依据</summary><p>各环节的“需要 ÷ 能提供”口径不同：算力、数据中心、电力为年底存量之比，内存、存储、网络为当年新增之比，两类比例不能直接比较大小。排序依据为各环节按年底存量最多能支撑的 H100e 数量，取值最小者为当年的约束。2027—2030 年，按电力一侧，电力能支撑的 H100e 最少；按机房一侧，则为数据中心。两者是同一环节的两种估计，取其一；其余环节能支撑的数量均更多。</p><p class="obs-faq-src">出处：概论瓶颈表及表底“最多能撑多少 H100e”各行</p></details>
+      <details class="obs-faq"><summary>瓶颈排序的依据</summary><p>各环节的“需要 ÷ 能提供”口径不同：算力、数据中心、电力为年底存量之比，内存、存储、网络为当年新增之比，两类比例不能直接比较大小。排序依据为各环节按年底存量最多能撑多少 H100e，取值最小者为当年的瓶颈。2027—2030 年，按电力一侧，电力能撑的 H100e 最少；按机房一侧，则为数据中心。两者是同一环节的两种估计，取其一；其余环节能撑的数量均更多。</p><p class="obs-faq-src">出处：概论瓶颈表及表底“最多能撑多少 H100e”各行</p></details>
       <details class="obs-faq"><summary>存储比例大于 1 的含义</summary><p>闪存、硬盘的比例大于 1，表示需求高于供给，主要体现为价格上涨和单机配置下调，不限制 AI 芯片的产量，因此不作为芯片数量的约束。</p><p class="obs-faq-src">出处：概论瓶颈表说明</p></details>
       <details class="obs-faq"><summary>单位 token 算力为何不扣减算法进步</summary><p>主值不扣减算法进步带来的单位 token 算力下降，为报告的判断。常被引用的算法效率年均约提高 3 倍，90% 区间约 1.5—6.8 倍，按完成同一基准、固定能力计算，并非按单位 token 计算；前沿模型运行成本的变化包含推理变长、token 增多，这部分已体现在 token 增长中。敏感性分析中，单位 token 算力每年降为 1/1.5 时，2030 年按电为 1.06、1.11 倍；降为 1/3 时为 0.97、1.03 倍，后一档在模型一侧缺乏对应证据，仅作参照。</p><p class="obs-faq-src">出处：算力一章；附录单项敏感性表注</p></details>
       <details class="obs-faq"><summary>两种估法及其在图中的表示</summary><p>估法甲按用户实际租用算力的支出向下推算，各部分均不依据供给推算，结果偏低；估法乙在 2027 年将 NVIDIA 的计划芯片按计划计为需要，并计入其表示无法交付的部分，结果部分由计划决定。2030 年按电，两者分别为 1.41 和 1.46。本页成对给出的数，前者为估法甲、后者为估法乙；站内图表以浅色带表示两种估法上下端之间的范围，“a—b”形式的标注为该范围。</p><p class="obs-faq-src">出处：算力一章“需求测算”</p></details>
-      <details class="obs-faq"><summary>数据的更新方式</summary><p>每季度更新一次：追加最新财报和机构预测，既有预测保留不覆盖，重新计算后替换站内数据；先行指标页同步填写实际值，并标注其支持的情景。</p></details>
+      <details class="obs-faq"><summary>数据的更新方式</summary><p>每季度更新一次：追加最新财报和机构预测，既有预测保留不覆盖，重新计算后替换站内数据；跟踪栏目同步填写实际值，并标注其支持的情景。</p></details>
     </div>
-    <div class="obs-sechead"><h2>方法概要</h2></div>
+    <div class="obs-sechead obs-anchor" id="ab-method"><h2>方法概要</h2></div>
   <details class="obs-card obs-terms" id="terms" open>
     <summary class="obs-h3">页面上的统称和术语</summary>
     <dl>
@@ -569,11 +750,45 @@ body { background: var(--o-bg); color: var(--o-ink); }
     <ul class="obs-list">
       <li>范围：算力、内存（HBM）、存储（闪存、硬盘）、网络（光模块）、数据中心、电力六类资源，2027—2030 年。</li>
       <li>方法：各类资源均以同一份芯片预测为起点。供给按厂商、按产品逐项加总，再和机构预测对照；算力的需要有两种估法，估法甲按用户实际租用算力的支出往下推，估法乙把 NVIDIA 的计划芯片算作需要。各环都用“需要 ÷ 能提供”衡量，排先后看各环最多能撑多少 H100e。</li>
-      <li>页面上的数都取自 2026 年 12 月 6 日的报告；“瓶颈先后”页的排序和总览的底色（主结果以外）按区间中点。机构预测库收了报告引用的各家预测，按发布时间分行保存。</li>
+      <li>页面上的数都取自 2026 年 12 月 6 日的报告；“瓶颈”栏目的排序和总览的底色（主结果以外）按区间中点。机构预测库收了报告引用的各家预测，按发布时间分行保存。</li>
       <li>计划每三个月更新一次：追加新的财报和机构预测，旧预测保留不覆盖，重算后在这里换上新数据，旧数据留档。</li>
       <li>引用：《AI 基础设施供需研究》，2026 年 12 月 6 日。页面上的四组数据都可以在各图下方下载，每个数都记了它在报告中的位置。</li>
       <li>计划增加：2031 年；按地区细分；机构预测按其过去的偏差加权。</li>
     </ul>
+  
+    <div class="obs-sechead obs-anchor" id="ab-bt"><h2>2025 年回测</h2>
+      <p class="obs-csub">站在 2024 年底，只用当时已公开的资料，按本报告的方法估计 2025 年，再与事后的数比较；同时列出机构当时的预测。一年的结果只说明这一年哪个输入偏了，不能说明长期偏高还是偏低。</p></div>
+    <figure class="obs-fig">
+      <figcaption><h3 class="obs-ctitle">估计相对事后的偏差</h3><p class="obs-csub">偏差为估计 ÷ 事后 − 1，向右为高估，向左为低估；报告只给出范围的项画成一段。“至少低约”表示事后的真实需要不少于出货。电力只做了粗略对照，数据中心的“只看在建”一项只作对照，二者见各章说明和明细。</p></figcaption>
+      <div class="obs-rows obs-bt" data-draw="bt-chart"></div>
+      <div class="obs-legend"><span><span class="obs-swatch" style="background: var(--o-ink)"></span>本报告的方法</span><span><span class="obs-swatch" style="background: var(--o-power)"></span>机构当时的预测</span></div>
+    </figure>
+    <div class="obs-bt-notes" data-draw="bt-notes"></div>
+    <details class="obs-card obs-fc-details">
+      <summary class="obs-h3">回测明细</summary>
+      <div class="obs-scroll"><table class="obs-table"><thead><tr><th>章</th><th>项目</th><th>单位</th><th>估计</th><th>事后</th><th>偏差</th><th>类别</th><th>出处</th></tr></thead><tbody data-draw="bt-table"></tbody></table></div>
+    </details>
+    <div class="obs-foot"><span><b>来源：</b>报告附录“方法检验：2025 年回测”及电力一章的粗略回测</span><button class="obs-btn" type="button" data-dl="backtest">下载数据（CSV）</button></div>
+    <div class="obs-sechead obs-anchor" id="ab-data"><h2>数据下载与字段说明</h2>
+      <p class="obs-csub">站内全部数值来自以下五组数据，均为 UTF-8 编码的 CSV；每行的 source_ref 记录该数在报告中的位置（文件名与行号）。</p></div>
+    <div class="obs-dict" data-draw="data-dict" data-source="series"></div>
+    <div class="obs-sechead obs-anchor" id="ab-log"><h2>更新记录</h2>
+      <p class="obs-csub">每次更新的日期、改动和数据截止日期；既有数据和机构预测保留，不覆盖。</p></div>
+    <div class="obs-card obs-scroll"><table class="obs-table obs-log"><thead><tr><th>日期</th><th>改动</th><th>数据截至</th></tr></thead><tbody>
+      <tr><td>2026 年 12 月 6 日</td><td>首次发布：六类资源 2027—2030 年的需要与能提供、瓶颈排序与瓶颈表、组合情景与单项敏感性、机构预测库、13 项先行指标、2025 年回测，均取自《AI 基础设施供需研究》同日稿。</td><td>2026 年 11 月 26 日</td></tr>
+    </tbody></table></div>
+    <div class="obs-sechead obs-anchor" id="ab-cite"><h2>引用</h2></div>
+    <div class="obs-cite-grid">
+      <figure class="obs-fig"><figcaption><h3 class="obs-ctitle">中文参考文献格式</h3></figcaption><pre class="obs-pre" id="cite-cn">AI 资源供需观测站. AI 基础设施供需研究[R/OL]. (2026-12-06). https://jiaijia.github.io/ai-resource-observatory/.</pre><div><button class="obs-btn" type="button" data-copy="cite-cn">复制</button></div></figure>
+      <figure class="obs-fig"><figcaption><h3 class="obs-ctitle">BibTeX</h3></figcaption><pre class="obs-pre" id="cite-bib">@techreport{ai_infra_supply_demand_2026,
+  title       = {AI 基础设施供需研究},
+  institution = {AI 资源供需观测站},
+  year        = {2026},
+  month       = dec,
+  note        = {数据截至 2026 年 11 月 26 日},
+  url         = {https://jiaijia.github.io/ai-resource-observatory/}
+}</pre><div><button class="obs-btn" type="button" data-copy="cite-bib">复制</button></div></figure>
+    </div>
   </section>
 
   <footer class="obs-footer">
@@ -652,7 +867,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
     ['存储：硬盘（HDD，全球）', '硬盘', '大于 1 表示涨价、减配，不限制芯片的产量'],
     ['网络（光模块，全球）', '光模块', '']
   ];
-  S.STOCK = [['年底存量：数据中心，海外，先扣非 AI', '数据中心', true], ['年底存量：电力，海外，先扣非 AI', '电力', true], ['年底存量：内存，海外，192—384 GB', '内存（HBM）', false], ['年底存量：买芯片的钱，海外', '买芯片的钱', false]];
+  S.STOCK = [['年底存量：数据中心，海外，先扣非 AI', '数据中心', true], ['年底存量：电力，海外，先扣非 AI', '电力', true], ['年底存量：内存，海外，192—384 GB', '内存（HBM）', false], ['年底存量：买芯片的钱，海外', '买芯片的钱，只作对照', false, true]];
   S.STOCK_REF = '对照：年底需要装的，海外';
   S.FLOW = [['当年新增：内存，海外四家', '内存（HBM），海外四家厂商', '对照：计划新增，海外四家'], ['当年新增：网络，六家', '网络，全球六家厂商', '对照：计划新增，全球六家']];
   S.RES = {
@@ -683,6 +898,23 @@ body { background: var(--o-bg); color: var(--o-ink); }
       { label: '能接上电：低', r: '电力（海外）', s: '能接上电', c: '电力供给低', role: 'band-lo' },
       { label: '能接上电：高', r: '电力（海外）', s: '能接上电', c: '电力供给高', role: 'band-hi' } ] }
   };
+  S.fcGroup = (id) => {
+    if (/^(hbm|dram|server_dram)/.test(id)) return '内存';
+    if (/^(flash|nand|essd|dc_flash|kv_cache|hdd|storage|dc_storage|smartphone|pc_|server_unit)/.test(id)) return '存储';
+    if (/^(optical|dsp|cpo|laser|inp_|china_laser)/.test(id)) return '网络';
+    if (/^(power_|grid_|onsite_|btm_|reserve_|transformer_|utility_|dc_power|ai_dc_power|ai_power_added|ai_chip_power|accel_chip_power)/.test(id)) return '电力';
+    if (/^(dc_|ai_dc_|gw_campus)/.test(id)) return '数据中心';
+    return '算力';
+  };
+  S.FCREF = {
+    'compute_stock_h100e｜百万 H100e': { name: '全球 AI 算力存量，年底', r: '算力（全球，整个市场）', s: '能提供：整个市场的年底可用存量', c: '中情景', region: '全球', label: '本报告：全球年底可用存量' },
+    'hbm_supply_eb｜EB': { name: 'HBM 供给', r: '内存（HBM，整个市场）', s: '供给（三家出货）', c: '中情景', lo: '低情景', hi: '高情景', hist: ['HBM 出货（供给）', '历史/估计'], region: '全球', label: '本报告：三家 HBM 厂商出货' },
+    'flash_supply_eb｜EB': { name: '闪存供给', r: '存储：闪存（全球）', s: '能提供（闪存总量）', c: '中情景', lo: '低情景', hi: '高情景', hist: ['闪存总量（历史/估计）', '历史/估计'], region: '全球', label: '本报告：闪存总量' },
+    'optical_supply｜百万个（800G 当量）': { name: '400G 及以上光模块供给', r: '网络（光模块，全球）', s: '能提供', c: '中情景', lo: '供给低', hi: '供给高', hist: ['出货（400G 及以上，折 800G 当量）', '历史/估计'], region: '全球', label: '本报告：光模块供给' },
+    'dc_capacity_gw｜GW（IT）': { name: '海外已通电的机房，年底', r: '数据中心（海外）', s: '已通电的机房', c: '中情景', lo: '低情景', hi: '高情景', hist: ['已通电的机房', '历史/估计'], region: '海外', label: '本报告：已通电机房' },
+    'dc_demand_gw｜GW（IT）': { r: '数据中心（海外）', s: '需要的机房（合计）', c: '算力中情景', region: '海外', label: '本报告：需要的机房，算力中情景' }
+  };
+  S.BT = [{"chapter": "算力", "item": "NVIDIA，2025 年新增", "unit": "百万 H100e", "estimate": "9.53", "actual": "8.92", "error_text": "+7%", "error_low": 7, "error_high": 7, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2709", "note": ""}, {"chapter": "算力", "item": "Google（TPU），2025 年新增", "unit": "百万 H100e", "estimate": "2.23", "actual": "2.75", "error_text": "−19%", "error_low": -19, "error_high": -19, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2710", "note": ""}, {"chapter": "算力", "item": "AMD，2025 年新增", "unit": "百万 H100e", "estimate": "1.62", "actual": "0.69", "error_text": "+137%", "error_low": 137, "error_high": 137, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2711", "note": ""}, {"chapter": "算力", "item": "Amazon，2025 年新增", "unit": "百万 H100e", "estimate": "0.89", "actual": "0.71", "error_text": "+26%", "error_low": 26, "error_high": 26, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2712", "note": ""}, {"chapter": "算力", "item": "华为、寒武纪，2025 年新增", "unit": "百万 H100e", "estimate": "0.19", "actual": "0.56", "error_text": "−66%", "error_low": -66, "error_high": -66, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2713", "note": "2024 年底没有找到可用的公开预测，按 2024 年持平"}, {"chapter": "算力", "item": "六家厂商合计，2025 年新增", "unit": "百万 H100e", "estimate": "14.45", "actual": "13.62", "error_text": "+6%", "error_low": 6, "error_high": 6, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2715", "note": ""}, {"chapter": "算力", "item": "2025 年底存量", "unit": "百万 H100e", "estimate": "21.14", "actual": "20.31", "error_text": "+4%", "error_low": 4, "error_high": 4, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2717", "note": ""}, {"chapter": "算力", "item": "NVIDIA 数据中心收入，2026 财年", "unit": "十亿美元", "estimate": "170.8", "actual": "193.7", "error_text": "−12%", "error_low": -12, "error_high": -12, "kind": "机构当时的预测", "source_ref": "9_supplement.tex:2733", "note": "Visible Alpha 2024 年 11 月 13 日的分析师共识"}, {"chapter": "算力", "item": "三家云厂商的资本开支，2025 年", "unit": "十亿美元", "estimate": "194.4", "actual": "291.9", "error_text": "−33%", "error_low": -33, "error_high": -33, "kind": "机构当时的预测", "source_ref": "9_supplement.tex:2734", "note": "Alphabet、Meta、Amazon；Visible Alpha 2024 年 11 月初的分析师共识"}, {"chapter": "数据中心", "item": "2025 年新增，按上一年的交付比例", "unit": "MW", "estimate": "约 3600", "actual": "约 2510", "error_text": "高约 44%", "error_low": 44, "error_high": 44, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2755", "note": "北美 8 个主要市场的批发托管机房，CBRE 口径"}, {"chapter": "数据中心", "item": "对照：只看在建、不打折", "unit": "MW", "estimate": "6350", "actual": "约 2510", "error_text": "约为事后的 2.5 倍", "error_low": "", "error_high": "", "kind": "本报告的方法", "source_ref": "9_supplement.tex:2757", "note": "只作对照，不画入偏差图"}, {"chapter": "存储", "item": "闪存：能提供", "unit": "EB", "estimate": "约 970", "actual": "997", "error_text": "低约 3%", "error_low": -3, "error_high": -3, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2787", "note": ""}, {"chapter": "存储", "item": "闪存：需要合计", "unit": "EB", "estimate": "约 985", "actual": "997", "error_text": "低约 1%", "error_low": -1, "error_high": -1, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2787", "note": "事后为 TechInsights 的用量"}, {"chapter": "存储", "item": "闪存：其中数据中心", "unit": "EB", "estimate": "—", "actual": "263—295", "error_text": "低 18%—27%", "error_low": -27, "error_high": -18, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2787", "note": ""}, {"chapter": "存储", "item": "闪存：其中手机、电脑等", "unit": "EB", "estimate": "约 769", "actual": "约 700", "error_text": "高约 10%", "error_low": 10, "error_high": 10, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2787", "note": ""}, {"chapter": "存储", "item": "硬盘：能提供", "unit": "EB", "estimate": "约 1608", "actual": "1621", "error_text": "低约 1%", "error_low": -1, "error_high": -1, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2795", "note": ""}, {"chapter": "存储", "item": "硬盘：需要", "unit": "EB", "estimate": "约 1595", "actual": "1621，另有没被满足的部分", "error_text": "至少低约 2%", "error_low": -2, "error_high": -2, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2795", "note": "下半年起供不应求，真实需要不少于出货"}, {"chapter": "网络", "item": "光模块：能提供", "unit": "百万个 800G 当量", "estimate": "约 20", "actual": "约 35", "error_text": "低约 44%", "error_low": -44, "error_high": -44, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2819", "note": ""}, {"chapter": "网络", "item": "光模块：需要", "unit": "百万个 800G 当量", "estimate": "约 21", "actual": "不少于约 35", "error_text": "至少低约 39%", "error_low": -39, "error_high": -39, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2819", "note": "全年缺激光器，真实需要不少于出货"}, {"chapter": "内存", "item": "海外四家厂商用掉的 HBM，按卖出时间", "unit": "EB", "estimate": "1.42", "actual": "1.24", "error_text": "高约 14%", "error_low": 14, "error_high": 14, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2839", "note": ""}, {"chapter": "内存", "item": "需要的增长倍数，按封装时间", "unit": "倍", "estimate": "2.35", "actual": "2.09", "error_text": "高约 12%", "error_low": 12, "error_high": 12, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2840", "note": ""}, {"chapter": "内存", "item": "供给的增长倍数，按 TrendForce", "unit": "倍", "estimate": "2.5", "actual": "约 2.0", "error_text": "高约 20%—26%", "error_low": 20, "error_high": 26, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2859", "note": "事后的倍数按金额推算，不是独立的观测"}, {"chapter": "内存", "item": "需要 ÷ 供给，按 TrendForce", "unit": "比例", "estimate": "0.94—0.97", "actual": "1.00—1.08", "error_text": "低约 6%—11%", "error_low": -11, "error_high": -6, "kind": "本报告的方法", "source_ref": "9_supplement.tex:2859", "note": "事后没有直接的观测，按事后的两个增长倍数、同一起点算出"}, {"chapter": "电力", "item": "2025 年海外新接上电，粗略回测", "unit": "GW，IT 功率", "estimate": "7.7—16.7，中 11.9", "actual": "12—15", "error_text": "中值在其下沿附近", "error_low": "", "error_high": "", "kind": "本报告的方法", "source_ref": "9_supplement.tex:2678", "note": "比较的对象也是本文推算的，不独立；只作粗略对照，不画入偏差图"}];
   S.COLORS = { need: 'var(--obs-red)', need2: 'color-mix(in srgb, var(--obs-red) 55%, transparent)', plan: 'var(--cds-chart-muted)', supply: 'var(--obs-blue)', supply2: 'color-mix(in srgb, var(--obs-blue) 55%, transparent)' };
   S.EVID = { '原文': 'var(--obs-blue)', '转述': 'var(--obs-amber)', '本文换算': 'var(--cds-chart-muted)' };
   S.fmt = (v) => { if (!Number.isFinite(v)) return '—'; const a = Math.abs(v); return a >= 100 ? d3.format(',.0f')(v) : a >= 10 ? d3.format('.1f')(v) : d3.format('.2f')(v); };
@@ -731,22 +963,33 @@ body { background: var(--o-bg); color: var(--o-ink); }
   }
   S.open = open;
   tabs().forEach((t) => t.addEventListener('click', () => open(t.dataset.tab)));
+  S.setRes = (key, keepHash) => {
+    if (!S.RES[key]) return;
+    S.state.res = key;
+    document.querySelectorAll('#res-switch [data-res]').forEach((b) => b.setAttribute('aria-selected', b.dataset.res === key ? 'true' : 'false'));
+    const cf = document.getElementById('res-comp-fig'); const hasComp = !!(S.RESINFO && S.RESINFO[key] && S.RESINFO[key].comp);
+    if (cf && cf.hidden === hasComp) cf.hidden = !hasComp;
+    ['res-head', 'res-unit', 'series', 'res-src', 'res-comp-title', 'res-comp-sub', 'res-comp', 'res-comp-legend', 'res-sens-sub', 'res-sens', 'res-method'].forEach((n) => dash.draw(n));
+    if (!keepHash) { try { history.replaceState(null, '', '#r-' + key); } catch (e) { /* hash is optional */ } }
+  };
+  const ALIAS = { bottleneck: 'hardware', scenarios: 'sensitivity', scenario: 'sensitivity', forecast: 'forecasts', data: 'about', methods: 'about', method: 'about' };
   function route() {
     const h = (location.hash || '').replace('#', '');
     const rm = h.match(/^r-(compute|power|dc|hbm|flash|hdd|optical)$/);
-    if (rm) { S.state.res = rm[1]; const sel = document.getElementById('res-pick'); if (sel) sel.value = rm[1]; open('resources'); dash.draw('series'); dash.draw('res-src'); return; }
-    if (h) open(h);
+    if (rm) { open('resources'); S.setRes(rm[1]); return; }
+    if (h) open(ALIAS[h] || h);
   }
   route();
   window.addEventListener('hashchange', route);
   document.querySelectorAll('#heat-view').forEach((el) => el.addEventListener('change', () => { S.state.view = el.value; dash.draw('heat'); }));
-  document.querySelectorAll('#hw-year').forEach((el) => el.addEventListener('change', () => { S.state.hwYear = el.value; ['hw', 'cap-stock', 'cap-flow'].forEach((n) => dash.draw(n)); }));
+  document.querySelectorAll('#hw-year-seg [data-year]').forEach((b) => b.addEventListener('click', () => { S.state.hwYear = b.dataset.year; document.querySelectorAll('#hw-year-seg [data-year]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); const sub = document.getElementById('hw-other-sub'); if (sub) sub.textContent = b.dataset.year + ' 年，中情景；年份随上方选择。'; ['hw', 'cap-stock', 'cap-flow'].forEach((n) => dash.draw(n)); }));
   document.querySelectorAll('#hw-nopower').forEach((el) => el.addEventListener('change', () => { S.state.noPower = el.checked; dash.draw('cap-stock'); }));
-  document.querySelectorAll('#res-pick').forEach((el) => el.addEventListener('change', () => { S.state.res = el.value; dash.draw('series'); dash.draw('res-src'); try { history.replaceState(null, '', '#r-' + el.value); } catch (e) { /* optional */ } }));
+  document.querySelectorAll('#res-switch [data-res]').forEach((b) => b.addEventListener('click', () => S.setRes(b.dataset.res)));
+  document.querySelectorAll('#res-switch').forEach((sw) => sw.addEventListener('keydown', (ev) => { if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return; const bs = [...sw.querySelectorAll('[data-res]')]; const i = bs.findIndex((b) => b.dataset.res === S.state.res); const n = bs[(i + (ev.key === 'ArrowRight' ? 1 : bs.length - 1)) % bs.length]; S.setRes(n.dataset.res); n.focus(); }));
   document.querySelectorAll('[data-resview]').forEach((b) => b.addEventListener('click', () => { S.state.resView = b.dataset.resview; document.querySelectorAll('[data-resview]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); dash.draw('series'); }));
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-dl]'); if (!b) return;
-    const g = dash.data(b.dataset.dl); if (!g || g.status !== 'ok') return;
+    const g = b.dataset.dl === 'backtest' ? { status: 'ok', data: S.BT } : dash.data(b.dataset.dl); if (!g || g.status !== 'ok') return;
     const csv = '\ufeff' + d3.csvFormat(g.data.map((r) => { const o = { ...r }; delete o.__i; return o; }));
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = b.dataset.dl + '.csv';
     document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -781,11 +1024,33 @@ body { background: var(--o-bg); color: var(--o-ink); }
           span.style.background = label.startsWith('买芯片的钱') ? 'transparent' : (rc || (view === 'bottleneck' ? 'transparent' : S.cellColor(m ? m.mid : NaN)));
           if (label.startsWith('买芯片的钱')) span.style.color = '';
           span.setAttribute('data-source', 'bottleneck'); span.setAttribute('data-field', 'value_text'); span.setAttribute('data-row', String(r.__i));
+          span.__r = r; span.__lab = short; span.tabIndex = 0;
         } else { span.textContent = '—'; }
         td.append(span);
       });
     });
     el.replaceChildren(table);
+    const host = el.closest('.obs-fig') || el.parentElement; host.style.position = 'relative';
+    let tip = host.querySelector(':scope > .obs-tipbox'); if (!tip) { tip = document.createElement('div'); tip.className = 'obs-tipbox'; tip.hidden = true; host.append(tip); }
+    const show = (sp) => {
+      const r = sp.__r; tip.replaceChildren();
+      const h = document.createElement('b'); h.textContent = `${sp.__lab}，${r.year} 年`; tip.append(h);
+      const add = (a, b) => { const d = document.createElement('div'); d.className = 'r'; const s1 = document.createElement('span'); s1.textContent = a; const s2 = document.createElement('span'); s2.textContent = b; d.append(s1, s2); tip.append(d); };
+      if (r.value_b) { add('估法甲', r.value_a); add('估法乙', r.value_b); }
+      else if (r.range_low && r.range_high) add('区间', `${r.range_low}—${r.range_high}`);
+      else add('数值', r.value_text);
+      const n = S.cellNote(r.row_label); if (n) { const p = document.createElement('div'); p.className = 'n'; p.textContent = n; tip.append(p); }
+      const src = document.createElement('div'); src.className = 'n'; src.textContent = '出处：' + S.srcName(r.source_ref); tip.append(src);
+      tip.hidden = false;
+      const hr = host.getBoundingClientRect(), cr = sp.getBoundingClientRect(), tw = Math.min(260, hr.width - 8);
+      tip.style.maxWidth = tw + 'px';
+      tip.style.left = Math.max(4, Math.min(hr.width - tw - 4, cr.left - hr.left + cr.width / 2 - tw / 2)) + 'px';
+      tip.style.top = (cr.bottom - hr.top + 6) + 'px';
+    };
+    table.addEventListener('pointerover', (ev) => { const sp = ev.target.closest('.obs-cell'); if (sp && sp.__r) show(sp); else tip.hidden = true; });
+    table.addEventListener('focusin', (ev) => { const sp = ev.target.closest('.obs-cell'); if (sp && sp.__r) show(sp); });
+    table.addEventListener('pointerleave', () => { tip.hidden = true; });
+    table.addEventListener('focusout', () => { tip.hidden = true; });
   });
 
   dash.draw('hw', (el) => {
@@ -817,17 +1082,20 @@ body { background: var(--o-bg); color: var(--o-ink); }
     const have = list.filter((d) => d.m && !(S.state.noPower && d.it[2] === true));
     const skipped = list.filter((d) => !have.includes(d));
     have.sort((a, b) => a.m.mid - b.m.mid);
+    const firstJudged = flagMin ? have.find((d) => !d.it[3]) : null;
     el.replaceChildren();
     const axis = document.createElement('div'); axis.className = 'obs-axis'; axis.append(document.createElement('span'));
     const axSvg = d3.create('svg').attr('role', 'img').attr('aria-label', '刻度'); axis.append(axSvg.node(), document.createElement('span')); el.append(axis);
     const made = have.map((d, k) => {
       const row = document.createElement('div'); row.className = 'obs-row';
+      const isMin = d === firstJudged;
       const lab = document.createElement('div'); lab.className = 'obs-row-label'; lab.textContent = d.it[1];
+      if (isMin) { const tg = document.createElement('span'); tg.className = 'obs-tag'; tg.textContent = S.state.noPower ? '其余环节中最少' : '当年的瓶颈'; lab.append(' ', tg); }
       const svg = d3.create('svg').attr('role', 'img').attr('aria-label', `${d.it[1]}：${d.r.value_text}`);
       const v = document.createElement('div'); v.className = 'obs-row-val';
       const sp = document.createElement('span'); sp.textContent = d.r.value_text; sp.setAttribute('data-source', 'bottleneck'); sp.setAttribute('data-field', 'value_text'); sp.setAttribute('data-row', String(d.r.__i));
       v.append(sp); if (d.rr) v.append(document.createTextNode(` ／ ${d.rr.value_text}`));
-      row.append(lab, svg.node(), v); el.append(row); return { d, svg, min: flagMin && k === 0 };
+      row.append(lab, svg.node(), v); el.append(row); return { d, svg, min: isMin };
     });
     skipped.forEach((d) => {
       if (S.state.noPower && d.it[2] === true) return;
@@ -842,11 +1110,12 @@ body { background: var(--o-bg); color: var(--o-ink); }
     const x = d3.scaleLinear().domain([0, xmax * 1.05]).nice().range([4, Math.max(40, w - 4)]);
     axSvg.attr('height', 18).selectAll('text').data(x.ticks(Math.max(2, Math.floor(w / 55)))).join('text').attr('x', (t) => x(t)).attr('y', 12).attr('text-anchor', 'middle').text((t) => d3.format(xmax > 3 ? '.0f' : '.1f')(t));
     made.forEach(({ d, svg, min }) => {
-      const col = min ? 'var(--obs-red)' : 'var(--cds-chart-muted)';
-      svg.attr('height', 22);
-      svg.append('rect').attr('x', x(0)).attr('width', Math.max(1, x(d.m.lo) - x(0))).attr('y', 5).attr('height', 12).attr('rx', 2).style('fill', col);
-      if (d.m.hi > d.m.lo) svg.append('rect').attr('x', x(d.m.lo)).attr('width', x(d.m.hi) - x(d.m.lo)).attr('y', 5).attr('height', 12).style('fill', col).style('opacity', 0.4);
-      if (d.rm) svg.append('line').attr('x1', x(d.rm.mid)).attr('x2', x(d.rm.mid)).attr('y1', 0).attr('y2', 22).style('stroke', 'var(--color-fg)').style('stroke-width', 2);
+      const col = min ? 'var(--o-power)' : 'var(--o-plan)';
+      svg.attr('height', 30);
+      svg.append('rect').attr('x', x(0)).attr('width', x.range()[1] - x(0)).attr('y', 7).attr('height', 16).attr('rx', 3).style('fill', 'var(--o-soft)');
+      svg.append('rect').attr('x', x(0)).attr('width', Math.max(1, x(d.m.lo) - x(0))).attr('y', 7).attr('height', 16).attr('rx', 3).style('fill', col).style('opacity', d.it[3] ? 0.45 : 1);
+      if (d.m.hi > d.m.lo) svg.append('rect').attr('x', x(d.m.lo)).attr('width', x(d.m.hi) - x(d.m.lo)).attr('y', 7).attr('height', 16).style('fill', col).style('opacity', 0.4);
+      if (d.rm) { svg.append('line').attr('x1', x(d.rm.mid)).attr('x2', x(d.rm.mid)).attr('y1', 1).attr('y2', 29).style('stroke', 'var(--o-ink)').style('stroke-width', 2); svg.append('path').attr('d', `M${x(d.rm.mid) - 4},0 L${x(d.rm.mid) + 4},0 L${x(d.rm.mid)},5 Z`).style('fill', 'var(--o-ink)'); }
     });
   }
   dash.draw('cap-stock', (el) => drawCap(el, S.STOCK, () => S.STOCK_REF, true));
@@ -865,7 +1134,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
   // Small multiples: one card per resource, need vs supply, 2030 ratio as a chip
   const MINI = [
     ['compute', '算力', '海外，年底存量', '算力（海外），按电力一侧', '按电力一侧计算'],
-    ['power', '电力', '海外，机房总功率', '电力（海外，电力一侧）', '2027—2030 年各年的首要约束'],
+    ['power', '电力', '海外，机房总功率', '电力（海外，电力一侧）', '2027—2030 年每年的瓶颈'],
     ['dc', '数据中心', '海外，已通电的机房', '数据中心（海外，已通电的机房）', '与电力为同一环节的两种估计'],
     ['hbm', '内存（HBM）', '全球，当年', '内存（HBM，整个市场）', '扣除 2026 年起点后约为 1'],
     ['flash', '闪存', '全球，当年', '存储：闪存（全球，整个市场）', '大于 1 体现为涨价和配置下调，不限制芯片产量'],
@@ -913,10 +1182,10 @@ body { background: var(--o-bg); color: var(--o-ink); }
       const ex = d3.extent(yrs); svg.append('text').attr('x', m.l).attr('y', H - 3).text(ex[0]); svg.append('text').attr('x', W - m.r).attr('y', H - 3).attr('text-anchor', 'end').text(ex[1]);
       const nt = document.createElement('div'); nt.className = 'obs-mini-note'; nt.textContent = note;
       card.append(top, ...(gauge ? [gauge] : []), svg.node(), nt);
-      card.addEventListener('click', () => { S.state.res = key; const sel = document.getElementById('res-pick'); if (sel) sel.value = key; dash.draw('series'); dash.draw('res-src'); S.open('resources'); try { history.replaceState(null, '', '#r-' + key); } catch (e) { /* optional */ } window.scrollTo({ top: 0 }); });
+      card.addEventListener('click', () => { S.open('resources'); S.setRes(key); window.scrollTo({ top: 0 }); });
       return card;
     }), (() => { const a = document.createElement('button'); a.type = 'button'; a.className = 'obs-mini obs-mini-more';
-      a.innerHTML = '<span class="obs-mini-name">全部资源与逐年数据</span><span class="obs-mini-note">各类资源 2022—2030 年的需要和能提供，可切换图表与数据表，并下载原始数据。</span><span class="obs-more-arrow" aria-hidden="true">→</span>';
+      a.innerHTML = '<span class="obs-mini-name">各类资源的详细数据</span><span class="obs-mini-note">主要结论、逐年的需要和能提供、构成、单项敏感性和方法概要，并可下载原始数据。</span><span class="obs-more-arrow" aria-hidden="true">→</span>';
       a.addEventListener('click', () => { S.open('resources'); window.scrollTo({ top: 0 }); }); return a; })());
   });
 })();
@@ -1137,8 +1406,9 @@ body { background: var(--o-bg); color: var(--o-ink); }
   function syncScen() {
     document.querySelectorAll('.obs-ctl [data-k]').forEach((b) => { const k = b.dataset.k, v = b.dataset.v;
       b.setAttribute('aria-pressed', String(S.state.scen[k] === v)); b.disabled = k === 'kw' && S.state.scen.pw !== 'mid' && v !== '0'; });
-    ['scen-read', 'scen-chart'].forEach((x) => dash.draw(x));
+    ['scen-read', 'scen-chart', 'scen-presets'].forEach((x) => dash.draw(x));
   }
+  S.syncScen = () => syncScen();
   dash.draw('scen-controls', (el) => {
     if (el.childElementCount) { syncScen(); return; }
     el.replaceChildren(...CTL.map(([k, name, opts, hint]) => {
@@ -1173,7 +1443,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
   dash.draw('track', (el) => {
     el.replaceChildren(...S.IND.map(([name, when, th, sup]) => { const d = document.createElement('article'); d.className = 'obs-ind';
       const top = document.createElement('div'); top.className = 'obs-ind-top'; const n = document.createElement('div'); n.className = 'obs-ind-name'; n.textContent = name;
-      const s = document.createElement('span'); s.className = 'obs-ind-status'; s.textContent = '待观测'; top.append(n, s);
+      const s = document.createElement('span'); s.className = 'obs-ind-status st-wait'; s.textContent = '待观测'; top.append(n, s);
       const dl = document.createElement('dl'); [['什么时候看', when], ['阈值', th], ['支持哪条情景', sup]].forEach(([a, b]) => { const dt = document.createElement('dt'); dt.textContent = a; const dd = document.createElement('dd'); dd.textContent = b; dl.append(dt, dd); });
       d.append(top, dl); return d; }));
   });
@@ -1249,30 +1519,34 @@ body { background: var(--o-bg); color: var(--o-ink); }
     if (g.status !== 'ok') { sel.replaceChildren(); return; }
     const ms = metrics(g.data);
     if (!S.state.sens || !ms.find((m) => m.k === S.state.sens)) { const def = ms.find((m) => m.metric.includes('2030') && m.resource.includes('算力') && m.metric.includes('按电')); S.state.sens = (def || ms[0] || {}).k || null; }
-    sel.replaceChildren(...ms.map((m) => new Option(`${m.resource}：${S.metricName(m)}`, m.k)));
+    const curRes = S.state.sens ? S.state.sens.split('｜')[0] : '';
+    sel.replaceChildren(...ms.filter((m) => m.resource === curRes).map((m) => new Option(S.metricName(m), m.k)));
     if (S.state.sens) sel.value = S.state.sens;
     sel.onchange = () => { S.state.sens = sel.value; dash.draw('sens'); };
   });
-  dash.draw('sens', (el) => {
+  S.sensChart = function (el, k, limit) {
     const g = dash.data('sensitivity');
     if (g.status !== 'ok') { S.placeholder(el, S.statusMsg(g)); return; }
-    const k = S.state.sens; if (!k) { S.placeholder(el, '—'); return; }
+    if (!k) { S.placeholder(el, '—'); return; }
     const rows = g.data.map((r, i) => Object.assign({ __i: i }, r)).filter((r) => r.resource + '｜' + r.metric === k);
-    let base = NaN, baseB = NaN; rows.forEach((r) => { if (!Number.isFinite(base)) base = S.num(r.base_a); if (!Number.isFinite(baseB)) baseB = S.num(r.base_b); });
+    let base = NaN, baseB = NaN, baseTxt = ''; rows.forEach((r) => { if (!Number.isFinite(base)) base = S.num(r.base_a); if (!Number.isFinite(baseB)) baseB = S.num(r.base_b); if (!baseTxt) baseTxt = [r.base_a, r.base_b].find((t) => /^[\d.]+—[\d.]+$/.test(t || '')) || ''; });
+    const bR = baseTxt ? baseTxt.split('—').map(Number) : null;
     const val = (r) => { const a = S.num(r.value_a); if (Number.isFinite(a)) return a; const lo = S.num(r.range_low), hi = S.num(r.range_high); return Number.isFinite(lo) && Number.isFinite(hi) ? (lo + hi) / 2 : NaN; };
-    const groups = d3.groups(rows.filter((r) => Number.isFinite(val(r))), (r) => S.plain(r.assumption)).map(([a, rs]) => { const vs = rs.map(val); return { a, rs, lo: d3.min(vs), hi: d3.max(vs), multi: rs.some((r) => /同时/.test(r.assumption + r.setting)) }; });
+    const ends = (r) => { if (Number.isFinite(S.num(r.value_a))) return [S.num(r.value_a), S.num(r.value_a)]; const lo = S.num(r.range_low), hi = S.num(r.range_high); return Number.isFinite(lo) && Number.isFinite(hi) ? [lo, hi] : [val(r), val(r)]; };
+    const groups = d3.groups(rows.filter((r) => Number.isFinite(val(r))), (r) => S.plain(r.assumption)).map(([a, rs]) => { const es = rs.flatMap(ends); return { a, rs, lo: d3.min(es), hi: d3.max(es), multi: rs.some((r) => /同时/.test(r.assumption + r.setting)) }; });
     groups.sort((p, q) => (p.multi - q.multi) || (q.hi - q.lo) - (p.hi - p.lo) || Math.abs(q.hi - base) - Math.abs(p.hi - base));
+    const shown = limit ? groups.filter((d) => !d.multi).slice(0, limit) : groups;
     el.replaceChildren();
-    if (!groups.length) { S.placeholder(el, '这项指标没有可画的数。'); return; }
+    if (!shown.length) { S.placeholder(el, '这项指标没有可画的数。'); return; }
     const head = document.createElement('p'); head.className = 'obs-note';
-    head.textContent = Number.isFinite(base) ? `中情景：${S.fmt(base)}${Number.isFinite(baseB) ? '、' + S.fmt(baseB) + '（估法甲、乙）' : ''}` : '';
+    head.textContent = Number.isFinite(base) ? `中情景：${S.fmt(base)}${Number.isFinite(baseB) ? '、' + S.fmt(baseB) + '（估法甲、乙）' : ''}` : (bR ? `中情景：${baseTxt}` : '');
     el.append(head);
-    const xs = groups.flatMap((d) => [d.lo, d.hi]).concat(Number.isFinite(base) ? [base, 1] : [1]);
+    const xs = shown.flatMap((d) => [d.lo, d.hi]).concat(Number.isFinite(base) ? [base, 1] : (bR ? bR.concat([1]) : [1]));
     const x0 = d3.min(xs), x1 = d3.max(xs), pad = (x1 - x0) * 0.06 || 0.05;
     const axis = document.createElement('div'); axis.className = 'obs-axis'; axis.append(document.createElement('span'));
     const axSvg = d3.create('svg').attr('role', 'img').attr('aria-label', '刻度'); axis.append(axSvg.node(), document.createElement('span')); el.append(axis);
     let sepDone = false;
-    const made = groups.map((d) => {
+    const made = shown.map((d) => {
       if (d.multi && !sepDone) { sepDone = true; const sp = document.createElement('p'); sp.className = 'obs-note'; sp.textContent = '下面几行同时改了多项，是压力情景，不属于单项：'; el.append(sp); }
       const row = document.createElement('div'); row.className = 'obs-row';
       const lab = document.createElement('div'); lab.className = 'obs-row-label'; lab.textContent = d.a + (d.multi ? '：' + S.plain(d.rs[0].setting) : '');
@@ -1290,11 +1564,13 @@ body { background: var(--o-bg); color: var(--o-ink); }
       svg.attr('height', 22);
       svg.append('line').attr('x1', x(1)).attr('x2', x(1)).attr('y1', 0).attr('y2', 22).style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '3 3');
       if (Number.isFinite(base)) svg.append('line').attr('x1', x(base)).attr('x2', x(base)).attr('y1', 0).attr('y2', 22).style('stroke', 'var(--obs-red)').style('stroke-width', 1.5);
+      else if (bR) svg.append('rect').attr('x', x(bR[0])).attr('width', Math.max(1.5, x(bR[1]) - x(bR[0]))).attr('y', 0).attr('height', 22).style('fill', 'var(--obs-red)').style('opacity', 0.16);
       const col = d.multi ? 'var(--obs-amber)' : 'var(--obs-blue)';
       svg.append('rect').attr('x', x(d.lo)).attr('width', Math.max(2, x(d.hi) - x(d.lo))).attr('y', 6).attr('height', 10).attr('rx', 3).style('fill', col).style('opacity', 0.55);
-      d.rs.forEach((r) => { const v = val(r); svg.append('circle').attr('cx', x(v)).attr('cy', 11).attr('r', 3.5).style('fill', col); });
+      d.rs.forEach((r) => { const [a, b] = ends(r); if (b > a) svg.append('line').attr('x1', x(a)).attr('x2', x(b)).attr('y1', 11).attr('y2', 11).style('stroke', col).style('stroke-width', 3).style('stroke-linecap', 'round'); else svg.append('circle').attr('cx', x(a)).attr('cy', 11).attr('r', 3.5).style('fill', col); });
     });
-  });
+  };
+  dash.draw('sens', (el) => S.sensChart(el, S.state.sens));
 })();
 </script>
 
@@ -1305,8 +1581,9 @@ body { background: var(--o-bg); color: var(--o-ink); }
   function current(rows) { return rows.map((r, i) => Object.assign({ __i: i }, r)).filter((r) => r.quantity_id + '｜' + r.unit === S.state.fcQ && (!S.state.fcYear || r.forecast_year === S.state.fcYear)); }
   dash.draw('fc-q', (sel) => {
     const g = dash.data('forecasts'); if (g.status !== 'ok') { sel.replaceChildren(); return; }
-    const qs = quantities(g.data);
-    if (!S.state.fcQ || !qs.find((q) => q.k === S.state.fcQ)) S.state.fcQ = (qs.find((q) => q.k.startsWith('compute_stock_h100e｜百万')) || qs[0] || {}).k || null;
+    const grp = S.state.fcG || '算力';
+    const qs = quantities(g.data).filter((q) => S.fcGroup(q.k.split('｜')[0]) === grp);
+    if (!S.state.fcQ || !qs.find((q) => q.k === S.state.fcQ)) S.state.fcQ = (qs.find((q) => S.FCMAIN && q.k === S.FCMAIN[grp]) || qs[0] || {}).k || null;
     sel.replaceChildren(...qs.map((q) => new Option(`${q.name}（${q.unit}），${q.n} 条`, q.k)));
     if (S.state.fcQ) sel.value = S.state.fcQ;
     sel.onchange = () => { S.state.fcQ = sel.value; S.state.fcYear = ''; dash.draw('fc-year'); dash.draw('fc-plot'); dash.draw('fc-table'); };
@@ -1322,12 +1599,15 @@ body { background: var(--o-bg); color: var(--o-ink); }
   });
   dash.draw('fc-plot', (el) => {
     const g = dash.data('forecasts'); if (g.status !== 'ok') { S.placeholder(el, S.statusMsg(g)); return; }
-    const rows = current(g.data).map((r) => ({ r, lo: S.num(r.value_low), mid: S.num(r.value_mid), hi: S.num(r.value_high) }))
-      .map((d) => ({ ...d, lo: Number.isFinite(d.lo) ? d.lo : d.mid, hi: Number.isFinite(d.hi) ? d.hi : d.mid }))
-      .map((d) => ({ ...d, c: Number.isFinite(d.mid) ? d.mid : (Number.isFinite(d.lo) && Number.isFinite(d.hi) ? (d.lo + d.hi) / 2 : NaN) }))
+    const fr = (v) => { const m = String(v || '').trim().match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/); return m ? +m[1] / +m[2] : S.num(v); };
+    const all = current(g.data);
+    const rows = all.map((r) => ({ r, lo0: fr(r.value_low), mid: fr(r.value_mid), hi0: fr(r.value_high) }))
+      .map((d) => ({ ...d, lo: Number.isFinite(d.lo0) ? d.lo0 : d.mid, hi: Number.isFinite(d.hi0) ? d.hi0 : d.mid }))
+      .map((d) => ({ ...d, c: Number.isFinite(d.mid) ? d.mid : (Number.isFinite(d.lo) && Number.isFinite(d.hi) ? (d.lo + d.hi) / 2 : (Number.isFinite(d.lo) ? d.lo : d.hi)) }))
+      .map((d) => ({ ...d, lo: Number.isFinite(d.lo) ? d.lo : d.c, hi: Number.isFinite(d.hi) ? d.hi : d.c }))
       .filter((d) => Number.isFinite(d.c)).sort((a, b) => a.c - b.c);
     el.replaceChildren();
-    if (!rows.length) { S.placeholder(el, '这个量在所选年份没有数值。'); return; }
+    if (!rows.length) { S.placeholder(el, all.length ? '所选年份的预测没有具体数值，原文表述见下方明细表。' : '这个量在所选年份没有预测。'); return; }
     const axis = document.createElement('div'); axis.className = 'obs-axis'; axis.append(document.createElement('span'));
     const axSvg = d3.create('svg').attr('role', 'img').attr('aria-label', '刻度'); axis.append(axSvg.node(), document.createElement('span')); el.append(axis);
     const made = rows.map((d) => {
@@ -1335,7 +1615,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
       const lab = document.createElement('div'); lab.className = 'obs-row-label'; lab.textContent = `${d.r.org}，${d.r.vintage}${S.state.fcYear ? '' : '，预测 ' + d.r.forecast_year}`;
       const svg = d3.create('svg').attr('role', 'img').attr('aria-label', `${d.r.org}：${S.fmt(d.c)}`);
       const v = document.createElement('div'); v.className = 'obs-row-val';
-      v.textContent = Number.isFinite(d.mid) ? S.fmt(d.mid) : `${S.fmt(d.lo)}—${S.fmt(d.hi)}`;
+      v.textContent = Number.isFinite(d.mid) ? (String(d.r.value_mid).includes('/') ? d.r.value_mid : S.fmt(d.mid)) : (Number.isFinite(d.lo0) && Number.isFinite(d.hi0) ? `${S.fmt(d.lo0)}—${S.fmt(d.hi0)}` : (Number.isFinite(d.lo0) ? `${S.fmt(d.lo0)} 以上` : `${S.fmt(d.hi0)} 以下`));
       v.setAttribute('data-source', 'forecasts'); v.setAttribute('data-field', Number.isFinite(d.mid) ? 'value_mid' : 'value_low'); v.setAttribute('data-row', String(d.r.__i));
       row.append(lab, svg.node(), v); el.append(row); return { d, svg };
     });
@@ -1357,11 +1637,439 @@ body { background: var(--o-bg); color: var(--o-ink); }
     tb.replaceChildren(...rows.map((r) => {
       const tr = document.createElement('tr');
       const v = [r.value_low, r.value_mid, r.value_high];
-      const valText = r.value_mid ? r.value_mid : (r.value_low && r.value_high ? `${r.value_low}—${r.value_high}` : (r.value_low || r.value_high || '—'));
-      [r.org, r.vintage, r.forecast_year, valText + ' ' + r.unit, r.region, r.evidence + (r.used_as_input === '是' ? '，本文输入' : ''), S.plain(r.note)].forEach((t, j) => { const td = document.createElement('td'); td.textContent = t || '—'; if (j === 3) td.className = 'num'; tr.append(td); });
+      const valText = r.value_mid ? r.value_mid : (r.value_low && r.value_high ? `${r.value_low}—${r.value_high}` : (r.value_low ? `${r.value_low} 以上` : (r.value_high ? `${r.value_high} 以下` : '无具体数')));
+      [r.org, r.vintage, r.forecast_year, (valText === '无具体数' ? valText : valText + ' ' + r.unit), r.region, r.evidence + (r.used_as_input === '是' ? '，本文输入' : ''), S.plain(r.note)].forEach((t, j) => { const td = document.createElement('td'); td.textContent = t || '—'; if (j === 3) td.className = 'num'; tr.append(td); });
       return tr;
     }));
   });
+})();
+</script>
+
+<script>
+(function () {
+  const S = window.obs;
+  const FILE = { main: '概论', '1_compute': '算力一章', '2_memory': '内存一章', '3_storage': '存储一章', '4_networking': '网络一章', '5_datacenter': '数据中心一章', '6_power': '电力一章', '7_data_sources': '图表数据来源', '8_models': '模型与参数', '9_supplement': '附录' };
+  S.srcName = (ref) => { const m = String(ref || '').match(/^([\w]+)\.tex:(\d+)/); return m ? `${FILE[m[1]] || m[1]}，${m[1]}.tex 第 ${m[2]} 行` : (ref || '报告'); };
+  S.cellNote = (lab) => {
+    if (/^买芯片的钱/.test(lab)) return '只与五家云厂商的资本开支预测比较，不作瓶颈判断。';
+    if (/^存储/.test(lab)) return '大于 1 表示涨价、减配，不限制芯片的产量。';
+    if (/^数据中心|^按机房一侧/.test(lab)) return '与电力为同一环节的两种估计，取其一。';
+    return '';
+  };
+
+  // ---------- per-resource text: wording follows each chapter's opening summary ----------
+  S.RESINFO = {
+    compute: { name: '算力', scope: '海外 AI 芯片，年底在用的存量，以 H100e 计', chapter: '算力',
+      concl: '芯片本身从 2028 年起不是瓶颈：2030 年海外的需要约为计划芯片的 0.66、0.68。约束来自配套环节：按电力一章，计划的芯片只有 47% 能接上电，2030 年需要约为能用上的算力的 1.41、1.46 倍，缺口约为需要的三成；按数据中心一章，约 66% 能装进机房，比例为 1.00、1.04。成对的数，前者按估法甲，后者按估法乙。',
+      stats: [['0.66、0.68', '2030 年，需要 ÷ 计划的芯片'], ['1.41、1.46', '2030 年，需要 ÷ 能用上的算力，按电'], ['1.00、1.04', '2030 年，需要 ÷ 能用上的算力，按机房']],
+      method: [['口径', '海外年底在用的 AI 芯片，按稠密 8 位算力折合为 H100e。计划的芯片扣除部署滞后、销往中国的型号和 5 年退役，另加六家厂商以外的芯片。'],
+        ['需要', '分五部分估计：按 token 计量的推理、推荐广告和图片视频、五家头部实验室的研发、其余持有方的训练、名单以外的推理，另含 2026 年的起点。估法甲按用户实际租用算力的支出往下推；估法乙在 2027 年把 NVIDIA 的计划芯片算作需要。'],
+        ['主要假设', '2026 年海外新增的芯片有 18% 没交付（本文假设）；token 增速从 2027 年的每年 4 倍逐年放慢（本文判断）；每个 token 所需的算力不扣下降（本文判断）。2028 年以后没有买家的计划和逐年的 token 数据，这几年的结果应视为参照。'],
+        ['与其他章的关系', '计划的芯片是内存、网络、存储、数据中心和电力各章的共同输入；能用上的算力取自电力和数据中心两章，按电、按机房的两组比例与这两章不独立。'],
+        ['检验指标', 'H100 的租价、NVIDIA 对下一年交付的说法、美国 2027 年新通电的 IT 功率。']],
+      sens: ['算力（海外）', '2030 年需要 ÷ 能用上的算力，按电'],
+      comp: { title: '需要的构成', sub: '估法甲，中间值；百万 H100e，年底存量，海外。', r: '算力（海外）', c: '估法甲（中间值）', dec: 0, years: [2027, 2028, 2029, 2030], total: ['需要', '估法甲（中间值）', '需要合计'], color: 'var(--o-need)',
+        parts: [['需要：(a) 按 token 计量的推理', '按 token 计量的推理'], ['需要：(b) 推荐广告、图片视频', '推荐广告和图片视频'], ['需要：(c1) 五家实验室的研发', '五家头部实验室的研发'], ['需要：(c2) 其余持有方的训练', '其余持有方的训练'], ['需要：(d) 名单以外的推理', '名单以外的推理'], ['需要：2026 年的起点', '2026 年的起点']] } },
+    power: { name: '电力', scope: '海外，能接上电的机房，以 GW 计', chapter: '电力',
+      concl: '按本文的供电路径，能接上电的机房 2027 年底约能撑起计划芯片的 73%，2030 年底约 47%，即约 3.36 亿 H100e；装芯片的顺序不同时，2030 年为 32%—49%。以需要 ÷ 能接上电衡量，2027 年为 1.18，2030 年为 1.71，反映芯片计划快于供电建设的程度。按算力一章估计的需要，2030 年需要 ÷ 能用上的算力为 1.41、1.46。',
+      stats: [['73%', '2027 年底，能撑起的计划芯片'], ['47%', '2030 年底，能撑起的计划芯片，约 3.36 亿 H100e'], ['1.71', '2030 年，需要 ÷ 能接上电']],
+      method: [['口径', '比较同一年年底海外需要的机房总功率和能接上电的机房总功率，并折算能撑起的计划芯片。'],
+        ['供给', '新接上电从电力一侧逐项估计：美国电网按电网能新增的可靠容量，美国现场发电按项目跟踪和设备订单，美国以外按各地区的在建项目和电网公司的说法；中情景再与 Goldman Sachs 的逐年预测取平均。'],
+        ['主要假设', '算力一章的情景、每个 H100e 所需的功率和每年新接上电的量。新接上电中有三项本文判断：中情景与 Goldman Sachs 取平均；Goldman Sachs 的数按机房总功率理解；电力供给高借用数据中心一章的高情景。2029—2030 年没有逐个项目的通电计划，这两年的结果应视为参照。'],
+        ['与其他章的关系', '与数据中心一章是对同一批机房的两种估计，不能叠加；数据中心一章 2030 年约能装下计划芯片的 66%。'],
+        ['检验指标', '美国 2027 年全年新通电的 IT 功率；Cleanview 跟踪的现场发电运行量。']],
+      sens: ['电力（海外）', '2030 年需要 ÷ 能接上电（机房总功率，年底）'],
+      comp: { title: '当年新接上电的构成', sub: 'GW，IT 功率，海外。柱为电力一侧的逐项加总，菱形为电力供给中，即逐项加总与 Goldman Sachs 逐年预测的平均。', r: '电力（海外）', c: '中', dec: 1, years: [2027, 2028, 2029, 2030], total: ['当年新接上电（合计）', '电力供给中', '电力供给中'], mark: 'diamond', color: 'var(--o-power)',
+        parts: [['当年新接上电：美国电网', '美国电网'], ['当年新接上电：美国现场发电', '美国现场发电'], ['当年新接上电：美国以外', '美国以外']] } },
+    dc: { name: '数据中心', scope: '海外机房，年底的 IT 功率，以 GW 计', chapter: '数据中心',
+      concl: '按本文的建设路径，已通电的机房在容纳非 AI 服务器之后，2027 年约能装下计划芯片的 90%，2030 年约 66%；新增机房的分配方式不同时，2030 年为 53%—69%。以需要 ÷ 已通电衡量，2030 年约为 1.37，反映芯片计划快于机房建设的程度。按算力一章估计的需要，2030 年为 1.00、1.04，略高于 1。电力一章从供电一侧估算同一批机房，2030 年约能装下 47%；两章为同一环节的两种估计，取其一。',
+      stats: [['90%', '2027 年，能装下的计划芯片'], ['66%', '2030 年，能装下的计划芯片'], ['1.37', '2030 年，需要 ÷ 已通电']],
+      method: [['口径', '比较同一年年底海外需要的机房容量和已通电的机房容量，均按 IT 功率计，即服务器、网络和存储设备的额定功率之和。'],
+        ['主要假设', '算力一章的情景、每个 H100e 所需的功率和机房每年的建设量。建设量中有两项本文判断：2027 年将 SemiAnalysis 预测的约 51 GW 下调至约 32 GW；2028 年起采用 BCG 的逐年新增，每年约 29—41 GW。2028 年以后的建设量没有可靠的预测方法，2030 年的结果应视为参照。'],
+        ['与其他章的关系', '与电力一章是对同一批机房的两种估计，不能叠加。'],
+        ['检验指标', '美国 2027 年的实际新通电量。']],
+      sens: ['数据中心（海外）', '2030 年需要 ÷ 已通电'],
+      comp: { title: '需要的机房构成', sub: 'GW，IT 功率，年底，海外；算力中情景。', r: '数据中心（海外）', c: '算力中情景', dec: 1, years: [2027, 2028, 2029, 2030], total: ['需要的机房（合计）', '算力中情景', '需要合计'], color: 'var(--o-need)',
+        parts: [['需要的机房：AI', '六家厂商的 AI 芯片'], ['需要的机房：六家以外的芯片', '六家厂商以外的芯片'], ['需要的机房：非 AI 服务器', '非 AI 服务器', '中情景']] } },
+    hbm: { name: '内存（HBM）', scope: '三家 HBM 厂商的出货与芯片用掉的 HBM，当年的量，以 EB 计', chapter: '内存',
+      concl: '按算力一章计划的芯片，2027—2030 年需要 ÷ 供给为 1.01、0.97、1.00、0.96，HBM 基本不限制计划的芯片数，约束主要表现为每块芯片配多少显存。计入 2026 年 1.10—1.25 的松紧后，整个市场 2027 年为 1.11—1.26，2030 年为 1.05—1.20。按算力一章估计的需要计算，2030 年约为 0.64，供给有余。',
+      stats: [['1.11—1.26', '2027 年，整个市场的需要 ÷ 供给'], ['1.05—1.20', '2030 年，整个市场的需要 ÷ 供给'], ['0.96', '2030 年，按计划的芯片，不计 2026 年的松紧']],
+      method: [['口径', '比较同一年海外芯片用掉的 HBM 和三家 HBM 厂商（SK hynix、Samsung、Micron）的出货，均按当年的量计：HBM 在封装时一次用掉，此后随芯片计入算力的存量。'],
+        ['主要假设', '2026 年的松紧，即 2026 年的需要 ÷ 供给，为本文判断，依据为两家机构的转述和厂商售罄的说法，整个市场 2027 年的缺口几乎全部来自它；2027 年以后的供给增速；每个 H100e 的显存降幅。2028 年以后的结果应视为参照。'],
+        ['与其他章的关系', '本章的松紧同时用作算力一章 2026 年的起点，两章不独立；存储一章使用同一批芯片。'],
+        ['检验指标', '2027—2028 年 NVIDIA、Google 公布的下一代芯片的显存配置；三家厂商新厂 2028—2029 年的出片进度。']],
+      sens: ['内存（HBM，整个市场）', '2030 年需要 ÷ 供给，含 2026 年的起点（区间两端为 2026 年的松紧 1.10、1.25）'],
+      comp: { title: '需要的构成', sub: 'EB，当年；算力中情景。浅色段为六家厂商以外的芯片。', r: '内存（HBM，整个市场）', c: '算力中情景', dec: 1, years: [2027, 2028, 2029, 2030], total: ['需要（三家 HBM 市场）', '算力中情景', '需要合计'], color: 'var(--o-need)',
+        parts: [[null, '六家厂商的芯片'], ['需要：其中六家以外的芯片', '六家厂商以外的芯片']] } },
+    optical: { name: '光模块', scope: '全球光模块，当年的量，以 800G 当量计', chapter: '网络',
+      concl: '按中情景，2027 年需要约为能提供的 0.95，范围 0.71—1.15；2030 年约为 0.85，范围 0.65—1.01。只改一项就可能超过 1，无法判断大于还是小于 1。范围的下沿为 2026 年找不到去处的 1400 万个全部是囤货，上沿为起点取本文判断的上限。按需要的芯片计算，2030 年约为 0.53。中情景下光模块不限制芯片。',
+      stats: [['0.95', '2027 年，中情景；范围 0.71—1.15'], ['0.85', '2030 年，中情景；范围 0.65—1.01'], ['0.53', '2030 年，按需要的芯片']],
+      method: [['口径', '比较同一年全球能提供的光模块和需要的光模块。数量按 800G 当量计：800G 记 1，400G 记 0.5，1.6T 记 2，3.2T 记 4。'],
+        ['主要假设', '2027 年主要取决于当年能造出多少光模块、2026 年的起点和每块芯片配几个光模块；2029—2030 年主要取决于 2028 年供给的基数、每年的降幅、激光器的增速和 Google 的配比。起点的中心值和上限、2028 年的供给、每年的降幅为本文判断。2025 年回测中需要和能提供都比事后至少低约四成，2028—2030 年的比例只说明中情景的方向。'],
+        ['与其他章的关系', '芯片数取自算力一章，与内存、存储两章的比例同向变化，彼此不独立；芯片若受电和机房限制而装不上，本章的缺口是上限。'],
+        ['检验指标', 'LightCounting 对 2027 年以太网光模块销售额增速的预测；光模块厂和云厂商的存货。']],
+      sens: ['网络（光模块，全球）', '2030 年需要 ÷ 能提供（逗号后为 T 取 1.0—1.315 的范围）'],
+      comp: { title: '需要的构成', sub: '百万个 800G 当量，当年；中情景，中心值。', r: '网络（光模块，全球）', c: '中情景', dec: 0, years: [2027, 2028, 2029, 2030], total: ['需要', '中情景（中心值，1.1 倍）', '需要合计'], color: 'var(--o-need)',
+        parts: [['需要：六家合计 × 1.1 并按提前到货折算', '六家厂商的芯片，乘 1.1 并按提前到货折算'], ['需要：六家以外的芯片', '六家厂商以外的芯片'], ['需要：非 AI 的升级', '非 AI 的升级'], ['需要：已装光模块的坏件更换', '已装光模块的坏件更换'], ['需要：GPU 互连和华为光引擎用的激光器（折成当量）', 'GPU 互连和华为光引擎用的激光器，折成当量'], ['需要：2026 年多出的 1400 万个（全部真实用掉）', '2026 年多出的 1400 万个，按全部真实用掉'], ['需要：2026 年没被满足的部分，中心值 860 万个', '2026 年未被满足的部分，中心值 860 万个']] } },
+    flash: { name: '闪存', scope: '全球闪存，当年的量，以 EB 计', chapter: '存储',
+      concl: '闪存的需要包括 AI 服务器、普通服务器和手机、电脑。中情景下需要约为能提供的 2027 年 1.09 倍、2030 年 1.02 倍，缺口占需要 9%、2%。缺口每年都小于被价格挤出的手机、电脑需求，芯片最少要配的存储一直能满足；闪存决定价格和配置，不限制芯片产量。按云厂商资本开支的预测，2027 年约为 0.98—1.08，接近平衡，为本文判断。',
+      stats: [['1.09', '2027 年，需要 ÷ 能提供，中情景'], ['1.02', '2030 年，需要 ÷ 能提供，中情景'], ['0.98—1.08', '2027 年，按云厂商资本开支的预测']],
+      method: [['口径', '比较同一年全球需要的闪存和当年的闪存产量，按容量计。需要为 AI 服务器、普通服务器和手机、电脑等三块之和；AI 芯片按算力一章的计划，手机、电脑按正常价格计。'],
+        ['主要假设', '结果最依赖算力一章的芯片数和闪存每年能多造多少，其次是 2029—2030 年每块芯片的 H100e 增速、普通服务器和 2026 年企业级 SSD 的划分。若按每个 H100e 配的存储不变，2030 年为 1.64 倍。2029—2030 年闪存的增速为本文假设，这两年的结果应视为参照。'],
+        ['与其他章的关系', 'AI 芯片数取自算力一章，与内存一章相同。芯片若因电和机房推迟或减少，闪存的缺口是上限，粗算 2028—2030 年约为 0.8—0.9 倍。'],
+        ['检验指标', 'TrendForce 公布的 2027 年第一、二季度闪存合约价环比。']],
+      sens: ['存储：闪存（全球）', '2030 年需要 ÷ 能提供'],
+      comp: { title: '需要的构成', sub: 'EB，当年；中情景。', r: '存储：闪存（全球）', c: '中情景', dec: 0, years: [2026, 2027, 2028, 2029, 2030], total: ['需要（合计）', '中情景', '需要合计'], color: 'var(--o-need)',
+        parts: [['需要：服务器，其中 AI', 'AI 服务器'], ['需要：服务器，其中普通服务器', '普通服务器'], ['需要：手机、电脑等，正常价格下', '手机、电脑等，按正常价格']] } },
+    hdd: { name: '硬盘', scope: '全球硬盘，当年的量，以 EB 计', chapter: '存储',
+      concl: '硬盘 2027—2030 年需要约为能提供的 1.13—1.17 倍。大于 1 主要来自 2026 年的缺口，这一起点只有 Morgan Stanley 一家的转述。与闪存相同，大于 1 体现为涨价和配置下调，不限制芯片的产量。',
+      stats: [['1.15', '2027 年，需要 ÷ 能提供'], ['1.17', '2030 年，需要 ÷ 能提供']],
+      method: [['口径', '与闪存相同，比较同一年全球需要的硬盘容量和当年的出货，按容量计。'],
+        ['主要假设', '2026 年的缺口，来源只有 Morgan Stanley 一家的转述。'],
+        ['与其他章的关系', 'AI 芯片数取自算力一章。']],
+      sens: ['存储：硬盘（HDD，全球）', '2030 年需要 ÷ 能提供'], comp: null }
+  };
+
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const info = () => S.RESINFO[S.state.res] || S.RESINFO.compute;
+
+  dash.draw('res-head', (el) => {
+    const d = info(); el.replaceChildren();
+    el.append(mk('div', 'obs-res-kicker', d.scope), mk('h3', 'obs-res-title', d.name), mk('p', 'obs-res-concl', d.concl));
+    const st = mk('div', 'obs-res-stats'); d.stats.forEach(([v, l]) => { const c = mk('div', 'obs-stat'); c.append(mk('b', null, v), mk('span', null, l)); st.append(c); });
+    el.append(st);
+  });
+  dash.draw('res-unit', (el) => { const sp = S.RES[S.state.res]; const band = sp && sp.lines.some((l) => l.lo || l.role === 'band-lo'); el.textContent = `${sp ? sp.unit : ''}。实线为中情景${band ? '，浅色带为供给的低、高情景' : ''}；竖虚线左侧为历史或估计。`; });
+  dash.draw('res-method', (el) => {
+    const d = info(); el.replaceChildren();
+    const det = mk('details', 'obs-method-det'); const sm = mk('summary'); sm.append(mk('span', 'obs-h3', '方法概要'), mk('span', 'obs-method-hint', d.method.map((m) => m[0]).join('、'))); det.append(sm);
+    const dl = mk('dl', 'obs-method-dl'); d.method.forEach(([a, b]) => dl.append(mk('dt', null, a), mk('dd', null, b))); det.append(dl);
+    det.append(mk('p', 'obs-note', `出处：报告“${d.chapter}”一章的开篇小结和统计范围；详细推算见该章及附录。`)); el.append(det);
+  });
+  dash.draw('res-sens-sub', (el) => { const d = info(); el.textContent = `${S.metricName({ resource: d.sens[0], metric: d.sens[1] })}。每行只改一项，其余取中情景；按影响由大到小列出前 6 项。`; });
+  dash.draw('res-sens', (el) => { const d = info(); S.sensChart(el, d.sens[0] + '｜' + d.sens[1], 6); });
+  const allBtn = document.getElementById('res-sens-all');
+  if (allBtn) allBtn.addEventListener('click', () => { const d = info(); S.state.sens = d.sens[0] + '｜' + d.sens[1]; S.open('sensitivity'); dash.draw('sens-pick'); dash.draw('sens'); const p = document.getElementById('sens-pick'); if (p) p.scrollIntoView({ block: 'center' }); });
+
+  // ---------- composition: stacked bars ----------
+  const SHADE = [100, 78, 60, 46, 34, 25, 17];
+  const shade = (base, i, n) => `color-mix(in srgb, ${base} ${SHADE[Math.round(i * (SHADE.length - 1) / Math.max(1, n - 1))]}%, var(--o-panel))`;
+  function compData(cp) {
+    const g = dash.data('series'); if (g.status !== 'ok') return null;
+    const P = (s, c) => S.seriesPts(g.data, cp.r, s, c);
+    const tot = P(cp.total[0], cp.total[1]);
+    const parts = cp.parts.map((p) => ({ label: p[1], pts: p[0] ? P(p[0], p[2] || cp.c) : null }));
+    const at = (a, yr) => (a.find((q) => q.year === yr) || {}).v;
+    return { parts, rows: cp.years.map((yr) => { const t = at(tot, yr); const vals = parts.map((p) => (p.pts ? at(p.pts, yr) : undefined)); const known = vals.filter(Number.isFinite).reduce((a, b) => a + b, 0);
+      const der = parts.map((p) => !p.pts); vals.forEach((v, i) => { if (der[i]) vals[i] = Number.isFinite(t) ? t - known : NaN; }); return { yr, t, vals, der }; }).filter((r) => r.vals.every((v) => Number.isFinite(v) && v >= 0)) };
+  }
+  dash.draw('res-comp-title', (el) => { const c = info().comp; el.textContent = c ? c.title : ''; });
+  dash.draw('res-comp-sub', (el) => { const c = info().comp; el.textContent = c ? c.sub : ''; });
+  dash.draw('res-comp-legend', (el) => {
+    const c = info().comp; el.replaceChildren(); if (!c) return;
+    c.parts.forEach((p, i) => { const s = mk('span'); const w = mk('span', 'obs-swatch'); w.style.background = shade(c.color, i, c.parts.length); s.append(w, document.createTextNode(p[1])); el.append(s); });
+    if (c.mark === 'diamond') { const s = mk('span'); const w = mk('span', 'obs-swatch obs-swatch-dia'); s.append(w, document.createTextNode('电力供给中')); el.append(s); }
+    else { const s = mk('span', null, '柱顶数字为合计'); el.append(s); }
+  });
+  dash.draw('res-comp', (el) => {
+    const c = info().comp; if (!c) { el.replaceChildren(); return; }
+    const F = d3.format(`,.${c.dec || 0}f`);
+    const d = compData(c); if (!d) { S.placeholder(el, S.statusMsg(dash.data('series'))); return; }
+    if (!d.rows.length) { S.placeholder(el, '没有可画的分项数据。'); return; }
+    const W = Math.max(280, el.clientWidth || 480), H = W < 420 ? 240 : 280, m = { t: 26, r: 10, b: 26, l: 40 };
+    const x = d3.scaleBand().domain(d.rows.map((r) => r.yr)).range([m.l, W - m.r]).padding(0.32);
+    const ymax = d3.max(d.rows, (r) => Math.max(d3.sum(r.vals), Number.isFinite(r.t) ? r.t : 0)) * 1.12;
+    const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `${c.title}，${c.sub}`);
+    svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).style('stroke', 'var(--o-soft)');
+    svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x', m.l - 6).attr('y', (v) => y(v) + 4).attr('text-anchor', 'end').attr('class', 'obs-ax').text((v) => d3.format(',')(v));
+    svg.append('g').selectAll('text').data(d.rows).join('text').attr('x', (r) => x(r.yr) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').attr('class', 'obs-ax').text((r) => r.yr);
+    const n = d.parts.length;
+    d.rows.forEach((r) => {
+      let acc = 0; const gg = svg.append('g').attr('class', 'obs-comp-bar').attr('data-yr', r.yr);
+      r.vals.forEach((v, i) => { gg.append('rect').attr('x', x(r.yr)).attr('width', x.bandwidth()).attr('y', y(acc + v)).attr('height', Math.max(0, y(acc) - y(acc + v))).style('fill', shade(c.color, i, n)).style('stroke', 'var(--o-panel)').style('stroke-width', 1); acc += v; });
+      const cx = x(r.yr) + x.bandwidth() / 2;
+      if (c.mark === 'diamond' && Number.isFinite(r.t)) { const yy = y(r.t); gg.append('path').attr('d', `M${cx},${yy - 7} L${cx + 7},${yy} L${cx},${yy + 7} L${cx - 7},${yy} Z`).style('fill', 'var(--o-ink)').style('stroke', 'var(--o-panel)').style('stroke-width', 1.5); gg.append('text').attr('x', cx + 10).attr('y', yy - 8).attr('class', 'obs-val').text(F(r.t)); }
+      else if (Number.isFinite(r.t)) gg.append('text').attr('x', cx).attr('y', y(Math.max(acc, r.t)) - 6).attr('text-anchor', 'middle').attr('class', 'obs-val').text(F(r.t));
+    });
+    const tip = mk('div', 'obs-tipbox'); tip.hidden = true;
+    svg.append('g').selectAll('rect').data(d.rows).join('rect').attr('x', (r) => x(r.yr) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.b - m.t).style('fill', 'transparent')
+      .on('pointerenter', (ev, r) => {
+        tip.replaceChildren(mk('b', null, `${r.yr} 年`));
+        d.parts.map((p, i) => [p, i]).reverse().forEach(([p, i]) => { if (r.der[i]) return; const row = mk('div', 'r'); const a = mk('span', null, p.label); a.style.color = 'var(--o-ink)'; const w = mk('span', 'obs-swatch'); w.style.background = shade(c.color, i, n); a.prepend(w); row.append(a, mk('span', null, F(r.vals[i]))); tip.append(row); });
+        if (Number.isFinite(r.t)) { const row = mk('div', 'r tot'); row.append(mk('span', null, c.total[2]), mk('span', null, F(r.t))); tip.append(row); }
+        tip.hidden = false; const tw = Math.min(280, W - 8); tip.style.maxWidth = tw + 'px'; const cx = x(r.yr) + x.bandwidth() / 2;
+        tip.style.left = Math.max(4, Math.min(W - tw - 4, cx + x.bandwidth() / 2 + 8 > W - tw ? cx - tw - x.bandwidth() / 2 - 8 : cx + x.bandwidth() / 2 + 8)) + 'px'; tip.style.top = m.t + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+    el.style.position = 'relative'; el.replaceChildren(svg.node(), tip);
+  });
+
+  // ---------- leading indicators: timeline by quarter ----------
+  const WHEN = [[1, 1], 'q', 'q', 'd', 'q', [1, 4], [3, 4], [1, 2], [1, 4], [4, 4], 'q', [1, 4], [1, 2]];
+  dash.draw('track-time', (el) => {
+    el.replaceChildren();
+    const head = mk('div', 'obs-tl-row obs-tl-head'); head.append(mk('div', 'obs-tl-name', '指标')); ['第一季度', '第二季度', '第三季度', '第四季度'].forEach((q) => head.append(mk('div', 'obs-tl-q', q))); el.append(head);
+    const timed = S.IND.map((r, i) => ({ r, w: WHEN[i], i })).filter((d) => Array.isArray(d.w)).sort((a, b) => a.w[0] - b.w[0] || a.w[1] - b.w[1]);
+    const cont = S.IND.map((r, i) => ({ r, w: WHEN[i], i })).filter((d) => !Array.isArray(d.w));
+    const row = (d, label, cls) => { const rw = mk('div', 'obs-tl-row'); rw.append(mk('div', 'obs-tl-name', d.r[0])); const b = mk('div', 'obs-tl-bar ' + (cls || ''), label); const w = Array.isArray(d.w) ? d.w : [1, 4]; b.style.gridColumn = `${w[0] + 1} / ${w[1] + 2}`; b.title = `${d.r[0]}：${d.r[1]}`; rw.append(b); el.append(rw); };
+    timed.forEach((d) => row(d, d.r[1]));
+    el.append(mk('div', 'obs-tl-sep', '持续发布'));
+    cont.forEach((d) => row(d, d.r[1], 'cont'));
+  });
+
+  // ---------- forecasts: summary figures ----------
+  dash.draw('fc-stats', (el) => {
+    const g = dash.data('forecasts'); if (g.status !== 'ok') { el.replaceChildren(); return; }
+    const rows = g.data, orgs = new Set(rows.map((r) => r.org)), qs = new Set(rows.map((r) => r.quantity_id + '｜' + r.unit));
+    const vs = rows.map((r) => r.vintage).filter((v) => /^\d{4}-\d{2}/.test(v)).sort();
+    const own = rows.filter((r) => r.evidence === '原文').length;
+    const items = [[String(rows.length), '条预测'], [String(orgs.size), '家机构'], [String(qs.size), '个预测量'], [vs.length ? `${vs[0].slice(0, 4)}—${vs[vs.length - 1].slice(0, 4)}` : '—', '发布年份范围'], [String(own), '条取自原文']];
+    el.replaceChildren(...items.map(([v, l]) => { const c = mk('div', 'obs-stat'); c.append(mk('b', null, v), mk('span', null, l)); return c; }));
+  });
+
+  // ---------- data dictionary ----------
+  const DICT = [
+    ['series', '逐年数据', '各类资源 2022—2030 年的需要、能提供及其分项，按资源、序列、情景和年份逐行记录。', [['resource', '资源'], ['series', '序列'], ['scenario', '情景或估法'], ['year', '年份'], ['value', '数值'], ['unit', '单位'], ['source_ref', '在报告中的位置'], ['note', '说明']]],
+    ['bottleneck', '瓶颈表', '报告概论瓶颈表的全部单元格，以及表底“最多能撑多少 H100e”各行。', [['resource', '资源'], ['row_label', '行名，与报告瓶颈表一致'], ['year', '年份'], ['value_text', '报告中的写法'], ['value_a', '单值，或估法甲'], ['value_b', '估法乙'], ['range_low、range_high', '区间两端'], ['source_ref', '在报告中的位置'], ['table', '口径：bottleneck 为主结果，bottleneck-growth 为扣除 2026 年已有的缺口，bottleneck-need 为按需要的芯片']]],
+    ['sensitivity', '单项敏感性', '各章与附录的单项敏感性表：每行改动一项假设后的结果，与中情景并列。', [['resource', '资源'], ['metric', '指标'], ['year', '年份'], ['assumption', '改动的假设'], ['setting', '取值'], ['value_a、value_b', '结果；成对时为估法甲、估法乙'], ['base_a、base_b', '中情景的结果'], ['value_text', '报告中的写法'], ['range_low、range_high', '区间两端'], ['source_ref', '在报告中的位置']]],
+    ['backtest', '2025 年回测', '报告附录“方法检验：2025 年回测”各表：按本报告的方法和机构当时的预测估计 2025 年，与事后的数比较。', [['chapter', '章'], ['item', '项目'], ['unit', '单位'], ['estimate', '估计，2024 年底的资料'], ['actual', '事后'], ['error_text', '偏差，报告中的写法'], ['error_low、error_high', '偏差的数值，%；报告只给范围时为两端'], ['kind', '本报告的方法，或机构当时的预测'], ['source_ref', '在报告中的位置'], ['note', '说明']]],
+    ['forecasts', '机构预测库', '报告引用的机构预测，按机构、发布时间和预测年份逐行记录，新预测追加、不覆盖旧预测。', [['quantity_id、quantity_name', '预测量的代码和名称'], ['unit', '单位'], ['region', '地区'], ['org', '机构'], ['vintage', '发布时间'], ['forecast_year', '预测年份'], ['value_low、value_mid、value_high', '低值、中值、高值'], ['evidence', '证据类型：原文、转述或本文换算'], ['used_as_input', '是否用作本文的输入'], ['note', '说明'], ['source_ref', '在报告中的位置']]]
+  ];
+  dash.draw('data-dict', (el) => {
+    el.replaceChildren(...DICT.map(([id, name, desc, cols]) => {
+      const g = id === 'backtest' ? { status: 'ok', data: S.BT } : dash.data(id), n = g.status === 'ok' ? g.data.length : null;
+      const card = mk('article', 'obs-dict-card');
+      const top = mk('div', 'obs-dict-top'); const h = mk('h3', 'obs-h3', name); const meta = mk('span', 'obs-dict-meta', `${id}.csv${n != null ? `，${n} 行` : ''}`); top.append(h, meta);
+      const btn = mk('button', 'obs-btn', '下载（CSV）'); btn.type = 'button'; btn.dataset.dl = id;
+      const det = mk('details'); det.append(mk('summary', null, `字段说明，${cols.length} 项`)); const dl = mk('dl'); cols.forEach(([a, b]) => { const dt = mk('dt'); dt.append(mk('code', null, a)); dl.append(dt, mk('dd', null, b)); }); det.append(dl);
+      card.append(top, mk('p', 'obs-note', desc), det, btn); return card;
+    }));
+  });
+
+  // ---------- copy buttons ----------
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-copy]'); if (!b) return;
+    const src = document.getElementById(b.dataset.copy); if (!src) return;
+    const done = () => { const t = b.textContent; b.textContent = '已复制'; setTimeout(() => { b.textContent = t; }, 1500); };
+    const sel = () => { const r = document.createRange(); r.selectNodeContents(src); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+    try { navigator.clipboard.writeText(src.textContent).then(done, sel); } catch (e) { sel(); }
+  });
+  if (S.state.res) S.setRes(S.state.res, true);
+})();
+</script>
+
+<script>
+(function () {
+  const S = window.obs;
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- secondary navigation: sticky offset, anchor jumps, current-section highlight ----------
+  const setTop = () => { const tb = document.querySelector('.obs-topbar'); if (tb) document.documentElement.style.setProperty('--obs-top', Math.round(tb.getBoundingClientRect().height) + 'px'); };
+  setTop(); window.addEventListener('resize', setTop);
+  document.addEventListener('click', (ev) => { const b = ev.target.closest('.obs-subnav[data-anchors] [data-target]'); if (!b) return; const t = document.getElementById(b.dataset.target); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+  let spyQ = false;
+  const spy = () => { spyQ = false;
+    document.querySelectorAll('.obs-sec:not([hidden]) .obs-subnav[data-anchors]').forEach((nav) => {
+      const bs = [...nav.querySelectorAll('[data-target]')]; const lim = nav.getBoundingClientRect().bottom + 40; let cur = bs[0];
+      bs.forEach((b) => { const t = document.getElementById(b.dataset.target); if (t && t.getBoundingClientRect().top <= lim) cur = b; });
+      bs.forEach((b) => b.setAttribute('aria-current', b === cur ? 'true' : 'false'));
+    }); };
+  window.addEventListener('scroll', () => { if (!spyQ) { spyQ = true; requestAnimationFrame(spy); } }, { passive: true });
+  document.querySelectorAll('.obs-tab').forEach((t) => t.addEventListener('click', () => setTimeout(spy, 50)));
+  spy();
+
+  // ---------- scenarios: pick a resource first, then a metric ----------
+  const SG = [['算力（海外）', '算力'], ['电力（海外）', '电力'], ['数据中心（海外）', '数据中心'], ['内存（HBM，整个市场）', '内存（HBM）'], ['网络（光模块，全球）', '光模块'], ['存储：闪存（全球）', '闪存'], ['存储：硬盘（HDD，全球）', '硬盘']];
+  const sensMetrics = (rows) => { const m = new Map(); rows.forEach((r) => { const k = r.resource + '｜' + r.metric; m.set(k, (m.get(k) || 0) + 1); }); return [...m.entries()].filter(([, n]) => n >= 3).map(([k]) => k); };
+  dash.draw('sens-groups', (el) => {
+    const g = dash.data('sensitivity'); if (g.status !== 'ok') { el.replaceChildren(); return; }
+    const ks = sensMetrics(g.data), cur = (S.state.sens || '').split('｜')[0];
+    el.replaceChildren(...SG.filter(([r]) => ks.some((k) => k.startsWith(r + '｜'))).map(([r, name]) => { const b = mk('button', null, name); b.type = 'button'; b.setAttribute('aria-pressed', r === cur ? 'true' : 'false');
+      b.addEventListener('click', () => { const mine = ks.filter((k) => k.startsWith(r + '｜')); S.state.sens = mine.find((k) => /2030/.test(k) && /按电/.test(k)) || mine.find((k) => /^[^｜]*｜2030/.test(k)) || mine[0]; ['sens-groups', 'sens-pick', 'sens'].forEach((n) => dash.draw(n)); });
+      return b; }));
+  });
+  const sp = document.getElementById('sens-pick'); if (sp) sp.addEventListener('change', () => setTimeout(() => dash.draw('sens-groups'), 0));
+  const allBtn = document.getElementById('res-sens-all'); if (allBtn) allBtn.addEventListener('click', () => setTimeout(() => dash.draw('sens-groups'), 0));
+
+  // ---------- forecasts: per group, one comparison chart that always carries the report's own line; the full library sits below ----------
+  const FG = ['算力', '内存', '存储', '网络', '数据中心', '电力'];
+  S.FCMAIN = { 算力: 'compute_stock_h100e｜百万 H100e', 内存: 'hbm_supply_eb｜EB', 存储: 'flash_supply_eb｜EB', 网络: 'optical_supply｜百万个（800G 当量）', 数据中心: 'dc_capacity_gw｜GW（IT）', 电力: '__power' };
+  S.FCREF.__power = { r: '电力（海外）', s: '当年新接上电（合计）', c: '电力供给中', lo: '电力供给低', hi: '电力供给高', region: '海外', label: '本报告：电力供给', name: '海外当年新接上电', unit: 'GW，IT 功率',
+    lines: [{ s: '当年新接上电：据 Goldman Sachs 预测折算的海外 IT 增量', c: 'Goldman Sachs 折算', label: 'Goldman Sachs，本文折算', color: 'var(--cds-chart-muted)', dash: '6 4' },
+      { s: '参照：数据中心一章当年新通电', c: '数据中心一章中情景', label: '数据中心一章中情景', color: 'var(--o-plan)', dash: '2 3' }] };
+  S.fcRedraw = () => ['fc-q', 'fc-time-title', 'fc-time-sub', 'fc-time', 'fc-time-legend', 'fc-year', 'fc-plot', 'fc-table'].forEach((n) => dash.draw(n));
+  dash.draw('fc-groups', (el) => {
+    const g = dash.data('forecasts'); if (g.status !== 'ok') { el.replaceChildren(); return; }
+    const cur = S.state.fcG || '算力';
+    el.replaceChildren(...FG.map((name) => { const b = mk('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', name === cur ? 'true' : 'false'); b.append(name);
+      b.addEventListener('click', () => { S.state.fcG = name; S.state.fcQ = null; S.state.fcYear = ''; dash.draw('fc-groups'); S.fcRedraw(); }); return b; }));
+  });
+  const mainKey = () => S.FCMAIN[S.state.fcG || '算力'];
+  const mainRows = () => { const g = dash.data('forecasts'), k = mainKey(), ref = S.FCREF[k]; if (g.status !== 'ok' || !ref) return [];
+    return g.data.map((r, i) => Object.assign({ __i: i }, r)).filter((r) => r.quantity_id + '｜' + r.unit === k && (r.region || '') === ref.region && /^\d{4}$/.test(r.forecast_year)); };
+  const refSeries = () => {
+    const ref = S.FCREF[mainKey()], g = dash.data('series'); if (!ref || g.status !== 'ok') return null;
+    const P = (s, c) => S.seriesPts(g.data, ref.r, s, c);
+    const lo = ref.lo ? P(ref.s, ref.lo) : [], hi = ref.hi ? P(ref.s, ref.hi) : [];
+    return { ref, mid: P(ref.s, ref.c), band: lo.map((p) => { const q = hi.find((h) => h.year === p.year); return q ? { year: p.year, lo: p.v, hi: q.v } : null; }).filter(Boolean),
+      hist: ref.hist ? P(ref.hist[0], ref.hist[1]) : [], lines: (ref.lines || []).map((l) => ({ ...l, pts: P(l.s, l.c) })) };
+  };
+  const xRange = (rd, pts) => { const yrsP = pts.map((d) => d.yr), yrsR = rd.mid.map((p) => p.year), yrsH = rd.hist.map((p) => p.year);
+    const lo = Math.min(...yrsR, ...yrsP, ...yrsH), floor = Math.min(...(yrsP.length ? yrsP : yrsR)) - 2; return [Math.max(lo, floor), Math.max(...yrsR, ...yrsP)]; };
+  const mainPts = () => mainRows().map((r) => { const lo = S.num(r.value_low), mid = S.num(r.value_mid), hi = S.num(r.value_high); const c = Number.isFinite(mid) ? mid : (Number.isFinite(lo) && Number.isFinite(hi) ? (lo + hi) / 2 : (Number.isFinite(lo) ? lo : hi)); return { r, yr: +r.forecast_year, lo: Number.isFinite(lo) ? lo : c, hi: Number.isFinite(hi) ? hi : c, c }; }).filter((d) => Number.isFinite(d.c));
+  const mainName = () => { const ref = S.FCREF[mainKey()]; if (ref && ref.name) return ref.name; const r = mainRows()[0]; return r ? S.plain(r.quantity_name) : ''; };
+  dash.draw('fc-time-title', (el) => { el.textContent = `${mainName()}：本报告与机构预测`; });
+  dash.draw('fc-time-sub', (el) => {
+    const rd = refSeries(); if (!rd) { el.textContent = ''; return; }
+    const ref = rd.ref, r = mainRows()[0], unit = ref.unit || (r ? r.unit : '');
+    const [x0, x1] = xRange(rd, mainPts()), histIn = rd.hist.filter((p) => p.year >= x0 && p.year <= x1).length > 1;
+    let t = `${unit}；地区：${ref.region}。实线为${ref.label.replace('本报告：', '本报告的')}，中情景${rd.band.length ? '，浅色带为低、高情景' : ''}${histIn ? '，虚线为历史或估计' : ''}。`;
+    if (mainKey() === '__power') t += '电力供给中为电力一侧逐项加总与 Goldman Sachs 逐年预测的平均，两者不独立；其余机构的预测多为美国或机房总功率，范围与单位不同，见下方机构预测库。';
+    else t += '圆点为各家机构的预测，同一家同一次发布的各年用细线相连。';
+    el.textContent = t;
+  });
+  dash.draw('fc-time', (el) => {
+    const g = dash.data('forecasts'); if (g.status !== 'ok') { S.placeholder(el, S.statusMsg(g)); return; }
+    const rd = refSeries(); if (!rd || !rd.mid.length) { S.placeholder(el, '—'); return; }
+    const pts = mainPts();
+    const [x0, x1] = xRange(rd, pts);
+    const inX = (p) => p.year >= x0 && p.year <= x1;
+    const W = Math.max(300, el.clientWidth || 700), narrow = W < 560, H = narrow ? 280 : 360, m = { t: 18, r: narrow ? 14 : 190, b: 28, l: 48 };
+    const x = d3.scaleLinear().domain([x0 - 0.4, x1 + 0.4]).range([m.l, W - m.r]);
+    const vals = pts.flatMap((d) => [d.lo, d.hi]).concat(rd.mid.filter(inX).map((p) => p.v), rd.band.filter(inX).flatMap((b) => [b.lo, b.hi]), rd.hist.filter(inX).map((p) => p.v), rd.lines.flatMap((l) => l.pts.filter(inX).map((p) => p.v)));
+    const y = d3.scaleLinear().domain([0, d3.max(vals) * 1.08]).nice().range([H - m.b, m.t]);
+    const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', `${mainName()}：本报告与机构预测`);
+    svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).style('stroke', 'var(--o-soft)');
+    svg.append('g').selectAll('text').data(y.ticks(5)).join('text').attr('class', 'obs-ax').attr('x', m.l - 6).attr('y', (v) => y(v) + 4).attr('text-anchor', 'end').text((v) => d3.format(',')(v));
+    svg.append('g').selectAll('text').data(d3.range(Math.ceil(x0), x1 + 1)).join('text').attr('class', 'obs-ax').attr('x', (v) => x(v)).attr('y', H - 8).attr('text-anchor', 'middle').text((v) => v);
+    const ln = d3.line().x((p) => x(p.year)).y((p) => y(p.v));
+    const band = rd.band.filter(inX), hist = rd.hist.filter(inX), mid = rd.mid.filter(inX);
+    if (band.length) svg.append('path').datum(band).attr('d', d3.area().x((p) => x(p.year)).y0((p) => y(p.lo)).y1((p) => y(p.hi))).style('fill', 'var(--o-ink)').style('opacity', 0.09);
+    if (hist.length > 1) { const hl = hist.slice(); const m0 = mid[0]; if (m0 && hl[hl.length - 1].year < m0.year) hl.push(m0); svg.append('path').datum(hl).attr('d', ln).style('fill', 'none').style('stroke', 'var(--o-plan)').style('stroke-width', 1.6).style('stroke-dasharray', '4 4'); }
+    const labs = [];
+    rd.lines.forEach((l) => { const p = l.pts.filter(inX); if (p.length < 2) return; svg.append('path').datum(p).attr('d', ln).style('fill', 'none').style('stroke', l.color).style('stroke-width', 2).style('stroke-dasharray', l.dash);
+      svg.append('g').selectAll('circle').data(p).join('circle').attr('cx', (q) => x(q.year)).attr('cy', (q) => y(q.v)).attr('r', 2.6).style('fill', l.color); const e = p[p.length - 1]; labs.push({ y: y(e.v), t: `${l.label} ${S.fmt(e.v)}`, c: l.color }); });
+    svg.append('path').datum(mid).attr('d', ln).style('fill', 'none').style('stroke', 'var(--o-ink)').style('stroke-width', 2.8);
+    svg.append('g').selectAll('circle').data(mid.filter((p) => p.year >= 2027)).join('circle').attr('cx', (p) => x(p.year)).attr('cy', (p) => y(p.v)).attr('r', 3).style('fill', 'var(--o-ink)');
+    const e = mid[mid.length - 1]; labs.push({ y: y(e.v), t: `本报告 ${S.fmt(e.v)}`, c: 'var(--o-ink)', w: 600 });
+    // institutions: one offset per release so a release's years line up; thin line joins a release's years
+    const ser = d3.groups(pts, (d) => d.r.org + '｜' + (d.r.vintage || '')).sort((a, b) => a[0].localeCompare(b[0]));
+    const step = Math.abs(x(1) - x(0)), w = Math.min(8, (step * 0.6) / Math.max(1, ser.length));
+    ser.forEach(([, arr], i) => arr.forEach((d) => { d.px = x(d.yr) + (i - (ser.length - 1) / 2) * w; }));
+    const tip = mk('div', 'obs-tipbox'); tip.hidden = true; const gp = svg.append('g');
+    ser.forEach(([, arr]) => { if (arr.length < 2) return; const col = S.EVID[arr[0].r.evidence] || 'var(--o-muted)'; const a = arr.slice().sort((p, q) => p.yr - q.yr);
+      const last = a[a.length - 1]; if (last.yr === x1 && ser.filter(([, q]) => q.length > 1 && Math.max(...q.map((z) => z.yr)) === x1).length <= 6) labs.push({ y: y(last.c), t: `${last.r.org}，${last.r.vintage || '发布时间未写明'}`, c: 'var(--o-muted)' });
+      gp.append('path').datum(a).attr('d', d3.line().x((d) => d.px).y((d) => y(d.c))).style('fill', 'none').style('stroke', col).style('stroke-width', 1.2).style('opacity', 0.6); });
+    pts.forEach((d) => {
+      const col = S.EVID[d.r.evidence] || 'var(--o-muted)', hollow = d.r.used_as_input === '是';
+      if (d.hi > d.lo) gp.append('line').attr('x1', d.px).attr('x2', d.px).attr('y1', y(d.lo)).attr('y2', y(d.hi)).style('stroke', col).style('stroke-width', 2.5).style('opacity', 0.55).style('stroke-linecap', 'round');
+      gp.append('circle').attr('cx', d.px).attr('cy', y(d.c)).attr('r', 5).style('fill', hollow ? 'var(--o-panel)' : col).style('stroke', col).style('stroke-width', 2).style('cursor', 'pointer')
+        .on('pointerenter', () => {
+          tip.replaceChildren(mk('b', null, `${d.r.org}，预测 ${d.r.forecast_year} 年`));
+          const add = (a, b) => { const row = mk('div', 'r'); row.append(mk('span', null, a), mk('span', null, b)); tip.append(row); };
+          add('数值', Number.isFinite(S.num(d.r.value_mid)) ? `${d.r.value_mid} ${d.r.unit}` : `${d.r.value_low || '—'}—${d.r.value_high || '—'} ${d.r.unit}`);
+          add('发布', d.r.vintage || '未写明'); add('证据', d.r.evidence + (hollow ? '，本文输入' : ''));
+          if (d.r.note) tip.append(mk('div', 'n', S.plain(d.r.note)));
+          tip.hidden = false; const tw = Math.min(280, W - 8); tip.style.maxWidth = tw + 'px'; tip.style.left = Math.max(4, Math.min(W - tw - 4, d.px + 12)) + 'px'; tip.style.top = Math.max(4, y(d.c) - 20) + 'px';
+        })
+        .on('pointerleave', () => { tip.hidden = true; });
+    });
+    if (!narrow) { labs.sort((a, b) => a.y - b.y); let prev = -Infinity; labs.forEach((l) => { l.py = Math.max(l.y + 4, prev + 15); prev = l.py; });
+      labs.forEach((l) => svg.append('text').attr('x', W - m.r + 8).attr('y', l.py).style('fill', l.c).style('font-size', '11.5px').style('font-weight', l.w || 400).text(l.t)); }
+    el.style.position = 'relative'; el.replaceChildren(svg.node(), tip);
+  });
+  dash.draw('fc-time-legend', (el) => {
+    el.replaceChildren(); const rd = refSeries(); if (!rd) return;
+    const sw = (style) => { const w = mk('span', 'obs-swatch'); Object.assign(w.style, style); return w; };
+    const add = (w, t) => { const s = mk('span'); s.append(w, t); el.append(s); };
+    add(sw({ background: 'var(--o-ink)', width: '16px', height: '3px', borderRadius: '0' }), '本报告，中情景');
+    if (rd.band.length) add(sw({ background: 'var(--o-ink)', opacity: '0.18' }), '本报告，低、高情景');
+    rd.lines.forEach((l) => add(sw({ background: `repeating-linear-gradient(90deg, ${l.color} 0 5px, transparent 5px 8px)`, width: '18px', height: '3px', borderRadius: '0' }), l.label));
+    if (mainRows().length) { [['原文', 'var(--obs-blue)'], ['转述', 'var(--obs-amber)'], ['本文换算', 'var(--cds-chart-muted)']].forEach(([a, c]) => add(sw({ background: c, borderRadius: '50%' }), a)); el.append(mk('span', null, '空心：报告将该预测用作输入'), mk('span', null, '竖线：该家给出的区间')); }
+  });
+
+  // ---------- leading indicators: dashboard ----------
+  const TG = [['算力', [0, 1, 2, 3, 4], 'var(--o-ink)'], ['电力与数据中心', [8, 9], 'var(--o-power)'], ['内存（HBM）', [5, 6, 7], 'var(--o-need)'], ['网络（光模块）', [10, 11], 'var(--o-supply)'], ['存储：闪存', [12], 'var(--o-plan)']];
+  const SCALE = {
+    8: { unit: 'GW，IT 功率', min: 8, max: 27, cuts: [15, 20], zones: ['支持电力一侧', '两者之间', '支持数据中心一章'] },
+    9: { unit: 'GW，机组', min: 3, max: 15, cuts: [7, 11], zones: ['现场发电取低值', '取中值', '取高值'] },
+    12: { unit: '%，环比', min: -6, max: 14, cuts: [0, 8], zones: ['支持 0.98—1.08', '无法区分', '支持中情景 1.09'] }
+  };
+  dash.draw('track-kpis', (el) => {
+    const items = [[String(S.IND.length), '项先行指标'], [String(S.IND.length), '项待观测'], ['2027 年 1—2 月', '第一批读数：五家云厂商的财报'], [String(TG.length), '个资源类别']];
+    el.replaceChildren(...items.map(([v, l]) => { const c = mk('div', 'obs-stat'); c.append(mk('b', null, v), mk('span', null, l)); return c; }));
+  });
+  const scaleEl = (sc) => {
+    const w = mk('div', 'obs-scale'); const bar = mk('div', 'obs-scale-bar'); const span = sc.max - sc.min;
+    const edges = [sc.min, ...sc.cuts, sc.max];
+    sc.zones.forEach((z, i) => { const seg = mk('div', 'obs-scale-z z' + i, z); seg.style.flexBasis = ((edges[i + 1] - edges[i]) / span * 100) + '%'; bar.append(seg); });
+    const ticks = mk('div', 'obs-scale-ticks'); sc.cuts.forEach((c) => { const t = mk('span', null, String(c)); t.style.left = ((c - sc.min) / span * 100) + '%'; ticks.append(t); });
+    w.append(bar, ticks, mk('div', 'obs-scale-unit', '阈值，' + sc.unit)); return w;
+  };
+  dash.draw('track', (el) => {
+    el.replaceChildren(...TG.map(([name, ids, col]) => {
+      const sec = mk('section', 'obs-track-group'); const h = mk('h3', 'obs-track-h', name); h.style.borderLeftColor = col; sec.append(h);
+      const grid = mk('div', 'obs-track');
+      ids.forEach((i) => { const [nm, when, th, sup] = S.IND[i]; const d = mk('article', 'obs-ind');
+        const top = mk('div', 'obs-ind-top'); top.append(mk('div', 'obs-ind-name', nm), mk('span', 'obs-ind-status st-wait', '待观测'));
+        const dl = mk('dl'); [['观测时点', when], ['阈值', th], ['支持的情景', sup]].forEach(([a, b]) => dl.append(mk('dt', null, a), mk('dd', null, b)));
+        d.append(top, dl); if (SCALE[i]) d.append(scaleEl(SCALE[i])); grid.append(d); });
+      sec.append(grid); return sec; }));
+  });
+})();
+</script>
+
+<script>
+(function () {
+  const S = window.obs;
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+  // ---------- scenarios: the report's single-change cases, one click each ----------
+  const PRESETS = [['中情景', { pw: 'mid', tok: 'mid', alg: '0', kw: '0' }], ['电力供给低', { pw: 'lo', tok: 'mid', alg: '0', kw: '0' }], ['电力供给高', { pw: 'hi', tok: 'mid', alg: '0', kw: '0' }],
+    ['token 增速低', { pw: 'mid', tok: 'low', alg: '0', kw: '0' }], ['token 增速高', { pw: 'mid', tok: 'high', alg: '0', kw: '0' }],
+    ['每个 token 所需的算力每年降为 1/1.5', { pw: 'mid', tok: 'mid', alg: '0.5', kw: '0' }], ['每个 token 所需的算力每年降为 1/3', { pw: 'mid', tok: 'mid', alg: '2.0', kw: '0' }],
+    ['每个 H100e 的功率低', { pw: 'mid', tok: 'mid', alg: '0', kw: '-1' }], ['每个 H100e 的功率高', { pw: 'mid', tok: 'mid', alg: '0', kw: '1' }]];
+  dash.draw('scen-presets', (el) => {
+    const cur = S.state.scen || {};
+    el.replaceChildren(...PRESETS.map(([name, st]) => { const b = mk('button', null, name); b.type = 'button';
+      b.setAttribute('aria-pressed', String(Object.keys(st).every((k) => cur[k] === st[k])));
+      b.addEventListener('click', () => { S.state.scen = { ...st }; if (S.syncScen) S.syncScen(); dash.draw('scen-presets'); }); return b; }));
+  });
+
+  // ---------- 2025 backtest ----------
+  const CH = ['算力', '数据中心', '存储', '网络', '内存', '电力'];
+  const NOTES = {
+    算力: '六家厂商合计的估计比事后高约 6%，年底存量高约 4%。合计接近主要是两项误差相互抵消：支出低估，每块钱的算力高估；逐家看偏差更大，华为、寒武纪按持平明显偏低。',
+    数据中心: '按上一年的交付比例，2025 年北美主要市场新增约 3600 MW，事后约 2510 MW，高约四成。偏差来自校准用的交付比例，不是在建量；回测只覆盖北美主要市场的托管机房，不含云厂商自建。',
+    存储: '闪存的需要和能提供都和事后的数相差 3% 以内；合计接近是两项误差相互抵消：数据中心低约两成，手机、电脑等高约一成。硬盘的能提供低约 1%。',
+    网络: '估计的需要 ÷ 能提供约 1.09，方向和 2025 年缺货一致；但两边都只有事后出货的六成左右，方向对是两边一起估低、相互抵消的结果。',
+    内存: '需要一侧的增长倍数高约 12%，偏差主要来自芯片数；供给增速的几种说法相差较大，比例随之在 0.94—1.21 之间。比较的对象不独立，这次回测证伪不了正文的做法。',
+    电力: '只做了粗略对照：估计 2025 年海外新接上电约 7.7—16.7 GW IT，中值 11.9；比较的对象为本文推算的 12—15 GW，中值在其下沿附近。比较的对象不独立，证伪不了这一做法。'
+  };
+  dash.draw('bt-chart', (el) => {
+    el.replaceChildren();
+    const rows = S.BT.filter((r) => r.error_low !== '' && r.error_low != null);
+    const axis = mk('div', 'obs-axis'); axis.append(mk('span')); const axSvg = d3.create('svg').attr('role', 'img').attr('aria-label', '刻度'); axis.append(axSvg.node(), mk('span')); el.append(axis);
+    const made = [];
+    CH.forEach((c) => { const rs = rows.filter((r) => r.chapter === c); if (!rs.length) return; el.append(mk('p', 'obs-bt-h', c));
+      rs.forEach((r) => { const row = mk('div', 'obs-row'); const lab = mk('div', 'obs-row-label', r.item); const svg = d3.create('svg').attr('role', 'img').attr('aria-label', `${r.item}：${r.error_text}`);
+        const v = mk('div', 'obs-row-val', r.error_text); v.title = `估计 ${r.estimate}，事后 ${r.actual}，${r.unit}`; lab.title = v.title; row.append(lab, svg.node(), v); el.append(row); made.push({ r, svg }); }); });
+    const w = axSvg.node().getBoundingClientRect().width || 300;
+    const x = d3.scaleLinear().domain([-80, 140]).range([4, Math.max(60, w - 4)]);
+    const tk = []; [0, 100, -50, 50].forEach((t) => { if (tk.every((u) => Math.abs(x(u) - x(t)) >= 40)) tk.push(t); });
+    axSvg.attr('height', 18).selectAll('text').data(tk).join('text').attr('x', (t) => x(t)).attr('y', 12).attr('text-anchor', 'middle').text((t) => (t > 0 ? '+' : '') + t + '%');
+    made.forEach(({ r, svg }) => {
+      const lo = +r.error_low, hi = +r.error_high, col = r.kind === '机构当时的预测' ? 'var(--o-power)' : 'var(--o-ink)';
+      svg.attr('height', 22);
+      svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', 22).style('stroke', 'var(--o-muted)').style('stroke-width', 1);
+      if (hi > lo) { const a = x(lo), b = x(hi); svg.append('rect').attr('x', Math.min(a, b)).attr('width', Math.max(2, Math.abs(b - a))).attr('y', 6).attr('height', 10).attr('rx', 3).style('fill', col).style('opacity', 0.45); }
+      else { const a = x(0), b = x(lo); svg.append('rect').attr('x', Math.min(a, b)).attr('width', Math.max(2, Math.abs(b - a))).attr('y', 6).attr('height', 10).attr('rx', 2).style('fill', col); }
+    });
+  });
+  dash.draw('bt-notes', (el) => { el.replaceChildren(...CH.map((c) => { const d = mk('article', 'obs-bt-note'); d.append(mk('h3', 'obs-h3', c), mk('p', null, NOTES[c])); const n = S.BT.filter((r) => r.chapter === c)[0]; if (n) d.append(mk('p', 'obs-faq-src', '出处：' + S.srcName(n.source_ref))); return d; })); });
+  dash.draw('bt-table', (tb) => { tb.replaceChildren(...S.BT.map((r) => { const tr = mk('tr'); [r.chapter, r.item, r.unit, r.estimate, r.actual, r.error_text, r.kind, S.srcName(r.source_ref)].forEach((t, j) => { const td = mk('td', j >= 3 && j <= 5 ? 'num' : null, t); tr.append(td); }); if (r.note) tr.title = r.note; return tr; })); });
 })();
 </script>
 
