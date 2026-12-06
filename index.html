@@ -147,7 +147,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
 .obs-fig figcaption { display: grid; gap: 4px; }
 .obs-chart-hero { min-height: 360px; }
 .obs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-@media (min-width: 560px) { .obs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .obs-grid > .obs-mini:first-child { grid-column: span 2; } }
+@media (min-width: 560px) { .obs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .obs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .obs-mini { text-align: left; font: inherit; color: inherit; background: var(--o-panel); border: 1px solid var(--o-line); border-radius: 12px; padding: 14px 14px 10px; display: grid; gap: 6px; cursor: pointer; transition: border-color .15s, transform .15s; min-width: 0; }
 .obs-mini:hover { border-color: var(--o-muted); transform: translateY(-1px); }
@@ -293,22 +293,34 @@ body { background: var(--o-bg); color: var(--o-ink); }
   .obs-grid > .obs-mini:nth-child(2) { animation-delay: .04s; } .obs-grid > .obs-mini:nth-child(3) { animation-delay: .08s; } .obs-grid > .obs-mini:nth-child(4) { animation-delay: .12s; } .obs-grid > .obs-mini:nth-child(5) { animation-delay: .16s; } .obs-grid > .obs-mini:nth-child(6) { animation-delay: .2s; } .obs-grid > .obs-mini:nth-child(7) { animation-delay: .24s; }
 }
 .obs-gauge { width: 100%; max-width: 280px; height: auto; display: block; }
+
+.obs-faqs { display: grid; gap: 10px; }
+.obs-faq { background: var(--o-panel); border: 1px solid var(--o-line); border-radius: 12px; padding: 0 18px; }
+.obs-faq summary { cursor: pointer; list-style: none; padding: 15px 28px 15px 0; font-weight: 600; font-size: 15px; position: relative; }
+.obs-faq summary::-webkit-details-marker { display: none; }
+.obs-faq summary::after { content: "+"; position: absolute; right: 0; top: 12px; font-size: 20px; font-weight: 400; color: var(--o-muted); }
+.obs-faq[open] summary::after { content: "−"; }
+.obs-faq summary:focus-visible { outline: 2px solid var(--o-supply); outline-offset: 2px; border-radius: 6px; }
+.obs-faq p { margin: 0 0 12px; line-height: 1.8; font-size: 14.5px; max-width: 46em; }
+.obs-faq .obs-faq-src { font-size: 12px; color: var(--o-muted); }
+
+.obs-topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 8; display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; background: color-mix(in srgb, var(--o-bg) 92%, transparent); backdrop-filter: saturate(1.4) blur(8px); -webkit-backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--o-line); padding-block: 10px; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.obs-topbar .obs-brand { font-family: var(--o-display); font-weight: 700; font-size: 17px; color: var(--o-ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.obs-topbar .obs-logo { width: 26px; height: 26px; }
+.obs-topbar .obs-tabs { position: static; border: 0; padding: 0; background: none; }
+.obs-head.obs-hero { border: 0; background: none; padding: 12px 0 4px; border-radius: 0; }
+.obs-head.obs-hero::before { opacity: 0.35; }
+.obs-mini-more { align-content: center; justify-items: start; gap: 10px; background: var(--o-ink); color: var(--o-bg); border-color: var(--o-ink); }
+.obs-mini-more .obs-mini-name { font-size: 17px; font-family: var(--o-display); }
+.obs-mini-more .obs-mini-note { color: color-mix(in srgb, var(--o-bg) 75%, transparent); }
+.obs-more-arrow { font-size: 22px; }
+@media (max-width: 899px) { .obs-topbar { flex-wrap: nowrap; flex-direction: column; align-items: stretch; gap: 6px; } .obs-topbar .obs-tabs { overflow-x: auto; } }
+.obs [hidden] { display: none !important; }
 </style>
 
 <div class="obs">
-  <header class="obs-head obs-hero" id="head">
-    <div class="obs-hero-text">
-      <div class="obs-hero-top"><div class="obs-brand"><svg class="obs-logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="6" height="12" rx="1.5" fill="var(--o-supply)"></rect><rect x="13" y="9" width="6" height="20" rx="1.5" fill="var(--o-need)"></rect><rect x="23" y="13" width="6" height="16" rx="1.5" fill="var(--o-power)"></rect><path d="M2 12 L30 5" stroke="var(--o-ink)" stroke-width="2" stroke-linecap="round"></path></svg><span>AI 资源供需观测站</span></div><span class="obs-pill">更新于 2026 年 12 月 6 日</span></div>
-      <h1 class="obs-hero-claim">2027—2030 年，最先限制 AI 芯片数的是<em>电</em></h1>
-      <p class="obs-lede">AI 芯片要投入使用，还需要电力、机房、内存和光模块配套。本站汇总这六类资源 2027—2030 年的需要和能提供，统一用“需要 ÷ 能提供”衡量。数据截至 2026 年 11 月 26 日。</p>
-      <div class="obs-hero-cta"><button type="button" class="obs-nav-btn primary" id="cta-tour">看主要发现</button><button type="button" class="obs-nav-btn" id="cta-scen">组合情景</button></div>
-    </div>
-    <figure class="obs-hero-graphic">
-      <div class="obs-chart" data-draw="herochart" data-source="series" aria-label="海外 AI 芯片：计划的、需要的和能接上电的，2025—2030 年"></div>
-      <figcaption class="obs-hero-cap">2030 年，海外 AI 芯片，年底在用的存量，亿 H100e，中情景；“需要”的浅色段为两种估法上下端之间的范围</figcaption>
-    </figure>
-  </header>
-
+  <div class="obs-topbar">
+    <a class="obs-brand" href="#overview" aria-label="AI 资源供需观测站，回到总览"><svg class="obs-logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="17" width="6" height="12" rx="1.5" fill="var(--o-supply)"></rect><rect x="13" y="9" width="6" height="20" rx="1.5" fill="var(--o-need)"></rect><rect x="23" y="13" width="6" height="16" rx="1.5" fill="var(--o-power)"></rect><path d="M2 12 L30 5" stroke="var(--o-ink)" stroke-width="2" stroke-linecap="round"></path></svg><span>AI 资源供需观测站</span></a>
   <nav class="obs-tabs" role="tablist" aria-label="视图">
     <button class="obs-tab" role="tab" data-tab="overview" aria-selected="true">总览</button>
     <button class="obs-tab" role="tab" data-tab="hardware" aria-selected="false">瓶颈先后</button>
@@ -316,8 +328,23 @@ body { background: var(--o-bg); color: var(--o-ink); }
     <button class="obs-tab" role="tab" data-tab="sensitivity" aria-selected="false">调情景</button>
     <button class="obs-tab" role="tab" data-tab="forecasts" aria-selected="false">机构预测</button>
     <button class="obs-tab" role="tab" data-tab="tracking" aria-selected="false">跟踪</button>
-    <button class="obs-tab" role="tab" data-tab="about" aria-selected="false">说明</button>
+    <button class="obs-tab" role="tab" data-tab="about" aria-selected="false">方法</button>
   </nav>
+  </div>
+  <header class="obs-head obs-hero" id="head">
+    <div class="obs-hero-text">
+      <div class="obs-hero-top"><span class="obs-pill">更新于 2026 年 12 月 6 日</span></div>
+      <h1 class="obs-hero-claim">2027—2030 年，最先限制 AI 芯片数的是<em>电</em></h1>
+      <p class="obs-lede">AI 芯片要投入使用，还需要电力、机房、内存和光模块配套。本站汇总这六类资源 2027—2030 年的需要和能提供，统一用“需要 ÷ 能提供”衡量。数据截至 2026 年 11 月 26 日。</p>
+      <div class="obs-hero-cta"><button type="button" class="obs-nav-btn primary" id="cta-tour">主要发现</button><button type="button" class="obs-nav-btn" id="cta-scen">组合情景</button></div>
+    </div>
+    <figure class="obs-hero-graphic">
+      <div class="obs-chart" data-draw="herochart" data-source="series" aria-label="海外 AI 芯片：计划的、需要的和能接上电的，2025—2030 年"></div>
+      <figcaption class="obs-hero-cap">2030 年，海外 AI 芯片，年底在用的存量，亿 H100e，中情景；“需要”的浅色段为两种估法上下端之间的范围</figcaption>
+    </figure>
+  </header>
+
+
 
   <section class="obs-sec" id="overview">
     <section class="obs-tour" aria-roledescription="分步讲解" aria-label="主要发现">
@@ -333,19 +360,19 @@ body { background: var(--o-bg); color: var(--o-ink); }
       <div class="obs-tour-body">
         <div class="obs-tour-left">
           <div class="obs-tour-k" id="tour-k" aria-live="polite">第 1 步，共 7 步</div>
-          <div class="obs-tour-text" data-step="0"><h3>计划的芯片比需要多</h3><p>到 2030 年，海外计划装上的 AI 芯片约 7.19 亿 H100e，需要约 3.83 亿到 5.82 亿。只看芯片，需要约为计划的 0.66—0.68，芯片本身不是瓶颈。</p><div class="obs-tour-stat"><b>0.66—0.68</b><span>2030 年，需要 ÷ 计划的芯片</span></div></div>
+          <div class="obs-tour-text" data-step="0"><h3>计划芯片多于需要</h3><p>到 2030 年，海外计划装上的 AI 芯片约 7.19 亿 H100e，需要约 3.83 亿到 5.82 亿。仅就芯片而言，需要约为计划的 0.66—0.68，芯片本身不构成约束。</p><div class="obs-tour-stat"><b>0.66—0.68</b><span>2030 年，需要 ÷ 计划的芯片</span></div></div>
           <div class="obs-tour-text" data-step="1" hidden><h3>能接上电的芯片少于需要</h3><p>按电力一章的供电路径，2030 年海外能接上电的芯片约 3.36 亿 H100e，需要约为它的 1.41—1.46 倍。</p><div class="obs-tour-stat"><b>1.41—1.46</b><span>2030 年，需要 ÷ 能接上电的</span></div></div>
           <div class="obs-tour-text" data-step="2" hidden><h3>按机房算，需要与供给大致相当</h3><p>按数据中心一章的建设路径，能装进已通电机房的约 4.72 亿，需要约为它的 1.00—1.04 倍。电力和机房是对同一批机房的两种估计，不能叠加。</p><div class="obs-tour-stat"><b>1.00—1.04</b><span>2030 年，需要 ÷ 能装进机房的</span></div></div>
           <div class="obs-tour-text" data-step="3" hidden><h3>每年最先限制的都是电</h3><p>比较各环节最多能支撑的芯片数，2027—2030 年最少的每年都是电，其次是机房。内存 2027 年约 0.99—1.03 亿，和要装的 1.04 亿相近。</p><div class="obs-tour-stat"><b>3.36 亿</b><span>2030 年按电最多能撑的 H100e，要装的是 7.19 亿</span></div></div>
           <div class="obs-tour-text" data-step="4" hidden><h3>其余环节</h3><p>2030 年，HBM 为 1.05—1.20，去掉 2026 年的起点约为 1；光模块为 0.65—1.01，范围跨过 1。闪存 1.02、硬盘 1.17，大于 1 表示涨价、减配，不限制芯片的产量。</p><div class="obs-tour-stat"><b>1.05—1.20</b><span>2030 年，HBM 的需要 ÷ 供给</span></div></div>
-          <div class="obs-tour-text" data-step="5" hidden><h3>哪些假设会改变结论</h3><p>电力供给取高时，2030 年按电降到 0.79—0.81；每个 token 所需的算力每年降为 1/3 时为 0.97—1.03，但这一档在报告的模型里没有对应的证据，只作参照。token 增速和每个 H100e 的功率改变幅度，不改方向。到“调情景”可以把几项一起改。</p><div class="obs-tour-stat"><b>0.79—0.81</b><span>电力供给取高时，2030 年按电</span></div></div>
-          <div class="obs-tour-text" data-step="6" hidden><h3>2027 年的检验指标</h3><p>美国 2027 年全年新通电的 IT 功率超过约 20 GW，支持数据中心一章的看法；低于约 15 GW，支持电力一侧。“跟踪”页列了 13 项可以按季度核对的指标。</p><div class="obs-tour-stat"><b>15 / 20 GW</b><span>美国 2027 年新通电 IT 功率的两条检验线</span></div></div>
+          <div class="obs-tour-text" data-step="5" hidden><h3>哪些假设会改变结论</h3><p>电力供给取高时，2030 年按电降到 0.79—0.81；每个 token 所需的算力每年降为 1/3 时为 0.97—1.03，但这一档在报告的模型里没有对应的证据，只作参照。token 增速和每个 H100e 的功率只影响幅度，不改变方向。多项假设的组合见“调情景”。</p><div class="obs-tour-stat"><b>0.79—0.81</b><span>电力供给取高时，2030 年按电</span></div></div>
+          <div class="obs-tour-text" data-step="6" hidden><h3>2027 年的检验指标</h3><p>美国 2027 年全年新通电的 IT 功率超过约 20 GW，支持数据中心一章的看法；低于约 15 GW，支持电力一侧。“跟踪”页列出 13 项可按季度核对的先行指标。</p><div class="obs-tour-stat"><b>15 / 20 GW</b><span>美国 2027 年新通电 IT 功率的两条检验线</span></div></div>
           <div class="obs-tour-nav">
             <button type="button" class="obs-nav-btn" id="tour-prev" aria-label="上一步">← 上一步</button>
             <div class="obs-tour-bar" aria-hidden="true"><span id="tour-bar"></span></div>
             <button type="button" class="obs-nav-btn primary" id="tour-next" aria-label="下一步">下一步 →</button>
           </div>
-          <p class="obs-tour-hint">可以点上面的标签，或用键盘的左右键翻页。</p>
+          <p class="obs-tour-hint">可点击上方标签或使用键盘左右方向键切换。</p>
         </div>
         <figure class="obs-fig obs-tour-fig">
           <figcaption>
@@ -360,11 +387,15 @@ body { background: var(--o-bg); color: var(--o-ink); }
 
     <div class="obs-sechead">
       <h2>七类资源一览</h2>
-      <p class="obs-csub">红线为需要，蓝线为能提供（算力一张为黄线，即能接上电的），浅色带为供给的低、高情景；右上角为 2030 年的“需要 ÷ 能提供”。点击卡片查看逐年明细和表格。</p>
+      <p class="obs-csub">红线为需要，蓝线为能提供（算力卡片中黄线为能接上电的算力），浅色带为供给的低、高情景；刻度与标签为 2030 年的“需要 ÷ 能提供”。点击卡片查看逐年明细与数据表。</p>
     </div>
     <div class="obs-grid" data-draw="minis" data-source="series"></div>
 
-    <div class="obs-sechead">
+
+  </section>
+
+  <section class="obs-sec" id="hardware" hidden>
+    <div class="obs-sechead" style="margin-top:0">
       <h2>各环节每年的“需要 ÷ 能提供”</h2>
       <p class="obs-csub">大于 1 表示需要多于能提供，2027—2030 年，中情景。</p>
     </div>
@@ -386,10 +417,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
       <div class="obs-foot"><span><b>来源：</b>报告总论的瓶颈表和附录；下载的数据里 source_ref 一列记了每个数在报告中的位置</span><button class="obs-btn" type="button" data-dl="bottleneck">下载数据（CSV）</button></div>
     </div>
     <p class="obs-note">主结果的底色与报告的瓶颈表相同。算力、数据中心、电力为年底存量，内存、存储、网络为当年的量，两种比例不能直接比大小，排先后见“瓶颈先后”。数据中心和电力两行是同一环节的两种看法，取其一。存储大于 1 表示涨价、减配，不限制芯片的产量。买芯片的钱只比五家云厂商的资本开支预测，不上色，不作瓶颈判断。</p>
-  </section>
-
-  <section class="obs-sec" id="hardware" hidden>
-    <h2>每年最先限制芯片数的是电，其次是机房</h2>
+    <div class="obs-sechead"><h2>每年最先限制芯片数的是电，其次是机房</h2></div>
     <p class="obs-note">各环的比例口径不同，不能直接比大小。报告的读法是看各环最多能撑多少 H100e：按年底存量算，各关能撑的最少的一项就是当年的瓶颈。</p>
     <div class="obs-controls">
       <label for="hw-year">年份</label>
@@ -412,7 +440,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
       <div class="obs-legend"><span>竖线：当年计划新增</span></div>
     </div>
     <div class="obs-card">
-      <h3 class="obs-h3">电和机房之外各环的“需要 ÷ 能提供”</h3>
+      <h3 class="obs-h3">电力和机房以外各环节的“需要 ÷ 能提供”</h3>
       <div class="obs-rows" data-draw="hw" data-source="bottleneck"></div>
     </div>
     <p class="obs-note">各数先扣其他用户，为报告的假设。内存的年底存量按每块 192—384 GB，当年新增按 192 GB，都封顶，最多等于需要装的或计划新增。</p>
@@ -444,7 +472,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
 
   <section class="obs-sec" id="sensitivity" hidden>
     <div class="obs-sechead"><h2>组合情景</h2>
-      <p class="obs-csub">每个组合都由报告算力一章的模型直接算出，单独改一项时和报告的敏感性表相同。</p></div>
+      <p class="obs-csub">各组合均由报告算力一章的模型直接计算；单项改动的结果与报告的敏感性表一致。</p></div>
     <div class="obs-scen">
       <div class="obs-scen-controls" data-draw="scen-controls"></div>
       <div class="obs-scen-out">
@@ -456,7 +484,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
       </div>
     </div>
     <div class="obs-sechead"><h2>单项敏感性</h2></div>
-    <p class="obs-csub">每行只改一项，其余取中情景；横条越长，这一项对结果的影响越大。</p>
+    <p class="obs-csub">每行仅改动一项，其余取中情景；横条越长，该项对结果的影响越大。</p>
     <div class="obs-controls">
       <label for="sens-pick">指标</label>
       <select class="dash-select" data-draw="sens-pick" id="sens-pick" aria-label="指标" data-source="sensitivity"></select>
@@ -503,7 +531,19 @@ body { background: var(--o-bg); color: var(--o-ink); }
   </section>
 
   <section class="obs-sec" id="about" hidden>
-    <h2>关于本站</h2>
+    <div class="obs-sechead"><h2>方法与常见问题</h2>
+      <p class="obs-csub">以下回答均依据报告原文，每条注明出处。</p></div>
+    <div class="obs-faqs">
+      <details class="obs-faq"><summary>H100e 的口径与适用范围</summary><p>H100e 以稠密 8 位（FP8／INT8）算力为基准，将各厂商、各代 AI 芯片折算为等效的 NVIDIA H100 数量，使不同芯片的存量与新增可以相加和比较。该口径只反映算力，不反映显存容量与带宽，因此 HBM 单独核算。B200、B300 按每块 2.53 个 H100e 计，对应机柜版 GB200、GB300 的算力；服务器版的实际算力约低一成，2025—2027 年的新增因此约偏高 1%—3%。</p><p class="obs-faq-src">出处：报告“口径约定”</p></details>
+      <details class="obs-faq"><summary>“需要”与“计划的芯片”的区别</summary><p>计划的芯片指厂商出货预测扣除部署滞后、销往中国的型号和 5 年退役后的海外年底存量，另加六家厂商以外的芯片。需要指海外用户的算力需求，分五部分估计：按 token 计量的推理、推荐广告和图片视频、五家头部实验室的研发、其余持有方的训练、名单以外的推理。2030 年，需要约为计划芯片的 0.66—0.68。</p><p class="obs-faq-src">出处：算力一章“统计范围”“需求测算”</p></details>
+      <details class="obs-faq"><summary>电力一侧与机房一侧的关系</summary><p>两者是对同一批机房的两种估计：电力一侧按电网、现场发电和美国以外的新增接电量估计可用容量，机房一侧按机房建设进度估计，二者不能叠加。2030 年按电，需要约为可用算力的 1.41—1.46 倍；按机房为 1.00—1.04 倍。美国 2027 年全年新通电的 IT 功率可用于检验：高于约 20 GW 支持机房一侧，低于约 15 GW 支持电力一侧。</p><p class="obs-faq-src">出处：电力一章、数据中心一章，报告摘要</p></details>
+      <details class="obs-faq"><summary>瓶颈排序的依据</summary><p>各环节的“需要 ÷ 能提供”口径不同：算力、数据中心、电力为年底存量之比，内存、存储、网络为当年新增之比，两类比例不能直接比较大小。排序依据为各环节按年底存量最多能支撑的 H100e 数量，取值最小者为当年的约束。2027—2030 年最小的均为电力，其次为数据中心。</p><p class="obs-faq-src">出处：总论瓶颈表及表底“最多能撑多少 H100e”各行</p></details>
+      <details class="obs-faq"><summary>存储比例大于 1 的含义</summary><p>闪存、硬盘的比例大于 1，表示需求高于供给，主要体现为价格上涨和单机配置下调，不限制 AI 芯片的产量，因此不作为芯片数量的约束。</p><p class="obs-faq-src">出处：总论瓶颈表说明</p></details>
+      <details class="obs-faq"><summary>单位 token 算力为何不扣减算法进步</summary><p>主值不扣减算法进步带来的单位 token 算力下降，为报告的判断。常被引用的算法效率年均约 3 倍（90% 区间约 1.5—6.8 倍）按完成同一基准、固定能力计算，并非按单位 token 计算；前沿模型运行成本的变化包含推理变长、token 增多，这部分已体现在 token 增长中。敏感性分析中，单位 token 算力每年降为 1/1.5 时，2030 年按电为 1.06—1.11；降为 1/3 时为 0.97—1.03，后一档在模型一侧缺乏对应证据，仅作参照。</p><p class="obs-faq-src">出处：算力一章；附录单项敏感性表注</p></details>
+      <details class="obs-faq"><summary>两种估法及其在图中的表示</summary><p>估法甲按用户实际租用算力的支出向下推算，各部分均不依据供给推算，结果偏低；估法乙在 2027 年将 NVIDIA 的计划芯片按计划计为需要，并计入其表示无法交付的部分，结果部分由计划决定。2030 年按电，两者分别为 1.41 和 1.46。站内图表以浅色带表示两种估法上下端之间的范围。</p><p class="obs-faq-src">出处：算力一章“需求测算”</p></details>
+      <details class="obs-faq"><summary>数据的更新方式</summary><p>每季度更新一次：追加最新财报和机构预测，既有预测保留不覆盖，重新计算后替换站内数据；先行指标页同步填写实际值，并标注其支持的情景。</p></details>
+    </div>
+    <div class="obs-sechead"><h2>方法概要</h2></div>
   <details class="obs-card obs-terms" id="terms" open>
     <summary class="obs-h3">页面上的统称和术语</summary>
     <dl>
@@ -537,7 +577,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
 
     <ul class="obs-list">
       <li>范围：算力、内存（HBM）、存储（闪存、硬盘）、网络（光模块）、数据中心、电力六类资源，2027—2030 年。</li>
-      <li>方法：各类资源都从同一份芯片预测出发。供给按厂商、按产品逐项加总，再和机构预测对照；算力的需要有两种估法，估法甲按用户实际租用算力的支出往下推，估法乙把 NVIDIA 的计划芯片算作需要。各环都用“需要 ÷ 能提供”衡量，排先后看各环最多能撑多少 H100e。</li>
+      <li>方法：各类资源均以同一份芯片预测为起点。供给按厂商、按产品逐项加总，再和机构预测对照；算力的需要有两种估法，估法甲按用户实际租用算力的支出往下推，估法乙把 NVIDIA 的计划芯片算作需要。各环都用“需要 ÷ 能提供”衡量，排先后看各环最多能撑多少 H100e。</li>
       <li>页面上的数都取自 2026 年 12 月 6 日的报告；“瓶颈先后”页的排序和总览的底色（主结果以外）按区间中点。机构预测库收了报告引用的各家预测，按发布时间分行保存。</li>
       <li>计划每三个月更新一次：追加新的财报和机构预测，旧预测保留不覆盖，重算后在这里换上新数据，旧数据留档。</li>
       <li>引用：《AI 基础设施供需研究》，2026 年 12 月 6 日。页面上的四组数据都可以在各图下方下载，每个数都记了它在报告中的位置。</li>
@@ -693,6 +733,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
     document.querySelectorAll('.obs-sec').forEach((sec) => { const on = sec.id === id; sec.hidden = !on; if (on) found = true; });
     if (!found) return;
     tabs().forEach((t) => t.setAttribute('aria-selected', t.dataset.tab === id ? 'true' : 'false'));
+    const hd = document.getElementById('head'); if (hd) hd.hidden = id !== 'overview';
     if (window.dash && dash.setLink) dash.setLink(id);
     else { try { if (location.hash.replace('#', '') !== id && !(id === 'resources' && /^r-/.test(location.hash.slice(1)))) history.replaceState(null, '', '#' + id); } catch (e) { /* hash is optional */ } }
     if (id === 'overview') dash.draw('story');
@@ -865,19 +906,19 @@ body { background: var(--o-bg); color: var(--o-ink); }
 
   // Small multiples: one card per resource, need vs supply, 2030 ratio as a chip
   const MINI = [
-    ['compute', '算力', '海外，年底存量', '算力（海外），按电力一侧', '按能接上的电算'],
-    ['power', '电力', '海外，机房总功率', '电力（海外，电力一侧）', '每年最先限制芯片数的一环'],
-    ['dc', '数据中心', '海外，已通电的机房', '数据中心（海外，已通电的机房）', '和电力是同一环节的两种看法'],
-    ['hbm', '内存（HBM）', '全球，当年', '内存（HBM，整个市场）', '去掉 2026 年的起点约为 1'],
-    ['flash', '闪存', '全球，当年', '存储：闪存（全球，整个市场）', '大于 1 表示涨价、减配，不限制芯片产量'],
+    ['compute', '算力', '海外，年底存量', '算力（海外），按电力一侧', '按电力一侧计算'],
+    ['power', '电力', '海外，机房总功率', '电力（海外，电力一侧）', '2027—2030 年各年的首要约束'],
+    ['dc', '数据中心', '海外，已通电的机房', '数据中心（海外，已通电的机房）', '与电力为同一环节的两种估计'],
+    ['hbm', '内存（HBM）', '全球，当年', '内存（HBM，整个市场）', '扣除 2026 年起点后约为 1'],
+    ['flash', '闪存', '全球，当年', '存储：闪存（全球，整个市场）', '大于 1 体现为涨价和配置下调，不限制芯片产量'],
     ['hdd', '硬盘', '全球，当年', '存储：硬盘（HDD，全球）', '主要来自机构转述的 2026 年起点'],
-    ['optical', '光模块', '全球，当年', '网络（光模块，全球）', '范围跨过 1']
+    ['optical', '光模块', '全球，当年', '网络（光模块，全球）', '区间跨过 1']
   ];
   dash.draw('minis', (el) => {
     const g = dash.data('series'), b = dash.data('bottleneck');
     if (g.status !== 'ok') { S.placeholder(el, S.statusMsg(g)); return; }
     const brows = b.status === 'ok' ? b.data.filter((r) => (r.table || 'bottleneck') === 'bottleneck' && r.year === '2030') : [];
-    const wide = window.innerWidth >= 560;
+    const wide = false;
     el.replaceChildren(...MINI.map(([key, name, scope, blab, note], idx) => {
       const spec = S.RES[key]; const need = spec.lines.find((l) => l.role === 'need'), sup = spec.lines.find((l) => l.role === 'supply');
       const nd = seriesPts(g.data, need.r, need.s, need.c), sd = seriesPts(g.data, sup.r, sup.s, sup.c);
@@ -916,7 +957,9 @@ body { background: var(--o-bg); color: var(--o-ink); }
       card.append(top, ...(gauge ? [gauge] : []), svg.node(), nt);
       card.addEventListener('click', () => { S.state.res = key; const sel = document.getElementById('res-pick'); if (sel) sel.value = key; dash.draw('series'); dash.draw('res-src'); S.open('resources'); try { history.replaceState(null, '', '#r-' + key); } catch (e) { /* optional */ } window.scrollTo({ top: 0 }); });
       return card;
-    }));
+    }), (() => { const a = document.createElement('button'); a.type = 'button'; a.className = 'obs-mini obs-mini-more';
+      a.innerHTML = '<span class="obs-mini-name">全部资源与逐年数据</span><span class="obs-mini-note">各类资源 2022—2030 年的需要和能提供，可切换图表与数据表，并下载原始数据。</span><span class="obs-more-arrow" aria-hidden="true">→</span>';
+      a.addEventListener('click', () => { S.open('resources'); window.scrollTo({ top: 0 }); }); return a; })());
   });
 })();
 </script>
@@ -1044,7 +1087,7 @@ body { background: var(--o-bg); color: var(--o-ink); }
   function drawOthers(el) {
     const g = dash.data('bottleneck'); if (g.status !== 'ok') { S.placeholder(el, S.statusMsg(g)); return; }
     const rows = g.data.filter((r) => (r.table || 'bottleneck') === 'bottleneck' && r.year === '2030');
-    const items = [['内存（HBM）', '内存（HBM，整个市场）', '去掉 2026 年的起点约为 1'], ['光模块', '网络（光模块，全球）', '范围跨过 1'], ['闪存', '存储：闪存（全球，整个市场）', '涨价、减配，不限制芯片产量'], ['硬盘', '存储：硬盘（HDD，全球）', '涨价、减配，不限制芯片产量']]
+    const items = [['内存（HBM）', '内存（HBM，整个市场）', '扣除 2026 年起点后约为 1'], ['光模块', '网络（光模块，全球）', '区间跨过 1'], ['闪存', '存储：闪存（全球，整个市场）', '涨价、减配，不限制芯片产量'], ['硬盘', '存储：硬盘（HDD，全球）', '涨价、减配，不限制芯片产量']]
       .map(([a, lab, n]) => { const r = rows.find((x) => x.row_label === lab); return r ? { a, n, r, m: S.mid(r) } : null; }).filter(Boolean);
     const W = Math.max(300, el.clientWidth || 760), narrow = W < 560, rowH = narrow ? 58 : 66, H = items.length * rowH + 40, m = { l: narrow ? 70 : 110, r: narrow ? 70 : 90, t: 24 };
     const x = d3.scaleLinear().domain([0.5, 1.3]).range([m.l, W - m.r]);
